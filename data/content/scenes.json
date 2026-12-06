@@ -1,0 +1,751 @@
+{
+ "quest": {
+  "id": "chinatown-supper-run",
+  "name": "The Chinatown Supper Run",
+  "tapHint": "tap me",
+  "swapNote": "It is Monday and Yaowarat's street food is having a lie-in. Today's last box: {short}.",
+  "win": "Quest done! Three boxes ticked, one very full tourist. Send your postcard now, or keep eating until half past six.",
+  "objectives": [
+   {
+    "square": "slurp",
+    "short": "Slurp something"
+   },
+   {
+    "square": "cold",
+    "short": "Something cold"
+   },
+   {
+    "square": "neon",
+    "short": "Supper under neon",
+    "needsOpen": [
+     "yaowarat-road"
+    ]
+   }
+  ],
+  "swapIn": [
+   {
+    "square": "sweet",
+    "short": "Something sweet"
+   },
+   {
+    "square": "sea",
+    "short": "From the sea"
+   },
+   {
+    "square": "stool",
+    "short": "On a stool"
+   }
+  ]
+ },
+ "lines": {
+  "broke": "Not enough baht. You check the other pocket. Also no.",
+  "full": "No room at all. Walk some of it off first.",
+  "blocked": "Still digesting your last decision.",
+  "eaten": "You have eaten here today. They remember.",
+  "flag": "You do not have that with you.",
+  "kerbWait": "You wait at the kerb, like someone who lives here.",
+  "seen": "Done that today. It was better the first time.",
+  "umbrella": "Rain. You open the umbrella from the 7-Eleven and stay dry."
+ },
+ "heat": {
+  "sitLines": [
+   "The heat wins this round. Twenty minutes on a shady step, wondering whether you could simply live on this step.",
+   "Legs: no. Twenty minutes on a step in the shade, overtaken by a man carrying a fridge."
+  ],
+  "memo": "Sat on a step for twenty minutes because the weather won.",
+  "funny": 6
+ },
+ "rest": {
+  "text": "Out of puff. A long sit in a café with something cold, and you are upright again. Mostly."
+ },
+ "souvenirs": {
+  "flip_flop": {
+   "name": "One flip-flop (the other one)"
+  },
+  "cat_hair": {
+   "name": "Cat hair on everything"
+  },
+  "wet_socks": {
+   "name": "Two wet socks"
+  },
+  "tour_hat": {
+   "name": "A tour-group hat, number 41"
+  },
+  "umbrella": {
+   "name": "An umbrella you will lose by four"
+  },
+  "lizard_photo": {
+   "name": "One very good lizard photo"
+  },
+  "soup_trousers": {
+   "name": "Trousers with soup on them"
+  },
+  "blurry_neon": {
+   "name": "A photo of neon (mostly elbow)"
+  }
+ },
+ "endings": {
+  "won": {
+   "headline": "Supper Run complete. Trousers tight.",
+   "share": "Supper Run: done, and very full"
+  },
+  "time": {
+   "headline": "Out of time, still peckish",
+   "share": "Supper Run: ran out of day"
+  },
+  "hearts": {
+   "headline": "Out of puff before supper",
+   "share": "Supper Run: ran out of puff"
+  },
+  "tuk_tuk": {
+   "headline": "Tuk-tuk 2, flip-flops 0",
+   "share": "Supper Run: lost to something with three wheels"
+  },
+  "lizard": {
+   "headline": "Selfie with a dinosaur. Briefly.",
+   "share": "Supper Run: ended wetter than planned"
+  }
+ },
+ "scenes": [
+  {
+   "id": "jam-jam",
+   "place": "jam-jam-chinatown",
+   "backdrop": "cafe",
+   "portrait": "shopkeeper",
+   "beats": [
+    {
+     "menu": true,
+     "text": "First stop, and already hungry. Good. Jam Jam is serving, and the boat noodles are one tap away."
+    },
+    {
+     "card": "khop-khun"
+    }
+   ]
+  },
+  {
+   "id": "chop-chop",
+   "place": "chop-chop-cook-shop",
+   "backdrop": "cafe",
+   "portrait": null,
+   "beats": [
+    {
+     "menu": true,
+     "text": "A proper chair, with a back. After a morning on plastic stools your spine sends a short note of thanks."
+    },
+    {
+     "title": "The Last Wonton",
+     "text": "One wonton left. It is round, wet and faster than you. There is a spoon. You, however, have chopsticks and your pride.",
+     "choices": [
+      {
+       "label": "Use the spoon. Nobody is watching",
+       "result": "The spoon works first time. Spoons do. Somebody was watching, and gives you a small nod.",
+       "tip": {
+        "text": "Soup comes with a spoon for a reason. Nobody here is marking your chopstick skills.",
+        "by": "ours"
+       },
+       "effects": {
+        "memories": 1
+       }
+      },
+      {
+       "label": "Chopsticks. You have your pride",
+       "result": "Third attempt. The wonton leaves the bowl at speed, crosses the table and lands in your lap, hot. A stranger passes you a spoon in silence.",
+       "risk": true,
+       "souvenir": "soup_trousers",
+       "memo": "Chased the last wonton with chopsticks. It escaped into own lap.",
+       "funny": 8,
+       "tip": {
+        "text": "Soup comes with a spoon for a reason. Use it, and keep the chopsticks for the noodles.",
+        "by": "ours"
+       },
+       "price": {
+        "time_min": 2
+       },
+       "effects": {
+        "memories": 5,
+        "halves": -1
+       }
+      },
+      {
+       "label": "Film it for the people at home",
+       "result": "Nine seconds of you losing to a dumpling. Dave replies with one word: \"pathetic\". It is raining where Dave is.",
+       "tip": {
+        "text": "Eat first, post later. Soup does not improve while you find the angle.",
+        "by": "ours"
+       },
+       "price": {
+        "time_min": 3
+       },
+       "effects": {
+        "memories": 2
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fv",
+   "place": "fv",
+   "backdrop": "cafe",
+   "portrait": "granita",
+   "beats": [
+    {
+     "menu": true,
+     "text": "A juice bar with a short menu and one word on it you have never said out loud. Go on. Say mangosteen."
+    },
+    {
+     "title": "It Is Melting",
+     "text": "Your fruit snow is turning back into fruit faster than you can admire it. Decide quickly.",
+     "choices": [
+      {
+       "label": "Small spoonfuls, in the shade",
+       "result": "Slow, cold and smug. For five minutes you are the coolest person on Song Wat Road. In one sense only.",
+       "tip": {
+        "text": "I would avoid walking around this area in the middle of the day if you do not like heat, as it can get seriously hot.",
+        "url": "https://thailandwithtereza.com/song-wat-road-bangkok/",
+        "by": "tereza"
+       },
+       "price": {
+        "time_min": 5
+       },
+       "effects": {
+        "memories": 2,
+        "energy": 5
+       }
+      },
+      {
+       "label": "All of it, now, before it melts",
+       "result": "Brain freeze. You grip your forehead and make a noise like a small kettle. Nobody on Song Wat Road looks surprised.",
+       "risk": true,
+       "memo": "Got brain freeze from a mangosteen granita and made a noise like a kettle.",
+       "funny": 8,
+       "tip": {
+        "text": "Cold things work better slowly. So does Bangkok.",
+        "by": "ours"
+       },
+       "price": {
+        "time_min": 1
+       },
+       "effects": {
+        "memories": 3,
+        "halves": -1
+       }
+      },
+      {
+       "label": "Photograph it first, four angles",
+       "result": "By the fourth angle it is soup. Lovely light, though. You drink the evidence.",
+       "memo": "Photographed a granita until it became a drink.",
+       "funny": 6,
+       "tip": {
+        "text": "Ice does not wait for good light. One photo, then eat.",
+        "by": "ours"
+       },
+       "price": {
+        "time_min": 6
+       },
+       "effects": {
+        "memories": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "river-terrace",
+   "place": "hong-sieng-kong",
+   "backdrop": "cafe",
+   "portrait": null,
+   "beats": [
+    {
+     "menu": true,
+     "text": "A terrace, and the whole river going past. After the lanes it feels like somebody opened a window."
+    },
+    {
+     "title": "The Table by the Water",
+     "text": "The table nearest the water is free. There is a reason. The sun got there first and is not sharing.",
+     "choices": [
+      {
+       "label": "A shady seat further back",
+       "result": "Less river, more shade. You also get a fine view of the people cooking themselves for the view.",
+       "tip": {
+        "text": "Drink plenty of water, there are 7-Eleven convenience stores on almost every corner and take regular breaks in air-conditioned malls or shops.",
+        "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+        "by": "tereza"
+       },
+       "price": {
+        "time_min": 10
+       },
+       "effects": {
+        "memories": 2,
+        "energy": 10
+       }
+      },
+      {
+       "label": "The sunny table. For the photos",
+       "result": "Forty photos of boats. You are now done on one side, like a fish. Turn over or go inside.",
+       "risk": true,
+       "memo": "Sat in full sun for the river view. Came away done on one side, like a fish.",
+       "funny": 7,
+       "tip": {
+        "text": "You can get badly sunburned even when it’s cloudy.",
+        "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+        "by": "tereza"
+       },
+       "price": {
+        "time_min": 15
+       },
+       "effects": {
+        "memories": 5,
+        "halves": -1
+       }
+      },
+      {
+       "label": "Wave at every boat that passes",
+       "result": "Eleven boats. Nine wave back and one captain salutes. You have peaked as a tourist and it is not even dinner.",
+       "tip": {
+        "text": "river boats are one of the cheapest, fastest, and most scenic ways to get around Bangkok, especially when road traffic is at a complete standstill.",
+        "url": "https://thailandwithtereza.com/bangkok-transport-guide/",
+        "by": "tereza"
+       },
+       "price": {
+        "time_min": 5
+       },
+       "effects": {
+        "memories": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yaowarat-neon",
+   "place": "yaowarat-road",
+   "backdrop": "stall",
+   "portrait": "neon_signs",
+   "beats": [
+    {
+     "menu": true,
+     "text": "The stalls are out, the woks are lit and every sign is on at once. This is what the stomach space was for."
+    },
+    {
+     "title": "Under the Neon",
+     "text": "The signs are on and so is everybody. The pavement has become one long queue, and you are not sure what for.",
+     "choices": [
+      {
+       "label": "Look up. Just look",
+       "result": "Red, gold and green for as far as the traffic goes. Your neck hurts. You are grinning as if you invented it.",
+       "tip": {
+        "text": "The best time to come is in the evening, from 5 to 6 PM, when the stalls start setting up.",
+        "url": "https://thailandwithtereza.com/yaowarat-road-bangkok/",
+        "by": "tereza"
+       },
+       "price": {
+        "time_min": 5
+       },
+       "effects": {
+        "memories": 4
+       }
+      },
+      {
+       "label": "Join the queue. Queues know things",
+       "result": "It was not a queue. It was a tour. You leave with a skewer, a yellow hat and a number. You are forty-one.",
+       "souvenir": "tour_hat",
+       "memo": "Joined a queue on Yaowarat. It was a tour. Is now number forty-one.",
+       "funny": 8,
+       "tip": {
+        "text": "Come hungry and share every dish, so you can try more places in one evening.",
+        "url": "https://thailandwithtereza.com/yaowarat-road-bangkok/",
+        "by": "tereza"
+       },
+       "price": {
+        "time_min": 12,
+        "money_baht": 40,
+        "stomach": 6
+       },
+       "effects": {
+        "memories": 5
+       }
+      },
+      {
+       "label": "Step into the road for the photo",
+       "result": "One step off the kerb. A motorbike stacked with noodle boxes parts your hair. The photo is mostly elbow.",
+       "risk": true,
+       "souvenir": "blurry_neon",
+       "memo": "Stepped into Yaowarat Road to photograph the neon. Photographed an elbow.",
+       "funny": 8,
+       "tip": {
+        "text": "Wear comfortable shoes: pavements are narrow and uneven, and in the evening the stalls spill into the road, so watch out for motorbikes.",
+        "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+        "by": "tereza"
+       },
+       "price": {
+        "time_min": 2
+       },
+       "effects": {
+        "memories": 3,
+        "halves": -1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "temple-gate",
+   "place": "wat-traimit",
+   "backdrop": "gate",
+   "portrait": "tank_top",
+   "beats": [
+    {
+     "title": "The Vest",
+     "text": "At the gate, a man in a vest and very small shorts is telling a sign it is \"basically a shirt\". The sign is unmoved.",
+     "choices": [
+      {
+       "label": "Point him to the elephant trousers",
+       "result": "He buys the loudest pair on the rail and wears them over the shorts. Knees: covered. Everybody else's eyes: not.",
+       "tip": {
+        "text": "Dress for temples: bring something to cover your shoulders and knees if you plan to visit Wat Traimit or Wat Mangkon.",
+        "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+        "by": "tereza"
+       },
+       "price": {
+        "time_min": 2
+       },
+       "effects": {
+        "memories": 2
+       }
+      },
+      {
+       "label": "Back him up. It IS hot",
+       "result": "Two of you now, reasoning with a sign in full sun. The sign wins on points. You have caught the sun and his opinions.",
+       "risk": true,
+       "memo": "Argued with a dress-code sign in full sun. The sign won.",
+       "funny": 8,
+       "next": "end",
+       "tip": {
+        "text": "Shoulders and knees covered at temples, however hot it is. The rule does not melt. You do.",
+        "by": "ours"
+       },
+       "price": {
+        "time_min": 10
+       },
+       "effects": {
+        "memories": 1,
+        "halves": -1
+       }
+      },
+      {
+       "label": "Slip past while he has the floor",
+       "result": "Sleeves, knees, a quiet nod, and you are at the door. Behind you: \"What if I hold my arms like THIS?\"",
+       "tip": {
+        "text": "See the temples before the street food. Wat Mangkon closes at 4:30 PM on weekdays and Wat Traimit at 5 PM.",
+        "by": "ours"
+       },
+       "effects": {
+        "memories": 1
+       }
+      }
+     ]
+    },
+    {
+     "card": "pile-of-shoes"
+    }
+   ]
+  },
+  {
+   "id": "seven-eleven",
+   "thing": "seven_eleven",
+   "name": "7-Eleven",
+   "backdrop": "seven_eleven",
+   "portrait": "shopkeeper",
+   "once": false,
+   "beats": [
+    {
+     "text": "Bing-bong. The doors slide open and the cold comes out to greet you like a dog that has missed you.",
+     "choices": [
+      {
+       "label": "A bottle of water",
+       "result": "Fifteen baht, ice cold, gone in four swallows. You hold the empty bottle to your neck like a love letter.",
+       "heal": "cold",
+       "tip": {
+        "text": "Drink plenty of water, there are 7-Eleven convenience stores on almost every corner and take regular breaks in air-conditioned malls or shops.",
+        "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+        "by": "tereza"
+       },
+       "price": {
+        "time_min": 3,
+        "money_baht": 15
+       },
+       "effects": {
+        "energy": 10,
+        "halves": 1
+       }
+      },
+      {
+       "label": "Just stand here. Study the fridge",
+       "result": "Ninety seconds of studying the drinks fridge with great seriousness. The fridge is not fooled. Nor is the person at the till.",
+       "heal": "aircon",
+       "tip": {
+        "text": "A minute in the cold resets you better than pushing on. Buy a water now and then, to be polite.",
+        "by": "ours"
+       },
+       "price": {
+        "time_min": 2
+       },
+       "effects": {
+        "energy": 6,
+        "halves": 1
+       }
+      },
+      {
+       "label": "An umbrella, just in case",
+       "result": "You own an umbrella. This guarantees a cloudless sky until you leave it in a café, at about four.",
+       "souvenir": "umbrella",
+       "sets_flags": [
+        "has_umbrella"
+       ],
+       "tip": {
+        "text": "Rain can come quickly and unexpectedly, so carry a light rain jacket or umbrella (you can buy one at any 7-Eleven)",
+        "url": "https://thailandwithtereza.com/the-best-time-to-visit-bangkok/",
+        "by": "tereza"
+       },
+       "price": {
+        "time_min": 4,
+        "money_baht": 100
+       },
+       "effects": {
+        "memories": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cat",
+   "thing": "cat",
+   "name": "The cat on the scooter",
+   "backdrop": "kerb",
+   "portrait": "sleeping_cat",
+   "beats": [
+    {
+     "text": "A cat is asleep on a parked scooter, one paw over its eyes. The scooter is going nowhere today. Nor, clearly, is the cat.",
+     "choices": [
+      {
+       "label": "One respectful stroke",
+       "result": "One stroke is accepted. The tail says a second would be a mistake. Your audience is over.",
+       "tip": {
+        "text": "Let a street cat come to you, never the other way round. And wash your hands before lunch.",
+        "by": "ours"
+       },
+       "price": {
+        "time_min": 1
+       },
+       "effects": {
+        "memories": 2,
+        "energy": 2
+       }
+      },
+      {
+       "label": "A photo, then tiptoe away",
+       "result": "Your best photo of the day, and the model never opened an eye. It will get more likes than your face ever has.",
+       "tip": {
+        "text": "The best animal photos are taken from one step further back than you would like.",
+        "by": "ours"
+       },
+       "price": {
+        "time_min": 2
+       },
+       "effects": {
+        "memories": 3
+       }
+      },
+      {
+       "label": "Pick it up for a selfie",
+       "result": "For one second you are holding a cat. Then you are holding a mistake. One scratch, and hair on everything you will ever own.",
+       "risk": true,
+       "souvenir": "cat_hair",
+       "memo": "Picked up a sleeping cat for a selfie. The cat had other plans.",
+       "funny": 8,
+       "tip": {
+        "text": "Never pick up a street animal. If one breaks the skin, wash it well and have it looked at the same day.",
+        "by": "ours"
+       },
+       "price": {
+        "time_min": 3
+       },
+       "effects": {
+        "memories": 1,
+        "halves": -1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "disasters": {
+  "tuk_tuk": {
+   "scene": {
+    "id": "kerb",
+    "name": "The kerb",
+    "backdrop": "kerb",
+    "portrait": "tuk_tuk_driver",
+    "beats": [
+     {
+      "text": "The kerb. From your right, getting bigger: a tuk-tuk with fairy lights, a loudspeaker and no plans to slow down.",
+      "choices": [
+       {
+        "label": "Wait",
+        "result": "It goes by in a blur of fairy lights and bass. The driver waves. His passenger films you waiting. You cross like a grown-up.",
+        "tip": {
+         "text": "Traffic drives on the left in Thailand. Look right first, then left, then right again.",
+         "by": "ours"
+        },
+        "price": {
+         "time_min": 1
+        }
+       },
+       {
+        "label": "Dash. You can make it",
+        "result": "You make it. Your left flip-flop does not. It was last seen heading for Hua Lamphong at forty kilometres an hour.",
+        "risk": true,
+        "bad": true,
+        "lostResult": "The second dash takes the second flip-flop. You are barefoot on a pavement you could fry an egg on. The day ends here, hopping.",
+        "souvenir": "flip_flop",
+        "memo": "Raced a tuk-tuk across the road. The tuk-tuk won a flip-flop.",
+        "funny": 9,
+        "tip": {
+         "text": "Traffic drives on the left in Thailand. Look right first. The tuk-tuk was always coming from the right.",
+         "by": "ours"
+        },
+        "effects": {
+         "halves": -2
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "lizard": {
+   "spots": [
+    {
+     "id": "lizard-pier",
+     "near": "pier-marine-department",
+     "lat": 13.73252,
+     "lon": 100.51172
+    },
+    {
+     "id": "lizard-terrace",
+     "near": "baan-rim-naam",
+     "lat": 13.73345,
+     "lon": 100.51168
+    }
+   ],
+   "scene": {
+    "id": "lizard",
+    "name": "Something large by the water",
+    "backdrop": "kerb",
+    "portrait": "monitor_lizard",
+    "beats": [
+     {
+      "text": "By the water, a monitor lizard as long as a sofa is sunbathing, eyes shut. It has not noticed you. It would like that to continue.",
+      "choices": [
+       {
+        "label": "Leave it in peace",
+        "result": "You tiptoe away from a dinosaur. It never knew you existed. It will be a metre longer every time you tell this.",
+        "next": "end",
+        "tip": {
+         "text": "Water monitors live all along Bangkok's canals and river. Left alone, they are harmless and ignore people.",
+         "by": "ours"
+        },
+        "price": {
+         "time_min": 1
+        },
+        "effects": {
+         "memories": 1
+        }
+       },
+       {
+        "label": "A photo, from well back",
+        "result": "Full zoom, one slow flick of the tongue, one perfect frame. The best wildlife photo of your life, taken in the middle of a capital city.",
+        "souvenir": "lizard_photo",
+        "memo": "Photographed a monitor lizard from a sensible distance. Felt like a documentary.",
+        "funny": 5,
+        "next": "end",
+        "tip": {
+         "text": "Water monitors live all along Bangkok's canals and river. Harmless if left alone, so use the zoom, not your feet.",
+         "by": "ours"
+        },
+        "price": {
+         "time_min": 3
+        },
+        "effects": {
+         "memories": 4
+        }
+       },
+       {
+        "label": "Crouch beside it for a selfie",
+        "result": "It opens one eye and puffs its throat out like a bagpipe. You step back smartly, into the water. Both socks.",
+        "risk": true,
+        "bad": true,
+        "souvenir": "wet_socks",
+        "memo": "Tried for a selfie with a monitor lizard. It was not a team effort.",
+        "funny": 8,
+        "tip": {
+         "text": "A puffed-out throat is a water monitor asking you, quite politely, to go away.",
+         "by": "ours"
+        },
+        "price": {
+         "time_min": 2
+        },
+        "effects": {
+         "halves": -1
+        }
+       }
+      ]
+     },
+     {
+      "text": "Wide awake now: throat puffed, tail curled like a question mark. In lizard, this is the last warning. Your socks are full of river.",
+      "choices": [
+       {
+        "label": "Back away, slowly",
+        "result": "You retreat, squelching. It deflates, shuts its eyes and goes back to being a log with opinions. You have been let off.",
+        "tip": {
+         "text": "Water monitors are harmless if left alone. Give one room and it goes straight back to ignoring you.",
+         "by": "ours"
+        },
+        "price": {
+         "time_min": 2
+        },
+        "effects": {
+         "memories": 2
+        }
+       },
+       {
+        "label": "One more go. It is basically posing",
+        "result": "The tail lands once, like a wet belt, and it slides into the river. So, less gracefully, do you.",
+        "risk": true,
+        "bad": true,
+        "lostResult": "The tail lands once, like a wet belt. You go in backwards, phone held high like a trophy. The lizard swims off unbothered. Your day ends here, dripping.",
+        "memo": "Went back for a second selfie with a monitor lizard. Finished the day in the river.",
+        "funny": 10,
+        "tip": {
+         "text": "Water monitors are harmless if left alone. Crowd one and it uses its tail. Keep your distance and never touch.",
+         "by": "ours"
+        },
+        "effects": {
+         "halves": -2
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

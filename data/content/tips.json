@@ -1,0 +1,1073 @@
+{
+ "meta": {
+  "checked": "2026-12-05",
+  "max_behaviour": 5
+ },
+ "tips": [
+  {
+   "id": "T00",
+   "title": "Standing footer (always shown)",
+   "by": "ours",
+   "lead": null,
+   "text": "Opening hours, prices and closed days change. Check before you go.",
+   "url": null,
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    }
+   ],
+   "kind": "footer"
+  },
+  {
+   "id": "T01",
+   "title": "Where to stay, lively version (always shown first unless T02 fires)",
+   "by": "tereza",
+   "lead": null,
+   "text": "If you want to be right in the middle of the action, stay near Yaowarat Road or Wat Mangkon MRT.",
+   "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Where to stay in Bangkok",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok/"
+    }
+   ],
+   "kind": "stay",
+   "when": [
+    {
+     "zoneMost": [
+      "yaowarat",
+      "gate",
+      "sampeng"
+     ]
+    },
+    {
+     "arrive": [
+      "mrt-wat-mangkon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T02",
+   "title": "Where to stay, calm version",
+   "by": "tereza",
+   "lead": null,
+   "text": "Prefer something a little calmer and more characterful? Then look towards Song Wat, Talad Noi, or the quieter edges of Chinatown.",
+   "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Song Wat Road guide",
+     "url": "https://thailandwithtereza.com/song-wat-road-bangkok/"
+    }
+   ],
+   "kind": "stay",
+   "when": [
+    {
+     "zoneMost": [
+      "talad_noi",
+      "song_wat"
+     ]
+    },
+    {
+     "arrive": [
+      "pier-ratchawong",
+      "pier-marine-department"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T03",
+   "title": "Where to stay, on your own",
+   "by": "ours",
+   "lead": null,
+   "text": "Travelling on your own? Tereza has a guide to the areas she would pick.",
+   "url": null,
+   "links": [
+    {
+     "label": "Where to stay on your own",
+     "url": "https://thailandwithtereza.com/where-to-stay-bangkok-solo-female/"
+    },
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    }
+   ],
+   "kind": "stay",
+   "when": [
+    {
+     "card": "table-for-one"
+    }
+   ]
+  },
+  {
+   "id": "T04",
+   "title": "The order of the day",
+   "by": "tereza",
+   "lead": null,
+   "text": "For the ideal visit, come in the late afternoon, explore Song Wat or Talad Noi first, then head into Yaowarat as it starts getting dark.",
+   "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Tereza's Chinatown guide",
+     "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/"
+    }
+   ],
+   "kind": "order"
+  },
+  {
+   "id": "T05",
+   "title": "Midday heat",
+   "by": "tereza",
+   "lead": null,
+   "text": "I would avoid walking around this area in the middle of the day if you do not like heat, as it can get seriously hot.",
+   "url": "https://thailandwithtereza.com/song-wat-road-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Song Wat Road guide",
+     "url": "https://thailandwithtereza.com/song-wat-road-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 7,
+   "mistake": [
+    {
+     "flag": "walked_through_midday_heat"
+    },
+    {
+     "stat": "middayWalkMin",
+     "gte": 40
+    }
+   ]
+  },
+  {
+   "id": "T06",
+   "title": "Water and cool breaks",
+   "by": "tereza",
+   "lead": null,
+   "text": "Drink plenty of water, there are 7-Eleven convenience stores on almost every corner and take regular breaks in air-conditioned malls or shops.",
+   "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Dos and don'ts in Bangkok",
+     "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 7,
+   "mistake": [
+    {
+     "stat": "minEnergy",
+     "lt": 20
+    }
+   ]
+  },
+  {
+   "id": "T07",
+   "title": "Sunburn on a cloudy day",
+   "by": "tereza",
+   "lead": null,
+   "text": "You can get badly sunburned even when it’s cloudy.",
+   "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Thailand packing list",
+     "url": "https://thailandwithtereza.com/thailand-packing-list/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 5,
+   "mistake": [
+    {
+     "flag": "sunburnt"
+    }
+   ]
+  },
+  {
+   "id": "T08",
+   "title": "Rain",
+   "by": "tereza",
+   "lead": null,
+   "text": "Rain can come quickly and unexpectedly, so carry a light rain jacket or umbrella (you can buy one at any 7-Eleven)",
+   "url": "https://thailandwithtereza.com/the-best-time-to-visit-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Best time to visit Bangkok",
+     "url": "https://thailandwithtereza.com/the-best-time-to-visit-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 4,
+   "mistake": [
+    {
+     "flag": "got_soaked"
+    },
+    {
+     "all": [
+      {
+       "card": "downpour"
+      },
+      {
+       "not": {
+        "flag": "has_umbrella"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T09",
+   "title": "Mondays",
+   "by": "tereza",
+   "lead": null,
+   "text": "Avoid Mondays for street food: many Yaowarat stalls close on Mondays, and some restaurants (including Chop Chop and Nai Mong) do too.",
+   "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Tereza's Chinatown guide",
+     "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 8,
+   "mistake": [
+    {
+     "flag": "ignored_monday"
+    },
+    {
+     "stat": "mondayShutters",
+     "gte": 1
+    }
+   ]
+  },
+  {
+   "id": "T10",
+   "title": "The goose",
+   "by": "tereza",
+   "lead": null,
+   "text": "So if you want to be sure of a meal, come around 11am or at 4pm for the second opening, and go during the week if you can.",
+   "url": "https://thailandwithtereza.com/cheap-michelin-restaurants-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Cheap Michelin places in Bangkok",
+     "url": "https://thailandwithtereza.com/cheap-michelin-restaurants-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 8,
+   "mistake": [
+    {
+     "flag": "missed_goose"
+    },
+    {
+     "flag": "waited_at_closed_door"
+    }
+   ],
+   "praise": [
+    {
+     "flag": "ate_goose"
+    }
+   ]
+  },
+  {
+   "id": "T11",
+   "title": "Famous stalls and queues",
+   "by": "tereza",
+   "lead": null,
+   "text": "Go early for the famous spots: Michelin-listed stalls get long queues at peak times, and places like Urai Braised Goose sell out.",
+   "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Where to eat in Bangkok",
+     "url": "https://thailandwithtereza.com/where-to-eat-in-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 3,
+   "mistake": [
+    {
+     "stat": "queuedMin",
+     "gte": 20
+    }
+   ]
+  },
+  {
+   "id": "T12",
+   "title": "Picking a street food stall",
+   "by": "tereza",
+   "lead": null,
+   "text": "Go where locals eat and choose places where the food is prepared fresh right in front of you. Avoid fried meat that has been sitting in the sun for hours.",
+   "url": "https://thailandwithtereza.com/where-to-eat-in-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Where to eat in Bangkok",
+     "url": "https://thailandwithtereza.com/where-to-eat-in-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 9,
+   "mistake": [
+    {
+     "flag": "dodgy_stomach"
+    }
+   ],
+   "praise": [
+    {
+     "flag": "ate_where_locals_eat"
+    }
+   ]
+  },
+  {
+   "id": "T13",
+   "title": "Pace yourself",
+   "by": "tereza",
+   "lead": null,
+   "text": "Come hungry and share every dish, so you can try more places in one evening.",
+   "url": "https://thailandwithtereza.com/yaowarat-road-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Yaowarat Road guide",
+     "url": "https://thailandwithtereza.com/yaowarat-road-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 7,
+   "mistake": [
+    {
+     "flag": "full_by_noon"
+    },
+    {
+     "flag": "over_ordered"
+    }
+   ],
+   "praise": [
+    {
+     "flag": "shared_a_dish"
+    },
+    {
+     "flag": "paced_myself"
+    }
+   ]
+  },
+  {
+   "id": "T14",
+   "title": "Cash",
+   "by": "tereza",
+   "lead": null,
+   "text": "Bring cash: most street stalls and small restaurants don’t accept cards, so carry small notes.",
+   "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Dos and don'ts in Bangkok",
+     "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 6,
+   "mistake": [
+    {
+     "flag": "paid_atm_fee"
+    },
+    {
+     "flag": "big_note_small_stall"
+    }
+   ]
+  },
+  {
+   "id": "T15",
+   "title": "Tuk-tuk without a price",
+   "by": "tereza",
+   "lead": null,
+   "text": "the golden rule is to negotiate the price before you get in, otherwise, you might be unpleasantly surprised at the end of the ride.",
+   "url": "https://thailandwithtereza.com/bangkok-transport-guide/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Getting around Bangkok",
+     "url": "https://thailandwithtereza.com/bangkok-transport-guide/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 6,
+   "mistake": [
+    {
+     "flag": "tuktuk_no_price"
+    }
+   ]
+  },
+  {
+   "id": "T16",
+   "title": "The electric tuk-tuk app",
+   "by": "tereza",
+   "lead": null,
+   "text": "If you want the tuk-tuk experience without the haggling, use the MuvMi app instead.",
+   "url": "https://thailandwithtereza.com/bangkok-transport-guide/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "The electric tuk-tuk app",
+     "url": "https://thailandwithtereza.com/muvmi-bangkok-electric-tuk-tuk/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 2,
+   "mistake": [
+    {
+     "stat": "tukTukRides",
+     "gte": 1
+    }
+   ],
+   "praise": [
+    {
+     "flag": "used_muvmi"
+    }
+   ]
+  },
+  {
+   "id": "T17",
+   "title": "Fell for a scam",
+   "by": "tereza",
+   "lead": null,
+   "text": "Other red flags include someone offering you a “special” tuk-tuk tour at a very low price, or telling you that the temple you’re heading to is closed and offering to take you somewhere else instead.",
+   "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Dos and don'ts in Bangkok",
+     "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 10,
+   "mistake": [
+    {
+     "flag": "fell_for_temple_closed"
+    },
+    {
+     "flag": "fell_for_cheap_tour"
+    }
+   ]
+  },
+  {
+   "id": "T18",
+   "title": "Dodged a scam",
+   "by": "tereza",
+   "lead": "You spotted it. The temple was open and the twenty baht tour was never twenty baht.",
+   "text": "Bangkok is generally very safe, but like any major city, there are a few common tourist scams.",
+   "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Dos and don'ts in Bangkok",
+     "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "praise": [
+    {
+     "all": [
+      {
+       "flag": "dodged_scam"
+      },
+      {
+       "not": {
+        "flag": "fell_for_temple_closed"
+       }
+      },
+      {
+       "not": {
+        "flag": "fell_for_cheap_tour"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T19",
+   "title": "Taxi and the meter",
+   "by": "tereza",
+   "lead": null,
+   "text": "Always insist on using the meter, and if they refuse, simply get another taxi.",
+   "url": "https://thailandwithtereza.com/bangkok-transport-guide/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Getting around Bangkok",
+     "url": "https://thailandwithtereza.com/bangkok-transport-guide/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 6,
+   "mistake": [
+    {
+     "flag": "paid_fixed_taxi"
+    }
+   ],
+   "praise": [
+    {
+     "flag": "insisted_on_meter"
+    }
+   ]
+  },
+  {
+   "id": "T20",
+   "title": "Stuck in traffic",
+   "by": "tereza",
+   "lead": null,
+   "text": "Many first-time visitors assume taxis are the easiest way to get around, but Bangkok traffic can turn short distances into very long rides.",
+   "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Getting around Bangkok",
+     "url": "https://thailandwithtereza.com/bangkok-transport-guide/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 5,
+   "mistake": [
+    {
+     "flag": "stuck_in_traffic"
+    },
+    {
+     "flag": "abandoned_taxi"
+    },
+    {
+     "stat": "taxiMin",
+     "gte": 30
+    }
+   ]
+  },
+  {
+   "id": "T21",
+   "title": "The MRT",
+   "by": "tereza",
+   "lead": null,
+   "text": "The easiest way to get to Chinatown is the MRT Blue Line. There’s no BTS Skytrain station in the area.",
+   "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "How the MRT works",
+     "url": "https://thailandwithtereza.com/mrt-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 1,
+   "mistake": [
+    {
+     "stat": "usedMrt",
+     "eq": 0
+    }
+   ],
+   "praise": [
+    {
+     "flag": "tapped_card_mrt"
+    }
+   ]
+  },
+  {
+   "id": "T22",
+   "title": "The river boat",
+   "by": "tereza",
+   "lead": null,
+   "text": "river boats are one of the cheapest, fastest, and most scenic ways to get around Bangkok, especially when road traffic is at a complete standstill.",
+   "url": "https://thailandwithtereza.com/bangkok-transport-guide/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Getting around Bangkok",
+     "url": "https://thailandwithtereza.com/bangkok-transport-guide/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 1,
+   "mistake": [
+    {
+     "stat": "usedBoat",
+     "eq": 0
+    }
+   ],
+   "praise": [
+    {
+     "flag": "took_boat"
+    }
+   ]
+  },
+  {
+   "id": "T23",
+   "title": "Temple dress",
+   "by": "tereza",
+   "lead": null,
+   "text": "Dress for temples: bring something to cover your shoulders and knees if you plan to visit Wat Traimit or Wat Mangkon.",
+   "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Best temples in Bangkok",
+     "url": "https://thailandwithtereza.com/best-temples-in-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 6,
+   "mistake": [
+    {
+     "flag": "sold_own_cover_up"
+    },
+    {
+     "stat": "turnedBack",
+     "gte": 1
+    }
+   ]
+  },
+  {
+   "id": "T24",
+   "title": "Temple closing times",
+   "by": "ours",
+   "lead": null,
+   "text": "See the temples before the street food. Wat Mangkon closes at 4:30 PM on weekdays and Wat Traimit at 5 PM.",
+   "url": null,
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Best temples in Bangkok",
+     "url": "https://thailandwithtereza.com/best-temples-in-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 4,
+   "mistake": [
+    {
+     "flag": "saved_temple_for_real_trip"
+    },
+    {
+     "stat": "lateTemple",
+     "gte": 1
+    }
+   ]
+  },
+  {
+   "id": "T25",
+   "title": "Shoes",
+   "by": "tereza",
+   "lead": null,
+   "text": "If you see a pile of shoes at the entrance, it’s a clear sign you should take yours off too.",
+   "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Dos and don'ts in Bangkok",
+     "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 2,
+   "mistake": [
+    {
+     "card": "pile-of-shoes",
+     "choice": 2
+    }
+   ]
+  },
+  {
+   "id": "T26",
+   "title": "Toilets and café stops",
+   "by": "tereza",
+   "lead": null,
+   "text": "Use cafés as rest stops: there are very few public toilets, so plan a coffee break around Song Wat or Talad Noi.",
+   "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Best cafés in Bangkok",
+     "url": "https://thailandwithtereza.com/best-cafes-in-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 3,
+   "mistake": [
+    {
+     "card": "the-search",
+     "choice": 1
+    }
+   ]
+  },
+  {
+   "id": "T27",
+   "title": "Too many stops",
+   "by": "tereza",
+   "lead": null,
+   "text": "During your stay, try to visit a maximum of two or three major sights per day, then slow down.",
+   "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Dos and don'ts in Bangkok",
+     "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 5,
+   "mistake": [
+    {
+     "flag": "overplanned"
+    },
+    {
+     "all": [
+      {
+       "stat": "placesVisited",
+       "gte": 9
+      },
+      {
+       "stat": "endEnergy",
+       "lt": 20
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T28",
+   "title": "Photos without the crowd",
+   "by": "tereza",
+   "lead": null,
+   "text": "when I went at 9 AM, it was almost completely empty, which was perfect for taking photos in the soft morning light and enjoying the area without crowds.",
+   "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Talad Noi guide",
+     "url": "https://thailandwithtereza.com/talad-noi-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 3,
+   "mistake": [
+    {
+     "card": "take-forty-seven",
+     "choice": 0
+    },
+    {
+     "stat": "lateMurals",
+     "gte": 1
+    }
+   ]
+  },
+  {
+   "id": "T29",
+   "title": "Weekend crowds on Song Wat",
+   "by": "tereza",
+   "lead": null,
+   "text": "I love it here, but it gets super packed on weekend afternoons, so come on a weekday if you can.",
+   "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Song Wat Road guide",
+     "url": "https://thailandwithtereza.com/song-wat-road-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 3,
+   "mistake": [
+    {
+     "stat": "songWatWeekend",
+     "gte": 1
+    }
+   ]
+  },
+  {
+   "id": "T30",
+   "title": "Lost in the lanes",
+   "by": "tereza",
+   "lead": null,
+   "text": "The lanes here all look similar and there are no street signs to speak of, so you will be following the map on your phone the whole way.",
+   "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Talad Noi guide",
+     "url": "https://thailandwithtereza.com/talad-noi-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 5,
+   "mistake": [
+    {
+     "flag": "walked_into_something"
+    },
+    {
+     "stat": "zombieBumps",
+     "gte": 1
+    }
+   ]
+  },
+  {
+   "id": "T31",
+   "title": "Crowded lanes",
+   "by": "tereza",
+   "lead": null,
+   "text": "Keep your bag in front: Sampeng Lane and Yaowarat get extremely crowded, so keep your phone and wallet close.",
+   "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Tereza's Chinatown guide",
+     "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 2,
+   "mistake": [
+    {
+     "card": "flag-and-forty"
+    },
+    {
+     "stat": "sampengMetres",
+     "gte": 250
+    }
+   ]
+  },
+  {
+   "id": "T32",
+   "title": "Shoes for walking",
+   "by": "tereza",
+   "lead": null,
+   "text": "Wear comfortable shoes: pavements are narrow and uneven, and in the evening the stalls spill into the road, so watch out for motorbikes.",
+   "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Thailand packing list",
+     "url": "https://thailandwithtereza.com/thailand-packing-list/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 2,
+   "mistake": [
+    {
+     "stat": "metres",
+     "gte": 4000
+    }
+   ]
+  },
+  {
+   "id": "T33",
+   "title": "A few Thai words",
+   "by": "tereza",
+   "lead": null,
+   "text": "learning a few basic phrases, and actually using them, will put an even bigger smile on the faces of locals.",
+   "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Dos and don'ts in Bangkok",
+     "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "praise": [
+    {
+     "flag": "asked_a_local"
+    },
+    {
+     "card": "khop-khun",
+     "choice": 0
+    }
+   ]
+  },
+  {
+   "id": "T34",
+   "title": "Quiet on the train",
+   "by": "tereza",
+   "lead": null,
+   "text": "People rarely make loud phone calls, shout, or sit with their legs stretched out into other people’s space.",
+   "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "How the MRT works",
+     "url": "https://thailandwithtereza.com/mrt-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 5,
+   "mistake": [
+    {
+     "flag": "loud_on_the_train"
+    }
+   ]
+  },
+  {
+   "id": "T35",
+   "title": "A food tour next time",
+   "by": "tereza",
+   "lead": null,
+   "text": "I tried foods I’d never dare to order myself and visited places I’d normally walk past.",
+   "url": "https://thailandwithtereza.com/things-to-do-in-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Her food tour review",
+     "url": "https://thailandwithtereza.com/bangkok-food-tour-review/"
+    }
+   ],
+   "kind": "behaviour",
+   "cost": 2,
+   "mistake": [
+    {
+     "stat": "foodStops",
+     "lt": 4
+    }
+   ],
+   "praise": [
+    {
+     "flag": "wants_food_tour"
+    }
+   ]
+  },
+  {
+   "id": "T36",
+   "title": "Yaowarat, done right",
+   "by": "tereza",
+   "lead": null,
+   "text": "The best time to come is in the evening, from 5 to 6 PM, when the stalls start setting up.",
+   "url": "https://thailandwithtereza.com/yaowarat-road-bangkok/",
+   "links": [
+    {
+     "label": "Where to stay in Chinatown",
+     "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok-chinatown/"
+    },
+    {
+     "label": "Yaowarat Road guide",
+     "url": "https://thailandwithtereza.com/yaowarat-road-bangkok/"
+    }
+   ],
+   "kind": "behaviour",
+   "praise": [
+    {
+     "stat": "yaowaratRightTime",
+     "gte": 1
+    }
+   ]
+  }
+ ]
+}

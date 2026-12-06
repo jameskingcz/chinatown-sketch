@@ -1,0 +1,1818 @@
+{
+ "meta": {
+  "checked": "2026-12-05",
+  "credit": "© OpenStreetMap contributors"
+ },
+ "bounding_box": {
+  "south": 13.731,
+  "west": 100.503,
+  "north": 13.7445,
+  "east": 100.518
+ },
+ "closedLines": {
+  "default": [
+   "Shutters down. {name} is not expecting you.",
+   "Closed. {name} has a life outside you.",
+   "Shut. A cat inside watches you read the sign."
+  ],
+  "ba-hao": [
+   "Ba Hao wakes up at five. It is not five."
+  ],
+  "yaowarat-road": [
+   "Gold shops and traffic. The stalls are at home, having a lie down until five."
+  ],
+  "thai-crispy-pancake-yaowarat": [
+   "No pancake stand yet. The pancakes come out with the neon."
+  ],
+  "ba-hao-tian-mi": [
+   "Pudding is an evening thing. Come back when the signs are on."
+  ],
+  "urai-braised-goose": [
+   "Shutters down. The goose keeps office hours, just not yours."
+  ],
+  "monday": [
+   "It is Monday. {name} is doing what you should be doing: nothing."
+  ],
+  "soldOut": [
+   "Sold out. The tray is empty and somebody is wiping it. Back at four."
+  ]
+ },
+ "places": [
+  {
+   "id": "urai-braised-goose",
+   "name": "Urai Braised Goose",
+   "kind": "street_food_eatery",
+   "lat": 13.7381643,
+   "lon": 100.5075246,
+   "zone": "song_wat",
+   "position": "osm",
+   "foodie": 3,
+   "maxDishes": 1,
+   "closedLines": [
+    "Shutters down. The goose keeps office hours, just not yours."
+   ],
+   "quote": {
+    "text": "Their specialty is braised goose, which is incredibly soft and, with the vinegary-garlicky dip and coriander, also absolutely delicious.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      600,
+      780
+     ],
+     [
+      960,
+      1140
+     ]
+    ],
+    "closedDays": [],
+    "status": "unverified",
+    "sellsOut": true
+   },
+   "dishes": [
+    {
+     "id": "goose",
+     "name": "Braised goose, small plate",
+     "price": 250,
+     "real": true,
+     "size": 28,
+     "time": 20,
+     "energy": 10,
+     "kind": "goose",
+     "tags": [
+      "michelin",
+      "bird",
+      "stool"
+     ],
+     "drink": false,
+     "line": "The trophy. It sells out, and it knows it."
+    }
+   ]
+  },
+  {
+   "id": "lanzhou-noodles",
+   "name": "Lanzhou Noodles",
+   "kind": "restaurant",
+   "lat": 13.7412564,
+   "lon": 100.5083513,
+   "zone": "yaowarat",
+   "position": "osm",
+   "foodie": 3,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "Lanzhou Noodles is my go-to for hand-pulled noodles made fresh at the entrance.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      600,
+      1440
+     ]
+    ],
+    "closedDays": [],
+    "status": "unverified"
+   },
+   "dishes": [
+    {
+     "id": "beef-noodles",
+     "name": "Hand-pulled beef noodles",
+     "price": 150,
+     "real": false,
+     "size": 32,
+     "time": 22,
+     "energy": 12,
+     "kind": "noodles",
+     "tags": [
+      "slurp"
+     ],
+     "drink": false,
+     "line": "Two minutes ago this bowl was one lump of dough."
+    }
+   ]
+  },
+  {
+   "id": "nai-ek-roll-noodle",
+   "name": "Nai Ek Roll Noodle",
+   "kind": "restaurant",
+   "lat": 13.7402203,
+   "lon": 100.5098357,
+   "zone": "yaowarat",
+   "position": "osm",
+   "foodie": 3,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "Nai Ek Roll Noodle serves rolled rice noodles and pork in a peppery broth, and it’s one of Chinatown’s most famous spots.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      480,
+      1440
+     ]
+    ],
+    "closedDays": [],
+    "status": "unverified"
+   },
+   "dishes": [
+    {
+     "id": "rolled-noodles",
+     "name": "Rolled rice noodles in peppery broth",
+     "price": 80,
+     "real": false,
+     "size": 26,
+     "time": 15,
+     "energy": 8,
+     "kind": "noodles",
+     "tags": [
+      "slurp"
+     ],
+     "drink": false,
+     "line": "Peppery. You will sweat. You were sweating anyway."
+    }
+   ]
+  },
+  {
+   "id": "nai-mong-hoi-thod",
+   "name": "Nai Mong Fry Oyster (Nai Mong Hoi Thod)",
+   "kind": "street_food_eatery",
+   "lat": 13.7420413,
+   "lon": 100.5106525,
+   "zone": "yaowarat",
+   "position": "osm",
+   "foodie": 3,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "I found this place in the Michelin Guide, and it’s super simple, with a few plastic chairs and small tables on the street.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      600,
+      960
+     ]
+    ],
+    "weekendWindows": [
+     [
+      600,
+      1140
+     ]
+    ],
+    "closedDays": [
+     1,
+     2
+    ],
+    "status": "conflict"
+   },
+   "dishes": [
+    {
+     "id": "omelette-s",
+     "name": "Oyster omelette, S",
+     "price": 80,
+     "real": false,
+     "size": 18,
+     "time": 12,
+     "energy": 5,
+     "kind": "seafood",
+     "tags": [
+      "michelin",
+      "sea",
+      "stool"
+     ],
+     "drink": false,
+     "line": "S. This is a marathon."
+    },
+    {
+     "id": "omelette-m",
+     "name": "Oyster omelette, M",
+     "price": 110,
+     "real": false,
+     "size": 30,
+     "time": 15,
+     "energy": 8,
+     "kind": "seafood",
+     "tags": [
+      "michelin",
+      "sea",
+      "stool"
+     ],
+     "drink": false,
+     "line": "M. Nobody boasts about the M."
+    },
+    {
+     "id": "omelette-xl",
+     "name": "Oyster omelette, XL",
+     "price": 200,
+     "real": false,
+     "size": 70,
+     "time": 20,
+     "energy": -10,
+     "kind": "seafood",
+     "tags": [
+      "michelin",
+      "sea",
+      "stool"
+     ],
+     "drink": false,
+     "line": "XL. You are on holiday. Your stomach is not.",
+     "sets_flag": "full_by_noon"
+    }
+   ]
+  },
+  {
+   "id": "chop-chop-cook-shop",
+   "name": "Chop Chop Cook Shop",
+   "kind": "restaurant",
+   "lat": 13.7412735,
+   "lon": 100.5083858,
+   "zone": "yaowarat",
+   "position": "approximate",
+   "foodie": 3,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "Chop Chop Cook Shop is a Michelin-listed sit-down restaurant with great prawn wonton soup and a beautiful bar upstairs.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      720,
+      1320
+     ]
+    ],
+    "closedDays": [
+     1
+    ],
+    "status": "unverified"
+   },
+   "dishes": [
+    {
+     "id": "wonton-soup",
+     "name": "Prawn wonton soup",
+     "price": 180,
+     "real": false,
+     "size": 30,
+     "time": 30,
+     "energy": 18,
+     "kind": "sitdown",
+     "tags": [
+      "michelin",
+      "slurp",
+      "sea"
+     ],
+     "drink": false,
+     "line": "A chair with a back. A bar upstairs. You may never leave."
+    }
+   ]
+  },
+  {
+   "id": "jam-jam-chinatown",
+   "name": "Jam Jam Chinatown",
+   "kind": "restaurant",
+   "lat": 13.7416511,
+   "lon": 100.5114459,
+   "zone": "yaowarat",
+   "position": "approximate",
+   "foodie": 2,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "I went for the beef boat noodles, which had been on my list for a while, and they were tasty.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      390,
+      1380
+     ]
+    ],
+    "closedDays": [],
+    "status": "unverified"
+   },
+   "dishes": [
+    {
+     "id": "boat-noodles",
+     "name": "Beef boat noodles",
+     "price": 160,
+     "real": false,
+     "size": 28,
+     "time": 20,
+     "energy": 12,
+     "kind": "noodles",
+     "tags": [
+      "slurp"
+     ],
+     "drink": false,
+     "line": "No boat. You check under the table anyway."
+    }
+   ]
+  },
+  {
+   "id": "yaowarat-road",
+   "name": "Yaowarat Road",
+   "kind": "street",
+   "lat": 13.7412735,
+   "lon": 100.5083858,
+   "zone": "yaowarat",
+   "position": "osm",
+   "foodie": 3,
+   "maxDishes": 1,
+   "closedLines": [
+    "Gold shops and traffic. The stalls are at home, having a lie down until five."
+   ],
+   "quote": {
+    "text": "I once walked it around midday, and it felt surprisingly calm. The real transformation happens after sunset, when the stalls roll out and the pavements fill up.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      1020,
+      1440
+     ]
+    ],
+    "closedDays": [
+     1
+    ],
+    "status": "unverified"
+   },
+   "dishes": [
+    {
+     "id": "soy-ice-cream",
+     "name": "Soybean ice cream",
+     "price": 50,
+     "real": false,
+     "size": 10,
+     "time": 5,
+     "energy": 8,
+     "kind": "cold",
+     "tags": [
+      "cold",
+      "sweet",
+      "standing"
+     ],
+     "drink": false,
+     "line": "Ice cream made of beans. Trust the beans.",
+     "standing": true
+    },
+    {
+     "id": "pa-tong-go",
+     "name": "Pa tong go with pandan custard",
+     "price": 60,
+     "real": false,
+     "size": 16,
+     "time": 6,
+     "energy": 5,
+     "kind": "sweet",
+     "tags": [
+      "sweet",
+      "standing"
+     ],
+     "drink": false,
+     "line": "Chinese doughnuts and green custard. Yes, green.",
+     "standing": true
+    },
+    {
+     "id": "stall-omelette",
+     "name": "Oyster omelette from a stall",
+     "price": 100,
+     "real": false,
+     "size": 30,
+     "time": 12,
+     "energy": 5,
+     "kind": "seafood",
+     "tags": [
+      "sea",
+      "stool"
+     ],
+     "drink": false,
+     "line": "A wok, a flame and a stool the height of your ankle."
+    }
+   ]
+  },
+  {
+   "id": "ba-hao-tian-mi",
+   "name": "Ba Hao Tian Mi",
+   "kind": "dessert_shop",
+   "lat": 13.7409405,
+   "lon": 100.5110891,
+   "zone": "yaowarat",
+   "position": "osm",
+   "foodie": 3,
+   "maxDishes": 1,
+   "closedLines": [
+    "Pudding is an evening thing. Come back when the signs are on."
+   ],
+   "quote": {
+    "text": "I went with black sesame, and to be honest, it looked super strange when it arrived, with a layer of dark grey powder on top of thick sesame cream.",
+    "url": "https://thailandwithtereza.com/yaowarat-road-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      1020,
+      1440
+     ]
+    ],
+    "closedDays": [],
+    "status": "placeholder"
+   },
+   "dishes": [
+    {
+     "id": "sesame-pudding",
+     "name": "Black sesame pudding",
+     "price": 128,
+     "real": true,
+     "size": 16,
+     "time": 12,
+     "energy": 8,
+     "kind": "sweet",
+     "tags": [
+      "sweet",
+      "strange"
+     ],
+     "drink": false,
+     "line": "Arrives under grey dust. Trust the grey dust."
+    }
+   ]
+  },
+  {
+   "id": "thai-crispy-pancake-yaowarat",
+   "name": "Thai Crispy Pancake @ Yaowarat (stand)",
+   "kind": "street_food_stall",
+   "lat": 13.7412735,
+   "lon": 100.5083858,
+   "zone": "yaowarat",
+   "position": "approximate",
+   "foodie": 3,
+   "maxDishes": 1,
+   "closedLines": [
+    "No pancake stand yet. The pancakes come out with the neon."
+   ],
+   "quote": {
+    "text": "The pancakes look like small taco shells filled with sweet white cream and topped with either yellow egg yolk threads or orange minced shrimp.",
+    "url": "https://thailandwithtereza.com/yaowarat-road-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      1020,
+      1440
+     ]
+    ],
+    "closedDays": [
+     1
+    ],
+    "status": "placeholder"
+   },
+   "dishes": [
+    {
+     "id": "pancakes",
+     "name": "Crispy pancakes, box of seven",
+     "price": 100,
+     "real": true,
+     "size": 14,
+     "time": 8,
+     "energy": 5,
+     "kind": "sweet",
+     "tags": [
+      "sweet",
+      "strange",
+      "standing"
+     ],
+     "drink": false,
+     "line": "Seven tiny tacos. Some are sweet. Some are shrimp. Good luck.",
+     "standing": true
+    }
+   ]
+  },
+  {
+   "id": "hua-seng-hong",
+   "name": "Hua Seng Hong Restaurant",
+   "kind": "restaurant",
+   "lat": 13.7408245,
+   "lon": 100.5091373,
+   "zone": "yaowarat",
+   "position": "osm",
+   "foodie": 2,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": null,
+   "hours": {
+    "windows": [
+     [
+      600,
+      1320
+     ]
+    ],
+    "closedDays": [],
+    "status": "placeholder"
+   },
+   "dishes": [
+    {
+     "id": "duck-noodles",
+     "name": "Duck noodles",
+     "price": 75,
+     "real": true,
+     "size": 28,
+     "time": 15,
+     "energy": 10,
+     "kind": "noodles",
+     "tags": [
+      "bird",
+      "slurp"
+     ],
+     "drink": false,
+     "line": "Cheaper than your coffee was."
+    }
+   ]
+  },
+  {
+   "id": "khiri-thai-tea",
+   "name": "KHIRI Thai Tea Flagship Store",
+   "kind": "drinks",
+   "lat": 13.7371772,
+   "lon": 100.5130125,
+   "zone": "gate",
+   "position": "approximate",
+   "foodie": 2,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "When I’m here, I like to stop for a Thai milk tea at the KHIRI Thai Tea Flagship Store. It’s super delicious.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      600,
+      1140
+     ]
+    ],
+    "closedDays": [],
+    "status": "placeholder"
+   },
+   "dishes": [
+    {
+     "id": "thai-milk-tea",
+     "name": "Thai milk tea",
+     "price": 70,
+     "real": false,
+     "size": 8,
+     "time": 4,
+     "energy": 10,
+     "kind": "sweet",
+     "tags": [
+      "standing"
+     ],
+     "drink": true,
+     "line": "The first sugar of the day. It will not be the last.",
+     "standing": true
+    }
+   ]
+  },
+  {
+   "id": "ba-hao",
+   "name": "Ba Hao",
+   "kind": "bar_restaurant",
+   "lat": 13.7402486,
+   "lon": 100.5140595,
+   "zone": "gate",
+   "position": "osm",
+   "foodie": 2,
+   "maxDishes": 1,
+   "closedLines": [
+    "Ba Hao wakes up at five. It is not five."
+   ],
+   "quote": {
+    "text": "I personally love Ba Hao, a small, red-lit space serving delicious Chinese-inspired small plates and even better cocktails.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      1020,
+      1440
+     ]
+    ],
+    "closedDays": [],
+    "status": "unverified"
+   },
+   "dishes": [
+    {
+     "id": "scallion-pancakes",
+     "name": "Scallion pancakes",
+     "price": 180,
+     "real": false,
+     "size": 20,
+     "time": 20,
+     "energy": 10,
+     "kind": "sitdown",
+     "tags": [],
+     "drink": false,
+     "line": "Order these. Then order them again."
+    },
+    {
+     "id": "beef-dumplings",
+     "name": "Beef dumplings",
+     "price": 220,
+     "real": false,
+     "size": 22,
+     "time": 20,
+     "energy": 10,
+     "kind": "sitdown",
+     "tags": [],
+     "drink": false,
+     "line": "Small plates. Large feelings."
+    }
+   ]
+  },
+  {
+   "id": "sunset-coffee-roasters",
+   "name": "Sunset Coffee Roasters",
+   "kind": "cafe",
+   "lat": 13.73621,
+   "lon": 100.5136738,
+   "zone": "talad_noi",
+   "position": "osm",
+   "foodie": 2,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "I stumbled upon this place on my way to Chinatown and honestly have been thinking about that coffee for weeks.",
+    "url": "https://thailandwithtereza.com/best-cafes-in-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      450,
+      1050
+     ]
+    ],
+    "closedDays": [],
+    "status": "conflict"
+   },
+   "dishes": [
+    {
+     "id": "coffee",
+     "name": "Coffee",
+     "price": 100,
+     "real": false,
+     "size": 4,
+     "time": 12,
+     "energy": 12,
+     "kind": "coffee",
+     "tags": [
+      "roaster"
+     ],
+     "drink": true,
+     "line": "Good coffee, calm R&B. One more song."
+    }
+   ]
+  },
+  {
+   "id": "song-wat-coffee-roasters",
+   "name": "Song Wat Coffee Roasters (SCR)",
+   "kind": "cafe",
+   "lat": 13.7375726,
+   "lon": 100.5085237,
+   "zone": "song_wat",
+   "position": "approximate",
+   "foodie": 2,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "Song Wat Coffee Roasters: a super tiny café, but the beans they roast make amazing coffee, and it’s worth the wait.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      600,
+      1020
+     ]
+    ],
+    "closedDays": [],
+    "status": "placeholder"
+   },
+   "dishes": [
+    {
+     "id": "coffee",
+     "name": "Coffee",
+     "price": 110,
+     "real": false,
+     "size": 4,
+     "time": 15,
+     "energy": 12,
+     "kind": "coffee",
+     "tags": [
+      "roaster"
+     ],
+     "drink": true,
+     "line": "Seats six. You are number nine."
+    }
+   ]
+  },
+  {
+   "id": "fv",
+   "name": "FV",
+   "kind": "juice_bar",
+   "lat": 13.7388792,
+   "lon": 100.506361,
+   "zone": "song_wat",
+   "position": "osm",
+   "foodie": 3,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "Their speciality is juices and granitas made from local ingredients, as well as little treats. The mangosteen granita was to die for.",
+    "url": "https://thailandwithtereza.com/song-wat-road-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      600,
+      1080
+     ]
+    ],
+    "closedDays": [],
+    "status": "placeholder"
+   },
+   "dishes": [
+    {
+     "id": "granita",
+     "name": "Mangosteen granita",
+     "price": 120,
+     "real": false,
+     "size": 8,
+     "time": 10,
+     "energy": 20,
+     "kind": "cold",
+     "tags": [
+      "cold",
+      "strange"
+     ],
+     "drink": true,
+     "line": "A fruit you cannot spell, served as snow."
+    }
+   ]
+  },
+  {
+   "id": "30-6-songwat",
+   "name": "30_6 Songwat",
+   "kind": "courtyard_shops",
+   "lat": 13.7378496,
+   "lon": 100.5078491,
+   "zone": "song_wat",
+   "position": "osm",
+   "foodie": 1,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "It has a few shops, plenty of places to sit, a few restaurants, and a shop with sliced pizza.",
+    "url": "https://thailandwithtereza.com/song-wat-road-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      600,
+      1140
+     ]
+    ],
+    "closedDays": [],
+    "status": "unverified"
+   },
+   "dishes": [
+    {
+     "id": "pizza-slice",
+     "name": "A slice of pizza",
+     "price": 120,
+     "real": false,
+     "size": 24,
+     "time": 10,
+     "energy": 6,
+     "kind": "pizza",
+     "tags": [
+      "river"
+     ],
+     "drink": false,
+     "line": "Pizza. In Chinatown. Nobody is judging. Everybody is judging."
+    }
+   ]
+  },
+  {
+   "id": "mother-roaster",
+   "name": "Mother Roaster Talad Noi",
+   "kind": "cafe",
+   "lat": 13.732996,
+   "lon": 100.5123095,
+   "zone": "talad_noi",
+   "position": "osm",
+   "foodie": 2,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "If you fancy a coffee stop, head to Mother Roaster Talad Noi, which is located inside an old house.",
+    "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      600,
+      1080
+     ]
+    ],
+    "closedDays": [],
+    "status": "placeholder"
+   },
+   "dishes": [
+    {
+     "id": "coffee",
+     "name": "Coffee in the old house",
+     "price": 110,
+     "real": false,
+     "size": 4,
+     "time": 15,
+     "energy": 12,
+     "kind": "coffee",
+     "tags": [
+      "roaster",
+      "oldhouse"
+     ],
+     "drink": true,
+     "line": "On the mural street. Follow the smell, not the map."
+    }
+   ]
+  },
+  {
+   "id": "hong-sieng-kong",
+   "name": "Hong Sieng Kong",
+   "kind": "cafe",
+   "lat": 13.7347427,
+   "lon": 100.5115917,
+   "zone": "talad_noi",
+   "position": "osm",
+   "foodie": 2,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "Try Hong Sieng Kong Café, located in an area called Talad Noi. The café closes at 8 PM and offers plenty of seating, as well as an outdoor terrace right by the river.",
+    "url": "https://thailandwithtereza.com/what-to-do-in-bangkok-in-the-evening/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      600,
+      1200
+     ]
+    ],
+    "closedDays": [],
+    "status": "conflict"
+   },
+   "dishes": [
+    {
+     "id": "terrace-drink",
+     "name": "Iced drink on the river terrace",
+     "price": 120,
+     "real": false,
+     "size": 6,
+     "time": 20,
+     "energy": 18,
+     "kind": "cold",
+     "tags": [
+      "river",
+      "cold"
+     ],
+     "drink": true,
+     "line": "Boats go past. You do not."
+    }
+   ]
+  },
+  {
+   "id": "32bar-turtle-car",
+   "name": "Antique Turtle Car and 32 Bar",
+   "kind": "photo_spot_and_drinks",
+   "lat": 13.7339907,
+   "lon": 100.5121525,
+   "zone": "talad_noi",
+   "position": "osm",
+   "foodie": 1,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "This is one of Talad Noi’s iconic photo spots: the rusty old Beetle car placed next to 32 Bar, which sells specialty chocolate drinks.",
+    "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      600,
+      1080
+     ]
+    ],
+    "closedDays": [],
+    "status": "placeholder"
+   },
+   "dishes": [
+    {
+     "id": "chocolate",
+     "name": "Speciality chocolate drink",
+     "price": 140,
+     "real": false,
+     "size": 10,
+     "time": 10,
+     "energy": 8,
+     "kind": "sweet",
+     "tags": [
+      "sweet"
+     ],
+     "drink": true,
+     "line": "Next to a Beetle that has not moved since before you were born."
+    }
+   ]
+  },
+  {
+   "id": "vanich-house",
+   "name": "Vanich House",
+   "kind": "shop_cafe",
+   "lat": 13.7350188,
+   "lon": 100.5115434,
+   "zone": "talad_noi",
+   "position": "osm",
+   "foodie": 0,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "This rustic restored wooden house hides a workshop, café, and shops selling décor, clothes, and souvenirs, so it’s a nice little shopping stop.",
+    "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      600,
+      1080
+     ]
+    ],
+    "closedDays": [],
+    "status": "placeholder"
+   },
+   "dishes": [
+    {
+     "id": "coffee",
+     "name": "Coffee in the wooden house",
+     "price": 100,
+     "real": false,
+     "size": 4,
+     "time": 12,
+     "energy": 10,
+     "kind": "coffee",
+     "tags": [
+      "oldhouse"
+     ],
+     "drink": true,
+     "line": "You also nearly buy a lamp."
+    }
+   ]
+  },
+  {
+   "id": "timo-and-tintin",
+   "name": "Timo and Tintin",
+   "kind": "cafe",
+   "lat": 13.7351654,
+   "lon": 100.5114717,
+   "zone": "talad_noi",
+   "position": "osm",
+   "foodie": 1,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "Timo and Tintin — I loved their cups",
+    "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      540,
+      1080
+     ]
+    ],
+    "closedDays": [],
+    "status": "unverified"
+   },
+   "dishes": [
+    {
+     "id": "coffee",
+     "name": "Coffee in a very nice cup",
+     "price": 100,
+     "real": false,
+     "size": 4,
+     "time": 12,
+     "energy": 10,
+     "kind": "coffee",
+     "tags": [],
+     "drink": true,
+     "line": "You consider stealing the cup. You do not steal the cup."
+    }
+   ]
+  },
+  {
+   "id": "so-heng-tai",
+   "name": "So Heng Tai House",
+   "kind": "historic_house_cafe",
+   "lat": 13.7336206,
+   "lon": 100.5121101,
+   "zone": "talad_noi",
+   "position": "osm",
+   "foodie": 1,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "You can enter the courtyard for a fee of 50 THB, which can later be deducted from a drink at the café inside.",
+    "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      540,
+      1080
+     ]
+    ],
+    "closedDays": [],
+    "status": "unverified"
+   },
+   "dishes": [
+    {
+     "id": "courtyard-drink",
+     "name": "A drink in the courtyard",
+     "price": 100,
+     "real": false,
+     "size": 5,
+     "time": 25,
+     "energy": 10,
+     "kind": "cold",
+     "tags": [
+      "oldhouse"
+     ],
+     "drink": true,
+     "line": "Fifty baht to get in, and the fifty comes off your drink."
+    }
+   ]
+  },
+  {
+   "id": "baan-rim-naam",
+   "name": "Baan Rim Naam Talad Noi",
+   "kind": "cafe_restaurant",
+   "lat": 13.7334218,
+   "lon": 100.5118388,
+   "zone": "talad_noi",
+   "position": "osm",
+   "foodie": 1,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "If you don’t feel like a chocolate drink, check out Baan Rim Naam Talad Noi café instead.",
+    "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      600,
+      1080
+     ]
+    ],
+    "closedDays": [],
+    "status": "placeholder"
+   },
+   "dishes": [
+    {
+     "id": "river-drink",
+     "name": "A drink by the water",
+     "price": 110,
+     "real": false,
+     "size": 5,
+     "time": 18,
+     "energy": 15,
+     "kind": "cold",
+     "tags": [
+      "river"
+     ],
+     "drink": true,
+     "line": "For when you cannot face a chocolate drink."
+    }
+   ]
+  },
+  {
+   "id": "wat-traimit",
+   "name": "Wat Traimit (Golden Buddha)",
+   "kind": "temple",
+   "lat": 13.7380904,
+   "lon": 100.5136289,
+   "zone": "gate",
+   "position": "osm",
+   "foodie": 0,
+   "maxDishes": 1,
+   "look": {
+    "text": "Shoes off, voice down. You stay a quiet while.",
+    "time": 20,
+    "energy": 5,
+    "memories": 3,
+    "fee": 100,
+    "feeReal": true,
+    "needs": "has_cover_up",
+    "turnedBack": "Shoulders and knees, says the kind person at the gate. You are wearing neither sleeves nor a plan."
+   },
+   "closedLines": null,
+   "quote": {
+    "text": "It’s quite small compared to some of the other temples in Bangkok, and it’s home to the world’s largest solid-gold Buddha statue, weighing around 5.5 tonnes.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      480,
+      1020
+     ]
+    ],
+    "closedDays": [],
+    "status": "unverified"
+   },
+   "dishes": []
+  },
+  {
+   "id": "wat-mangkon-kamalawat",
+   "name": "Wat Mangkon Kamalawat",
+   "kind": "temple",
+   "lat": 13.7435258,
+   "lon": 100.5095773,
+   "zone": "yaowarat",
+   "position": "osm",
+   "foodie": 0,
+   "maxDishes": 1,
+   "look": {
+    "text": "Red lanterns, incense, and for ten minutes nobody is in a hurry.",
+    "time": 12,
+    "energy": 5,
+    "memories": 3,
+    "needs": "has_cover_up",
+    "turnedBack": "Shoulders and knees, says the kind person at the gate. Yours are both on show."
+   },
+   "closedLines": null,
+   "quote": {
+    "text": "When I visited, there were hundreds of red lanterns hanging from the ceiling and plenty of incense in the air.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      480,
+      990
+     ]
+    ],
+    "weekendWindows": [
+     [
+      480,
+      1050
+     ]
+    ],
+    "closedDays": [],
+    "status": "unverified"
+   },
+   "dishes": []
+  },
+  {
+   "id": "wat-chakrawat",
+   "name": "Wat Chakrawat (crocodile temple)",
+   "kind": "temple",
+   "lat": 13.7416574,
+   "lon": 100.5038324,
+   "zone": "sampeng",
+   "position": "osm",
+   "foodie": 0,
+   "maxDishes": 1,
+   "look": {
+    "text": "A quiet yard and a pond. You count the logs twice.",
+    "time": 10,
+    "energy": 3,
+    "memories": 2
+   },
+   "closedLines": null,
+   "quote": {
+    "text": "Just west of Sampeng Lane, Wat Chakrawat is one of Bangkok’s quirkiest temples, as it keeps crocodiles in a pond in its grounds.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      540,
+      1020
+     ]
+    ],
+    "closedDays": [],
+    "status": "placeholder"
+   },
+   "dishes": []
+  },
+  {
+   "id": "chinatown-gate",
+   "name": "Chinatown Gate (Odeon Circle)",
+   "kind": "landmark",
+   "lat": 13.7371754,
+   "lon": 100.5129798,
+   "zone": "gate",
+   "position": "osm",
+   "foodie": 0,
+   "maxDishes": 1,
+   "look": {
+    "text": "Big, red, gold. You are officially in Chinatown.",
+    "time": 2,
+    "energy": 0,
+    "memories": 1
+   },
+   "closedLines": null,
+   "quote": {
+    "text": "The big red-and-gold Chinese gate at Odeon Circle marks the official entrance to Chinatown.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      0,
+      1440
+     ]
+    ],
+    "closedDays": [],
+    "status": "n/a"
+   },
+   "dishes": []
+  },
+  {
+   "id": "sampeng-lane",
+   "name": "Sampeng Lane (Soi Wanit 1)",
+   "kind": "market_lane",
+   "lat": 13.740381,
+   "lon": 100.507296,
+   "zone": "sampeng",
+   "position": "osm",
+   "foodie": 0,
+   "maxDishes": 1,
+   "look": {
+    "text": "Ribbon, buttons, phone cases, more ribbon. You shuffle. Everyone shuffles.",
+    "time": 6,
+    "energy": -3,
+    "memories": 2
+   },
+   "closedLines": null,
+   "quote": {
+    "text": "It’s hectic, noisy and often packed. It’s not my favourite part of Chinatown, but it’s interesting if you want to see the commercial side of the district. Most shops close by late afternoon, so come during the day.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      0,
+      1440
+     ]
+    ],
+    "closedDays": [],
+    "status": "n/a"
+   },
+   "dishes": []
+  },
+  {
+   "id": "bangkok-kunsthalle",
+   "name": "Bangkok Kunsthalle",
+   "kind": "gallery",
+   "lat": 13.7402997,
+   "lon": 100.5146751,
+   "zone": "gate",
+   "position": "osm",
+   "foodie": 0,
+   "maxDishes": 1,
+   "look": {
+    "text": "Crumbling walls, bare concrete, art you do not understand and like anyway.",
+    "time": 20,
+    "energy": 5,
+    "memories": 3
+   },
+   "closedLines": null,
+   "quote": {
+    "text": "The building was left derelict for years, and they’ve kept its crumbling walls, exposed concrete and faded details, which makes every exhibition feel a little unexpected.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      840,
+      1200
+     ]
+    ],
+    "closedDays": [
+     1,
+     2
+    ],
+    "status": "unverified"
+   },
+   "dishes": []
+  },
+  {
+   "id": "hon-wong-kung-shrine",
+   "name": "Hon Wong Kung Shrine",
+   "kind": "shrine",
+   "lat": 13.7328072,
+   "lon": 100.5122077,
+   "zone": "talad_noi",
+   "position": "osm",
+   "foodie": 0,
+   "maxDishes": 1,
+   "look": {
+    "text": "The lane ends, the river begins and it goes quiet. You stand still for once.",
+    "time": 6,
+    "energy": 6,
+    "memories": 2
+   },
+   "closedLines": null,
+   "quote": {
+    "text": "It’s right next to the river, and there was almost no one there during my visit.",
+    "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      540,
+      1020
+     ]
+    ],
+    "closedDays": [],
+    "status": "placeholder"
+   },
+   "dishes": []
+  },
+  {
+   "id": "talad-noi-museum",
+   "name": "Talad Noi Museum",
+   "kind": "museum",
+   "lat": 13.735041,
+   "lon": 100.5112538,
+   "zone": "talad_noi",
+   "position": "osm",
+   "foodie": 0,
+   "maxDishes": 1,
+   "look": {
+    "text": "Free, small and beautifully cold. You read every label twice to stay longer.",
+    "time": 15,
+    "energy": 15,
+    "memories": 2,
+    "airCon": true
+   },
+   "closedLines": null,
+   "quote": {
+    "text": "It’s quite small, but I really appreciated the air conditioning inside because it was very hot when I visited.",
+    "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      600,
+      1020
+     ]
+    ],
+    "closedDays": [],
+    "status": "placeholder"
+   },
+   "dishes": []
+  },
+  {
+   "id": "soi-wanit-2",
+   "name": "Soi Wanit 2 (car parts street)",
+   "kind": "street",
+   "lat": 13.7336359,
+   "lon": 100.5129339,
+   "zone": "talad_noi",
+   "position": "osm",
+   "foodie": 0,
+   "maxDishes": 1,
+   "look": {
+    "text": "Engine blocks stacked like sweets, and a Robocop made of spare parts guarding them.",
+    "time": 3,
+    "energy": 0,
+    "memories": 2
+   },
+   "closedLines": null,
+   "quote": {
+    "text": "This street is full of workshops with huge piles of car parts stacked in front of the shops. Some of them even have massive elephants and Robocop figures made out of metal.",
+    "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      0,
+      1440
+     ]
+    ],
+    "closedDays": [],
+    "status": "n/a"
+   },
+   "dishes": []
+  },
+  {
+   "id": "talad-noi-street-art",
+   "name": "Talad Noi street art lane",
+   "kind": "street_art",
+   "lat": 13.7331482,
+   "lon": 100.5120554,
+   "zone": "talad_noi",
+   "position": "osm",
+   "foodie": 0,
+   "maxDishes": 1,
+   "look": {
+    "text": "Murals round every corner. So is a queue for each one.",
+    "time": 5,
+    "energy": 0,
+    "memories": 2
+   },
+   "closedLines": null,
+   "quote": {
+    "text": "After that, I turned left into a small street filled with colorful murals scattered through narrow lane between old Chinese shophouses and workshops.",
+    "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      0,
+      1440
+     ]
+    ],
+    "closedDays": [],
+    "status": "n/a"
+   },
+   "dishes": []
+  },
+  {
+   "id": "bumblebee-statue",
+   "name": "Bumblebee statue (Yotha Road)",
+   "kind": "photo_spot",
+   "lat": 13.7319171,
+   "lon": 100.5136384,
+   "zone": "talad_noi",
+   "position": "osm",
+   "foodie": 0,
+   "maxDishes": 1,
+   "look": {
+    "text": "A giant yellow robot with a roundabout to itself. It does not transform. You checked.",
+    "time": 2,
+    "energy": 0,
+    "memories": 1
+   },
+   "closedLines": null,
+   "quote": {
+    "text": "at the intersection of Yotha Road and Soi Wanit 2, I came across a small round square with a Bumblebee Transformer statue right in the middle.",
+    "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      0,
+      1440
+     ]
+    ],
+    "closedDays": [],
+    "status": "n/a"
+   },
+   "dishes": []
+  },
+  {
+   "id": "optimus-prime-statue",
+   "name": "Transformer statue at the start of Song Wat Road",
+   "kind": "photo_spot",
+   "lat": 13.7362198,
+   "lon": 100.5135415,
+   "zone": "talad_noi",
+   "position": "osm",
+   "foodie": 0,
+   "maxDishes": 1,
+   "look": {
+    "text": "A very large robot on a roundabout. \"Turn left at the robot\" is a real direction here.",
+    "time": 2,
+    "energy": 0,
+    "memories": 1
+   },
+   "closedLines": null,
+   "quote": {
+    "text": "You’ll see the roundabout with the massive Optimus Prime statue and Sunset Coffee Roasters, which serves delicious coffee.",
+    "url": "https://thailandwithtereza.com/song-wat-road-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      0,
+      1440
+     ]
+    ],
+    "closedDays": [],
+    "status": "n/a"
+   },
+   "dishes": []
+  },
+  {
+   "id": "song-wat-road",
+   "name": "Song Wat Road",
+   "kind": "street",
+   "lat": 13.7375726,
+   "lon": 100.5085237,
+   "zone": "song_wat",
+   "position": "osm",
+   "foodie": 2,
+   "maxDishes": 1,
+   "look": {
+    "text": "Old warehouses, new cafés and a smell of dried things you cannot name.",
+    "time": 2,
+    "energy": 0,
+    "memories": 1
+   },
+   "closedLines": null,
+   "quote": {
+    "text": "I’d suggest coming around 10 AM or in the early evening during the week.",
+    "url": "https://thailandwithtereza.com/song-wat-road-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      0,
+      1440
+     ]
+    ],
+    "closedDays": [],
+    "status": "n/a"
+   },
+   "dishes": []
+  },
+  {
+   "id": "song-wat-elephants-mural",
+   "name": "Elephants mural (Song Wat)",
+   "kind": "street_art",
+   "lat": 13.737081,
+   "lon": 100.5089577,
+   "zone": "song_wat",
+   "position": "osm",
+   "foodie": 0,
+   "maxDishes": 1,
+   "look": {
+    "text": "Elephants the height of a house, on the wall of a car park.",
+    "time": 3,
+    "energy": 0,
+    "memories": 2
+   },
+   "closedLines": null,
+   "quote": {
+    "text": "You’ll see paintings of massive bao dumplings, colourful fish with Chinese letters, and a few-metres-tall elephants on the walls surrounding the local parking lot.",
+    "url": "https://thailandwithtereza.com/song-wat-road-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      0,
+      1440
+     ]
+    ],
+    "closedDays": [],
+    "status": "n/a"
+   },
+   "dishes": []
+  },
+  {
+   "id": "the-warehouse",
+   "name": "The Warehouse Talad Noi",
+   "kind": "community_space",
+   "lat": 13.7338215,
+   "lon": 100.5144907,
+   "zone": "talad_noi",
+   "position": "osm",
+   "foodie": 1,
+   "maxDishes": 1,
+   "closedLines": null,
+   "quote": {
+    "text": "The Warehouse is a community centre in an old building, housing all kinds of events, from flea markets to live music.",
+    "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      660,
+      1110
+     ]
+    ],
+    "closedDays": [],
+    "status": "placeholder"
+   },
+   "dishes": [
+    {
+     "id": "ice-cream",
+     "name": "Ice cream",
+     "price": 80,
+     "real": false,
+     "size": 10,
+     "time": 8,
+     "energy": 10,
+     "kind": "cold",
+     "tags": [
+      "cold",
+      "sweet"
+     ],
+     "drink": false,
+     "line": "Next to a rack of vintage shirts you nearly buy."
+    }
+   ]
+  }
+ ],
+ "transport": [
+  {
+   "id": "mrt-wat-mangkon",
+   "name": "MRT Wat Mangkon (Blue Line, BL29)",
+   "kind": "mrt_station",
+   "lat": 13.7422095,
+   "lon": 100.5099097,
+   "zone": "yaowarat",
+   "foodie": 0,
+   "maxDishes": 0,
+   "quote": {
+    "text": "Wat Mangkon: the best stop for the heart of Chinatown, Yaowarat Road and Wat Mangkon temple",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      0,
+      1440
+     ]
+    ],
+    "closedDays": [],
+    "status": "n/a"
+   },
+   "dishes": []
+  },
+  {
+   "id": "mrt-hua-lamphong",
+   "name": "MRT Hua Lamphong (Blue Line, BL28)",
+   "kind": "mrt_station",
+   "lat": 13.7375708,
+   "lon": 100.517135,
+   "zone": "gate",
+   "foodie": 0,
+   "maxDishes": 0,
+   "quote": {
+    "text": "Hua Lamphong: best for Wat Traimit, the Chinatown Gate and Talad Noi",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      0,
+      1440
+     ]
+    ],
+    "closedDays": [],
+    "status": "n/a"
+   },
+   "dishes": []
+  },
+  {
+   "id": "pier-ratchawong",
+   "name": "Ratchawong Pier (N5)",
+   "kind": "river_pier",
+   "lat": 13.7384651,
+   "lon": 100.5043646,
+   "zone": "sampeng",
+   "foodie": 0,
+   "maxDishes": 0,
+   "quote": {
+    "text": "Take the orange-flag Chao Phraya Express Boat to Ratchawong Pier (N5). It’s ideal if you’re staying near the river or coming from the Old Town.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      0,
+      1440
+     ]
+    ],
+    "closedDays": [],
+    "status": "n/a"
+   },
+   "dishes": []
+  },
+  {
+   "id": "pier-marine-department",
+   "name": "Marine Department Pier (N4)",
+   "kind": "river_pier",
+   "lat": 13.7324943,
+   "lon": 100.5118793,
+   "zone": "talad_noi",
+   "foodie": 0,
+   "maxDishes": 0,
+   "quote": {
+    "text": "right below Saphan Taksin BTS is Sathorn Pier, where you can take a boat to Si Phraya or Marine Department Pier (which is at Talad Noi).",
+    "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+    "by": "tereza"
+   },
+   "hours": {
+    "windows": [
+     [
+      0,
+      1440
+     ]
+    ],
+    "closedDays": [],
+    "status": "n/a"
+   },
+   "dishes": []
+  }
+ ]
+}

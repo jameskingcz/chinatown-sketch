@@ -1,0 +1,932 @@
+{
+ "meta": {
+  "checked": "2026-12-05"
+ },
+ "squares": [
+  {
+   "id": "michelin",
+   "label": "Something the Michelin people got to first",
+   "hint": "Three places on this map are in the guide. One of them sells out."
+  },
+  {
+   "id": "bird",
+   "label": "Something that used to honk or quack",
+   "hint": "Goose on Song Wat Road. Duck on Yaowarat."
+  },
+  {
+   "id": "slurp",
+   "label": "Something you have to slurp",
+   "hint": "Noodles or soup. Slurping is correct."
+  },
+  {
+   "id": "sea",
+   "label": "Something that lived in the sea",
+   "hint": "Oysters and prawns count."
+  },
+  {
+   "id": "cold",
+   "label": "Something cold enough to hurt your teeth",
+   "hint": "Granita, ice cream, anything with ice in it."
+  },
+  {
+   "id": "stool",
+   "label": "Something eaten on a plastic stool",
+   "hint": "The lower the stool, the better the lunch."
+  },
+  {
+   "id": "strange",
+   "label": "Something you cannot identify",
+   "hint": "If it looks like a mistake, order it."
+  },
+  {
+   "id": "sweet",
+   "label": "Something your dentist would have views on",
+   "hint": "Most of them come out with the neon."
+  },
+  {
+   "id": "river",
+   "label": "Something with a view of the river",
+   "hint": "Talad Noi and Song Wat Road both reach the water."
+  },
+  {
+   "id": "oldhouse",
+   "label": "Something inside a house older than your grandad",
+   "hint": "Talad Noi. Look for old wood."
+  },
+  {
+   "id": "roaster",
+   "label": "Coffee from people who roast their own",
+   "hint": "The clue is in the name. Three names."
+  },
+  {
+   "id": "standing",
+   "label": "Something eaten standing up",
+   "hint": "No chair, no problem."
+  },
+  {
+   "id": "neon",
+   "rule": "after_1700",
+   "label": "Something after the neon comes on",
+   "hint": "Anything eaten from five o'clock. Save room."
+  },
+  {
+   "id": "shared",
+   "rule": "shared",
+   "label": "Something you only ate half of",
+   "hint": "Share a dish. More room for the next place."
+  },
+  {
+   "id": "early",
+   "rule": "before_1000",
+   "label": "Something before ten in the morning",
+   "hint": "Not much is open. That is the puzzle."
+  },
+  {
+   "id": "free",
+   "rule": "free",
+   "label": "It is Monday. Have this one.",
+   "hint": "Half the street is shut. You need the help."
+  }
+ ],
+ "hazards": {
+  "influencer": {
+   "name": "Take Forty-Seven",
+   "portrait": "influencer",
+   "card": "take-forty-seven",
+   "sfx": "bump",
+   "roams": [
+    "talad_noi",
+    "song_wat",
+    "yaowarat"
+   ],
+   "idle": [
+    "Hi guys! Hidden gem!",
+    "Hidden gem, you guys!",
+    "Wait, one more take."
+   ],
+   "special": [
+    {
+     "zones": [
+      "yaowarat"
+     ],
+     "from": 1020,
+     "text": "\"Hidden gem!\" It is five o'clock on Yaowarat. Four hundred people are in the shot. Three of them are also filming.",
+     "effects": {
+      "time_min": 1
+     }
+    }
+   ],
+   "bumps": [
+    {
+     "text": "\"Hi guys! Hidden gem!\" You walk through the shot. You are in the video now.",
+     "effects": {
+      "time_min": 1
+     }
+    },
+    {
+     "text": "\"Hidden gem, you guys!\" It is a mural. There is a queue for the mural.",
+     "effects": {
+      "time_min": 1
+     }
+    },
+    {
+     "text": "\"Total hidden gem!\" It is a 7-Eleven.",
+     "effects": {
+      "time_min": 1
+     }
+    },
+    {
+     "text": "\"NOBODY knows about this hidden gem!\" It is Yaowarat Road. It has six lanes and its own postcode.",
+     "effects": {
+      "time_min": 1
+     }
+    },
+    {
+     "text": "\"You guys, a hidden gem!\" It is the MRT station. It is on the map. It IS the map.",
+     "effects": {
+      "time_min": 1
+     }
+    },
+    {
+     "text": "\"Hidden gem!\" She is filming you now. You are the hidden gem. Wave.",
+     "effects": {
+      "memories": 1
+     }
+    }
+   ],
+   "sets_flag": "photobombed",
+   "counts": "photobombs"
+  },
+  "tour_group": {
+   "name": "The Flag and the Forty",
+   "portrait": "tour_flag",
+   "card": "flag-and-forty",
+   "sfx": "bump",
+   "roams": [
+    "sampeng",
+    "gate",
+    "yaowarat"
+   ],
+   "idle": [
+    "This way! No. That way!",
+    "Is everybody here? Thirty-nine... forty."
+   ],
+   "bumps": [
+    {
+     "text": "Forty matching hats close around you. For a moment you are on a tour.",
+     "effects": {
+      "time_min": 2,
+      "energy": -2
+     }
+    },
+    {
+     "text": "Absorbed again. Somebody hands you a sticker with a number on it. You are forty-one.",
+     "effects": {
+      "time_min": 2,
+      "energy": -2
+     }
+    },
+    {
+     "text": "The flag goes up. You stop. You do not know why you stopped. You are one of them now.",
+     "effects": {
+      "time_min": 3,
+      "energy": -2
+     }
+    }
+   ],
+   "speed": {
+    "factor": 0.5,
+    "seconds": 6
+   }
+  },
+  "phone_zombie": {
+   "name": "Head Down",
+   "portrait": "phone_zombie",
+   "card": null,
+   "sfx": "bump",
+   "roams": [
+    "talad_noi",
+    "song_wat",
+    "yaowarat",
+    "gate",
+    "sampeng"
+   ],
+   "idle": [
+    "...",
+    "It says turn left. Which left?"
+   ],
+   "bumps": [
+    {
+     "text": "A man following a blue dot walks into you, says sorry to a lamp post and carries on.",
+     "effects": {
+      "energy": -2
+     }
+    },
+    {
+     "text": "Another one. She was reading a review of the pavement you are both standing on.",
+     "effects": {
+      "energy": -2
+     }
+    },
+    {
+     "text": "Phone zombie. You are starting to tell them apart by their cases.",
+     "effects": {
+      "energy": -2
+     }
+    }
+   ]
+  },
+  "tank_top": {
+   "name": "Tank Top at the Gate",
+   "portrait": "tank_top",
+   "card": "tank-top-at-the-gate",
+   "sfx": "bump",
+   "roams": [
+    "gate"
+   ],
+   "idle": [
+    "It is a VEST. It is basically a shirt.",
+    "What if I hold my arms like this?"
+   ],
+   "bumps": [
+    {
+     "text": "A man in a vest and very small shorts, already a bit pink. He eyes your sleeves with interest.",
+     "effects": {}
+    },
+    {
+     "text": "Him again. He has bought elephant trousers and is wearing them as a shawl.",
+     "effects": {}
+    },
+    {
+     "text": "He got in. He would like you to know he got in.",
+     "effects": {
+      "memories": 1
+     }
+    },
+    {
+     "text": "He is out again. \"They made me whisper,\" he says, at full volume.",
+     "effects": {}
+    }
+   ]
+  },
+  "twenty_years": {
+   "name": "The Man Who Knows Thailand",
+   "portrait": "twenty_years",
+   "card": "man-who-knows-thailand",
+   "sfx": "bump",
+   "roams": [
+    "song_wat",
+    "talad_noi"
+   ],
+   "idle": [
+    "Twenty years I have been coming here.",
+    "Of course, it was better before.",
+    "What you have to understand is..."
+   ],
+   "special": [
+    {
+     "zones": [
+      "song_wat"
+     ],
+     "from": 780,
+     "text": "\"You cannot get good goose any more.\" The goose shop is just along the road. It sold out at one.",
+     "effects": {
+      "time_min": 2,
+      "energy": -2
+     }
+    }
+   ],
+   "bumps": [
+    {
+     "text": "\"Twenty years I have been coming here.\" You did not ask.",
+     "effects": {
+      "time_min": 2,
+      "energy": -2
+     }
+    },
+    {
+     "text": "\"Of course, it was better before.\" Before what, he does not say.",
+     "effects": {
+      "time_min": 2,
+      "energy": -2
+     }
+    },
+    {
+     "text": "\"You should have seen this street in 2004.\" It was this street.",
+     "effects": {
+      "time_min": 2,
+      "energy": -2
+     }
+    },
+    {
+     "text": "\"I knew this place before the guidebooks.\" He is pointing at a 7-Eleven.",
+     "effects": {
+      "time_min": 2,
+      "energy": -2
+     }
+    },
+    {
+     "text": "\"Twenty-one years now.\" You have been listening for quite a while.",
+     "effects": {
+      "time_min": 3,
+      "energy": -3
+     }
+    }
+   ]
+  },
+  "trouser_seller": {
+   "name": "Elephant Trousers",
+   "portrait": "trouser_seller",
+   "card": null,
+   "sfx": "coin",
+   "roams": [
+    "gate",
+    "yaowarat",
+    "sampeng"
+   ],
+   "idle": [
+    "Elephant trousers!",
+    "Elephant trousers. You know you want them."
+   ],
+   "idleAfter": [
+    "Nice trousers."
+   ],
+   "bumps": [
+    {
+     "text": "You now own elephant trousers. You do not remember deciding to. So does everyone within forty metres.",
+     "effects": {
+      "money_baht": -120,
+      "memories": 1
+     },
+     "sets_flag": "has_elephant_trousers",
+     "also_flag": "has_cover_up",
+     "needsMoney": 120,
+     "broke": "Elephant trousers, 120 baht. You count your coins. The elephants look disappointed."
+    },
+    {
+     "text": "Elephant trousers? You are wearing them. He suggests a second pair, for evenings.",
+     "effects": {}
+    },
+    {
+     "text": "You pass the rail again. Your trousers recognise their family.",
+     "effects": {}
+    }
+   ]
+  },
+  "tuk_tuk": {
+   "name": "A tuk-tuk that does not stop",
+   "portrait": null,
+   "card": null,
+   "sfx": "bump",
+   "roams": [
+    "yaowarat",
+    "gate"
+   ],
+   "idle": [],
+   "bumps": [
+    {
+     "text": "A tuk-tuk misses you by the width of a noodle. The driver waves. You wave. Your knees do not.",
+     "effects": {
+      "energy": -4
+     }
+    },
+    {
+     "text": "Tuk-tuk. You are getting better at this. You are not getting good at this.",
+     "effects": {
+      "energy": -3
+     }
+    }
+   ]
+  },
+  "handcart": {
+   "name": "The handcart",
+   "portrait": null,
+   "card": null,
+   "sfx": "bump",
+   "roams": [
+    "sampeng",
+    "song_wat"
+   ],
+   "idle": [],
+   "bumps": [
+    {
+     "text": "A handcart of fabric has right of way. It has always had right of way. You flatten yourself against a wall of buttons.",
+     "effects": {
+      "time_min": 1
+     }
+    },
+    {
+     "text": "The handcart again. You are the one who is in the way here, and you both know it.",
+     "effects": {
+      "time_min": 1
+     }
+    }
+   ]
+  },
+  "pigeon": {
+   "name": "Pigeons",
+   "portrait": null,
+   "card": null,
+   "sfx": "bump",
+   "roams": [
+    "yaowarat",
+    "gate",
+    "song_wat"
+   ],
+   "idle": [],
+   "bumps": [
+    {
+     "text": "A pigeon looks at you. You have nothing it wants. It tells the others.",
+     "effects": {}
+    }
+   ],
+   "withFood": [
+    {
+     "text": "A pigeon makes a serious offer for your snack. You decline. It was not really an offer.",
+     "effects": {
+      "energy": -1
+     }
+    },
+    {
+     "text": "The pigeons have had a meeting about you.",
+     "effects": {
+      "energy": -1
+     }
+    }
+   ]
+  },
+  "drip": {
+   "name": "Air-con drip",
+   "portrait": null,
+   "card": null,
+   "sfx": "splash",
+   "roams": [
+    "yaowarat",
+    "sampeng",
+    "song_wat",
+    "talad_noi",
+    "gate"
+   ],
+   "idle": [],
+   "bumps": [
+    {
+     "text": "An air-con unit drips on your head. It is the coolest you have felt all day.",
+     "effects": {
+      "energy": 1
+     }
+    },
+    {
+     "text": "Drip. You stand under it on purpose this time.",
+     "effects": {
+      "energy": 1
+     }
+    }
+   ]
+  },
+  "cat": {
+   "name": "The cat on the scooter",
+   "portrait": null,
+   "card": null,
+   "sfx": "purr",
+   "roams": [
+    "talad_noi",
+    "song_wat",
+    "sampeng"
+   ],
+   "idle": [],
+   "bumps": [
+    {
+     "text": "The cat on the scooter accepts one stroke, then looks at you as if you owe rent.",
+     "effects": {
+      "memories": 1,
+      "energy": 2
+     }
+    },
+    {
+     "text": "The cat allows it. Do not push your luck.",
+     "effects": {
+      "energy": 1
+     }
+    },
+    {
+     "text": "The cat has had enough of you and says so with one eye.",
+     "effects": {}
+    }
+   ],
+   "nice": true
+  },
+  "receipt": {
+   "name": "The receipt you caught",
+   "portrait": null,
+   "card": null,
+   "sfx": "coin",
+   "roams": [
+    "sampeng",
+    "yaowarat"
+   ],
+   "idle": [],
+   "bumps": [
+    {
+     "text": "Got it. It is a receipt for twenty baht. You have never felt so organised.",
+     "effects": {
+      "memories": 1
+     }
+    },
+    {
+     "text": "Caught again. You are getting good at this. It is not a skill anyone needs.",
+     "effects": {}
+    }
+   ],
+   "nice": true
+  },
+  "fan": {
+   "name": "The shop fan",
+   "portrait": null,
+   "card": null,
+   "sfx": "bump",
+   "roams": [
+    "sampeng",
+    "yaowarat"
+   ],
+   "idle": [],
+   "bumps": [
+    {
+     "text": "A shop fan takes your receipt and files it under the river.",
+     "effects": {
+      "energy": 1
+     }
+    },
+    {
+     "text": "The fan again. You stand in front of it with your arms out. Nobody says anything.",
+     "effects": {
+      "energy": 2
+     }
+    }
+   ]
+  },
+  "seven_eleven": {
+   "name": "7-Eleven doorway",
+   "portrait": null,
+   "card": null,
+   "sfx": "coin",
+   "roams": [
+    "yaowarat",
+    "gate",
+    "song_wat",
+    "sampeng",
+    "talad_noi"
+   ],
+   "idle": [],
+   "bumps": [
+    {
+     "text": "Bing-bong. A bottle of water and eleven seconds of the best air in Asia.",
+     "effects": {
+      "money_baht": -15,
+      "energy": 10,
+      "time_min": 3
+     },
+     "needsMoney": 15,
+     "broke": "Bing-bong. You cannot afford water. You stand in the doorway anyway."
+    },
+    {
+     "text": "Bing-bong. More water. The person at the till has started to nod at you.",
+     "effects": {
+      "money_baht": -15,
+      "energy": 8,
+      "time_min": 3
+     },
+     "needsMoney": 15,
+     "broke": "Bing-bong. No money. Free air."
+    },
+    {
+     "text": "Bing-bong. You hum the jingle on the way out. You will hum it for a week.",
+     "effects": {
+      "money_baht": -15,
+      "energy": 8,
+      "time_min": 3
+     },
+     "needsMoney": 15,
+     "broke": "Bing-bong. No money. You hum the jingle anyway."
+    }
+   ],
+   "nice": true
+  },
+  "puddle": {
+   "name": "A puddle",
+   "portrait": null,
+   "card": null,
+   "sfx": "splash",
+   "roams": [
+    "yaowarat",
+    "sampeng",
+    "song_wat",
+    "talad_noi",
+    "gate"
+   ],
+   "idle": [],
+   "bumps": [
+    {
+     "text": "You step in the puddle. It is deeper than it looked. It is always deeper than it looked.",
+     "effects": {
+      "energy": -1
+     }
+    }
+   ]
+  }
+ },
+ "zombieLines": [
+  "You walk into a lamp post while reading the map. The lamp post has seen this before.",
+  "Head down, blue dot, parked scooter. The scooter was not moving. You were.",
+  "You are the phone zombie now. A tourist steps round you and tuts."
+ ],
+ "napLines": [
+  "You sit down \"for a second\" in a café. Forty-five minutes later you wake up with a menu stuck to your face.",
+  "Energy: none. A café chair catches you. You dream about goose."
+ ],
+ "fullLines": [
+  "You are full. Not politely full. Structurally full. Walk it off.",
+  "There is no room. Your stomach has put up a sign. Go for a walk."
+ ],
+ "brokeLines": [
+  "You count your notes. Then your coins. Then you put the menu down."
+ ],
+ "doneLines": [
+  "You have eaten here today. They remember. Try somewhere new."
+ ],
+ "blockedLines": [
+  "You are still digesting your earlier decisions. Give it a while."
+ ],
+ "luckyLines": [
+  "Somehow, you get away with it. No harm done this time."
+ ],
+ "home": {
+  "place": "back home, 6°C, raining",
+  "lines": [
+   {
+    "if": {
+     "flag": "loud_on_the_train"
+    },
+    "from": "Dave",
+    "text": "Heard you on the train, mate. So did the train. Raining here."
+   },
+   {
+    "if": {
+     "card": "big-man-abroad"
+    },
+    "from": "Dave",
+    "text": "A man on your train told me everything is cheap. Is everything cheap? Raining here."
+   },
+   {
+    "if": {
+     "flag": "fell_for_temple_closed"
+    },
+    "from": "Mum",
+    "text": "Lovely ring! Is it meant to be green? Raining here."
+   },
+   {
+    "if": {
+     "flag": "fell_for_cheap_tour"
+    },
+    "from": "Your sister",
+    "text": "Twenty baht for a whole tour? What a bargain. What did you see? Raining here."
+   },
+   {
+    "if": {
+     "flag": "dodgy_stomach"
+    },
+    "from": "Mum",
+    "text": "I TOLD you to eat where it is busy. Drink water. Raining here."
+   },
+   {
+    "if": {
+     "stat": "bingoFull"
+    },
+    "from": "Gran",
+    "text": "A full card! I have played bingo every Thursday for thirty years and never once won a goose. Raining here."
+   },
+   {
+    "if": {
+     "stat": "naps",
+     "gte": 1
+    },
+    "from": "Your sister",
+    "text": "You flew eleven hours to fall asleep in a café? You can do that here. In the rain."
+   },
+   {
+    "if": {
+     "flag": "ignored_monday"
+    },
+    "from": "Your sister",
+    "text": "Street food on a Monday? Even I read the guide. Raining here."
+   },
+   {
+    "if": {
+     "flag": "has_elephant_trousers"
+    },
+    "from": "Dad",
+    "text": "Nice trousers. Your cousin has the same ones. So does his dad. Raining here."
+   },
+   {
+    "if": {
+     "flag": "ate_goose"
+    },
+    "from": "Dad",
+    "text": "You queued for a goose? You will not queue for a bus. Raining here."
+   },
+   {
+    "if": {
+     "flag": "photobombed"
+    },
+    "from": "Your sister",
+    "text": "Saw you in a video called \"hidden gem nobody knows\". 2 million views. Raining here."
+   },
+   {
+    "if": {
+     "flag": "full_by_noon"
+    },
+    "from": "Mum",
+    "text": "XL? Before lunch? I did not raise you to stop at one. Raining here."
+   },
+   {
+    "if": {
+     "card": "is-that-a-crocodile",
+     "choice": 0
+    },
+    "from": "Gran",
+    "text": "A crocodile? At a temple? We have a heron at the garden centre. Raining here."
+   },
+   {
+    "if": {
+     "tourist": "sensible_one"
+    },
+    "from": "Dad",
+    "text": "Shade, water, small notes? Who are you and where is our child? Raining here."
+   },
+   {
+    "if": {
+     "stat": "stars",
+     "gte": 3
+    },
+    "from": "Gran",
+    "text": "Looks dreadful. All that sun and food. We had drizzle and a sandwich. Bring me something."
+   },
+   {
+    "if": {},
+    "from": "Mum",
+    "text": "Looks hot! It has rained here since Tuesday. The cat misses you. Eat something green."
+   }
+  ]
+ },
+ "funniestFallback": "Nothing went wrong all day. Suspicious.",
+ "extraMemos": {
+  "nap": {
+   "memo": "Fell asleep in a café and woke up with a menu stuck to the face.",
+   "funny": 9
+  },
+  "zombie": {
+   "memo": "Walked into a lamp post while reading the map.",
+   "funny": 7
+  },
+  "trousers": {
+   "memo": "Bought elephant trousers without quite deciding to.",
+   "funny": 6
+  },
+  "pizza": {
+   "memo": "Flew to Bangkok. Ate pizza.",
+   "funny": 8
+  },
+  "absorbed": {
+   "memo": "Was absorbed by a tour group three times and given a number.",
+   "funny": 7
+  },
+  "bingo": {
+   "memo": "Filled the whole bingo card. Could not move afterwards.",
+   "funny": 4
+  },
+  "twenty": {
+   "memo": "Heard about 2004 from the same man five times.",
+   "funny": 7
+  }
+ },
+ "portraits": [
+  "monitor_lizard",
+  "you_melting",
+  "you_pink",
+  "you_phone",
+  "you_urgent",
+  "rain_cloud",
+  "puddle_neon",
+  "museum_door",
+  "sleeping_cat",
+  "goose_tray",
+  "shutters",
+  "temple_gate",
+  "locked_door",
+  "gold_shop",
+  "neon_signs",
+  "two_stalls",
+  "tiny_cafe",
+  "ironed_shirt",
+  "tuk_tuk_driver",
+  "taxi_meter",
+  "tank_top",
+  "influencer",
+  "tour_flag",
+  "phone_zombie",
+  "twenty_years",
+  "big_man",
+  "solo_woman",
+  "retired_couple",
+  "small_person",
+  "backpacker",
+  "mrt_gate",
+  "empty_pier",
+  "auntie_wok",
+  "pile_of_shoes",
+  "noodle_puller",
+  "granita",
+  "old_door",
+  "plastic_stool",
+  "grey_pudding",
+  "shopkeeper",
+  "crocodile",
+  "food_tour",
+  "trouser_seller"
+ ],
+ "zones": [
+  "yaowarat",
+  "gate",
+  "song_wat",
+  "sampeng",
+  "talad_noi"
+ ],
+ "tourists": [
+  {
+   "id": "special_price_friend",
+   "name": "The Special Price Friend",
+   "icon": "ring",
+   "verdict": "Believed a man in a very ironed shirt. Somewhere a tuk-tuk driver is telling this story too."
+  },
+  {
+   "id": "human_lobster",
+   "name": "The Human Lobster",
+   "icon": "lobster",
+   "verdict": "Walked through noon on the sunny side of the street. Now glows gently in the dark."
+  },
+  {
+   "id": "phone_zombie",
+   "name": "The Phone Zombie",
+   "icon": "phone",
+   "verdict": "Saw Chinatown mostly as a blue dot. Said sorry to a lamp post."
+  },
+  {
+   "id": "hidden_gem_hunter",
+   "name": "The Hidden Gem Hunter",
+   "icon": "gem",
+   "verdict": "Appeared in {n} videos of places nobody knows about. There was a queue at each."
+  },
+  {
+   "id": "elephant_trouser_convert",
+   "name": "The Elephant Trouser Convert",
+   "icon": "trousers",
+   "verdict": "Arrived in ordinary trousers. Left as one of them."
+  },
+  {
+   "id": "xl_before_noon",
+   "name": "The XL Before Noon",
+   "icon": "plate",
+   "verdict": "Ordered with the eyes. Paid with the afternoon."
+  },
+  {
+   "id": "monday_optimist",
+   "name": "The Monday Optimist",
+   "icon": "shutter",
+   "verdict": "Came for street food on the one day it has a lie-in. Stayed cheerful. Mostly."
+  },
+  {
+   "id": "air_con_pilgrim",
+   "name": "The Air-Con Pilgrim",
+   "icon": "snow",
+   "verdict": "Visited {n} cold doorways for the air. Bought one water, to be polite."
+  },
+  {
+   "id": "bingo_shark",
+   "name": "The Bingo Shark",
+   "icon": "bingo",
+   "verdict": "Did not come to enjoy lunch. Came to complete it."
+  },
+  {
+   "id": "sensible_one",
+   "name": "The Sensible One",
+   "icon": "tick",
+   "verdict": "Shade, water, small notes, lunch on time. Flawless. No fun at parties."
+  },
+  {
+   "id": "happy_wanderer",
+   "name": "The Happy Wanderer",
+   "icon": "feet",
+   "verdict": "No plan, no map, no regrets. Possibly no lunch."
+  }
+ ],
+ "title": "One Day in Chinatown"
+}

@@ -1,0 +1,2973 @@
+{
+ "meta": {
+  "checked": "2026-12-05",
+  "start": {
+   "energy": 100,
+   "cash_baht": 1500,
+   "flags": [
+    "has_small_notes",
+    "has_cover_up"
+   ]
+  }
+ },
+ "events": [
+  {
+   "id": "heat-noon",
+   "title": "Noon Hits",
+   "tone": "hazard",
+   "portrait": "you_melting",
+   "mood": "worried",
+   "text": "Noon. The pavement is cooking and your shirt has handed in its notice.",
+   "when": [
+    {
+     "on": "ambient",
+     "from": 690,
+     "to": 900,
+     "weather": [
+      "hot"
+     ],
+     "outdoors": true
+    }
+   ],
+   "choices": [
+    {
+     "label": "Duck into the nearest café",
+     "text": "Iced coffee, a fan, and the will to live.",
+     "effects": {
+      "time_min": 25,
+      "energy": 20,
+      "money_baht": -120,
+      "memories": 1
+     },
+     "eats": {
+      "generic": {
+       "name": "Iced coffee",
+       "size": 4,
+       "drink": true
+      }
+     }
+    },
+    {
+     "label": "7-Eleven raid: water and thirty seconds of air con",
+     "text": "You stand in the doorway like a lizard on a warm rock, only backwards. The door goes bing-bong at you eleven times.",
+     "effects": {
+      "time_min": 6,
+      "energy": 10,
+      "money_baht": -15,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Push on, it is only weather",
+     "text": "It was not only weather.",
+     "sets_flags": [
+      "walked_through_midday_heat"
+     ],
+     "memo": "Decided it was \"only weather\". It was not only weather.",
+     "funny": 5,
+     "effects": {
+      "time_min": 0,
+      "energy": -20,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "I would avoid walking around this area in the middle of the day if you do not like heat, as it can get seriously hot.",
+    "url": "https://thailandwithtereza.com/song-wat-road-bangkok/",
+    "also": {
+     "text": "Drink plenty of water, there are 7-Eleven convenience stores on almost every corner and take regular breaks in air-conditioned malls or shops.",
+     "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+     "by": "tereza"
+    }
+   }
+  },
+  {
+   "id": "downpour",
+   "title": "The Sky Falls In",
+   "tone": "choice",
+   "portrait": "rain_cloud",
+   "mood": "worried",
+   "text": "One drop. Then all of them at once.",
+   "when": [
+    {
+     "on": "weather",
+     "weather": "rain"
+    }
+   ],
+   "choices": [
+    {
+     "label": "Buy an umbrella at 7-Eleven",
+     "text": "You own an umbrella now. You will leave it in a café by four.",
+     "sets_flags": [
+      "has_umbrella"
+     ],
+     "memo": "Bought an umbrella. Left it in a café.",
+     "funny": 4,
+     "effects": {
+      "time_min": 5,
+      "energy": 0,
+      "money_baht": -100,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Shelter in a café until it passes",
+     "text": "Rain on a tin roof and a hot drink. Not a bad half hour.",
+     "effects": {
+      "time_min": 30,
+      "energy": 15,
+      "money_baht": -110,
+      "memories": 2
+     },
+     "eats": {
+      "generic": {
+       "name": "A hot drink out of the rain",
+       "size": 4,
+       "drink": true
+      }
+     }
+    },
+    {
+     "label": "Run for it",
+     "text": "You arrive soaked and oddly proud.",
+     "sets_flags": [
+      "got_soaked"
+     ],
+     "memo": "Ran through a downpour and arrived oddly proud.",
+     "funny": 5,
+     "effects": {
+      "time_min": 0,
+      "energy": -15,
+      "money_baht": 0,
+      "memories": 1
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Rain can come quickly and unexpectedly, so carry a light rain jacket or umbrella (you can buy one at any 7-Eleven)",
+    "url": "https://thailandwithtereza.com/the-best-time-to-visit-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "after-the-rain",
+   "title": "After the Rain",
+   "tone": "good_surprise",
+   "portrait": "puddle_neon",
+   "mood": "sparkle",
+   "text": "The rain stops as fast as it started. The street is washed and the air is almost cool.",
+   "when": [
+    {
+     "on": "weather",
+     "weather": "fresh"
+    }
+   ],
+   "choices": [
+    {
+     "label": "Walk while it is fresh",
+     "text": "Cool air, clean street. Bangkok has pressed reset.",
+     "sets_flags": [
+      "walk_cost_halved_30min"
+     ],
+     "effects": {
+      "time_min": 0,
+      "energy": 10,
+      "money_baht": 0,
+      "memories": 1
+     }
+    },
+    {
+     "label": "Photograph the wet neon and puddles",
+     "text": "Neon in every puddle. Even your thumb looks artistic.",
+     "effects": {
+      "time_min": 8,
+      "energy": 5,
+      "money_baht": 0,
+      "memories": 3
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Rain usually comes in short bursts rather than all-day downpours.",
+    "url": "https://thailandwithtereza.com/the-best-time-to-visit-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "cloudy-still-burning",
+   "title": "Cloudy, Still Burning",
+   "tone": "choice",
+   "portrait": "you_pink",
+   "mood": null,
+   "text": "The sun is hiding. Your nose is going pink anyway.",
+   "when": [
+    {
+     "on": "ambient",
+     "from": 540,
+     "to": 960,
+     "weather": [
+      "cloudy"
+     ],
+     "outdoors": true
+    }
+   ],
+   "choices": [
+    {
+     "label": "Stop and put sunscreen on",
+     "text": "Sensible. Slightly greasy.",
+     "sets_flags": [
+      "sunscreen_on"
+     ],
+     "effects": {
+      "time_min": 3,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    },
+    {
+     "label": "It is cloudy, it is fine",
+     "text": "It is not fine. By dinner you are the colour of a prawn, with a white stripe where your bag strap was.",
+     "sets_flags": [
+      "sunburnt"
+     ],
+     "delayed": {
+      "at": 1020,
+      "energy": -10
+     },
+     "memo": "Went the colour of a prawn on a cloudy day.",
+     "funny": 6,
+     "effects": {
+      "time_min": 0,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "You can get badly sunburned even when it’s cloudy.",
+    "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "free-air-con",
+   "title": "Free Air Con, With History",
+   "tone": "good_surprise",
+   "portrait": "museum_door",
+   "mood": "lift",
+   "text": "A small museum door opens and cold air rolls out. Entry is free.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "talad-noi-museum"
+     ],
+     "from": 600,
+     "to": 1020,
+     "weather": [
+      "hot"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "label": "Go in and learn something",
+     "text": "You come out cooler and knowing why the street is full of engine parts.",
+     "effects": {
+      "time_min": 20,
+      "energy": 15,
+      "money_baht": 0,
+      "memories": 3
+     }
+    },
+    {
+     "label": "Stand in the doorway like a lizard",
+     "text": "Efficient. A little shameless.",
+     "memo": "Stood in a museum doorway like a lizard.",
+     "funny": 5,
+     "effects": {
+      "time_min": 3,
+      "energy": 5,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "It’s quite small, but I really appreciated the air conditioning inside because it was very hot when I visited.",
+    "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "it-is-monday",
+   "title": "It Is Monday",
+   "tone": "hazard",
+   "portrait": "sleeping_cat",
+   "mood": "worried",
+   "text": "Shutters, stacked stools, one sleeping cat. Monday is Chinatown's day off.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "yaowarat-road",
+      "chop-chop-cook-shop",
+      "nai-mong-hoi-thod",
+      "thai-crispy-pancake-yaowarat"
+     ],
+     "days": [
+      1
+     ]
+    },
+    {
+     "on": "ambient",
+     "zones": [
+      "yaowarat"
+     ],
+     "days": [
+      1
+     ],
+     "from": 900,
+     "to": 1110
+    }
+   ],
+   "choices": [
+    {
+     "label": "Switch plans: noodles that never sleep, then cafés",
+     "text": "Hand-pulled noodles do not know what day it is.",
+     "routes_to": "lanzhou-noodles",
+     "effects": {
+      "time_min": 10,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 2
+     }
+    },
+    {
+     "label": "Walk the whole street to make sure",
+     "text": "You made sure. It is still Monday.",
+     "sets_flags": [
+      "ignored_monday"
+     ],
+     "memo": "Walked the whole of Yaowarat to check it was still Monday.",
+     "funny": 7,
+     "effects": {
+      "time_min": 25,
+      "energy": -10,
+      "money_baht": 0,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Make it a Song Wat and Talad Noi day instead",
+     "text": "Coffee, murals, river. Monday is saved.",
+     "routes_to": "song-wat-road",
+     "effects": {
+      "time_min": 5,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 1
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Avoid Mondays for street food: many Yaowarat stalls close on Mondays, and some restaurants (including Chop Chop and Nai Mong) do too.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "also": null
+   }
+  },
+  {
+   "id": "last-goose",
+   "title": "The Last Goose",
+   "tone": "choice",
+   "portrait": "goose_tray",
+   "mood": null,
+   "text": "The tray is nearly empty and there are four people ahead of you. Everyone is doing the same sum.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "urai-braised-goose"
+     ],
+     "from": 720,
+     "to": 780
+    }
+   ],
+   "choices": [
+    {
+     "label": "Queue and hope",
+     "text": null,
+     "effects": {
+      "time_min": 15,
+      "energy": 0,
+      "money_baht": -250,
+      "memories": 0
+     },
+     "roll": [
+      {
+       "chance": 0.5,
+       "text": "The last portion is yours. The man behind you makes a small sound, quite like a goose.",
+       "sets_flags": [
+        "ate_goose"
+       ],
+       "memo": "Got the last goose. Somebody behind made a noise.",
+       "funny": 6,
+       "effects": {
+        "memories": 7
+       },
+       "eats": {
+        "place": "urai-braised-goose",
+        "dish": "goose"
+       }
+      },
+      {
+       "chance": 0.5,
+       "text": "Sold out, two people ahead of you. The last plate goes to a man who has been coming here twenty years. He tells you so.",
+       "sets_flags": [
+        "missed_goose"
+       ],
+       "memo": "Missed the last goose by two people.",
+       "funny": 7,
+       "effects": {
+        "money_baht": 250
+       }
+      }
+     ]
+    },
+    {
+     "label": "Come back at four when they reopen",
+     "text": "A plan. Hold on to it.",
+     "sets_flags": [
+      "goose_at_four"
+     ],
+     "effects": {
+      "time_min": 0,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Give up and find noodles",
+     "text": "The goose will haunt you a little.",
+     "sets_flags": [
+      "missed_goose"
+     ],
+     "effects": {
+      "time_min": 5,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "We arrived just after 12 pm and were served one of the last portions for the morning. So make sure you come well before closing time.",
+    "url": "https://thailandwithtereza.com/where-to-eat-in-bangkok/",
+    "also": {
+     "text": "So if you want to be sure of a meal, come around 11am or at 4pm for the second opening, and go during the week if you can.",
+     "url": "https://thailandwithtereza.com/cheap-michelin-restaurants-bangkok/",
+     "by": "tereza"
+    }
+   }
+  },
+  {
+   "id": "goose-nap",
+   "title": "Goose Keeps Office Hours",
+   "tone": "hazard",
+   "portrait": "shutters",
+   "mood": "worried",
+   "text": "Shutters down. The goose keeps office hours, just not yours.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "urai-braised-goose"
+     ],
+     "from": 780,
+     "to": 960
+    }
+   ],
+   "choices": [
+    {
+     "label": "Come back at four",
+     "text": "Written on your hand.",
+     "sets_flags": [
+      "goose_at_four"
+     ],
+     "effects": {
+      "time_min": 0,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Wait outside, it might open",
+     "text": "It did not open.",
+     "sets_flags": [
+      "waited_at_closed_door"
+     ],
+     "memo": "Waited half an hour outside a closed goose shop.",
+     "funny": 7,
+     "effects": {
+      "time_min": 30,
+      "energy": -10,
+      "money_baht": 0,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Find something that is open",
+     "text": "Onwards. You are still hungry, which is the right way to be here.",
+     "effects": {
+      "time_min": 5,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "They’re only open for a few hours each day, from 10 am to 1 pm, and then again from 4 pm to 7 pm.",
+    "url": "https://thailandwithtereza.com/where-to-eat-in-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "goose-early-bird",
+   "title": "First In Line",
+   "tone": "good_surprise",
+   "portrait": "goose_tray",
+   "mood": "sparkle",
+   "text": "You are early, the tray is full and there is a free stool. This never happens.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "urai-braised-goose"
+     ],
+     "from": 600,
+     "to": 690,
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "label": "Order the goose",
+     "text": "Soft goose, sharp garlicky dip. You go quiet for a while.",
+     "sets_flags": [
+      "ate_goose"
+     ],
+     "effects": {
+      "time_min": 20,
+      "energy": 10,
+      "money_baht": -250,
+      "memories": 8
+     },
+     "eats": {
+      "place": "urai-braised-goose",
+      "dish": "goose"
+     }
+    },
+    {
+     "label": "Too early for goose, surely",
+     "text": "It is never too early for goose. You will learn.",
+     "effects": {
+      "time_min": 0,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Go early for the famous spots: Michelin-listed stalls get long queues at peak times, and places like Urai Braised Goose sell out.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "also": null
+   }
+  },
+  {
+   "id": "temple-gate-closing",
+   "title": "Ten Minutes to Closing",
+   "tone": "choice",
+   "portrait": "temple_gate",
+   "mood": null,
+   "text": "The temple closes at half past four on weekdays. It is twenty past.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "wat-mangkon-kamalawat"
+     ],
+     "from": 975,
+     "to": 990,
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "label": "A short, quiet visit",
+     "text": "Red lanterns, incense, ten calm minutes. Enough.",
+     "effects": {
+      "time_min": 10,
+      "energy": 5,
+      "money_baht": 0,
+      "memories": 4
+     }
+    },
+    {
+     "label": "Come back another day and do it properly",
+     "text": "A good reason to come back.",
+     "sets_flags": [
+      "saved_temple_for_real_trip"
+     ],
+     "effects": {
+      "time_min": 0,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "ours",
+    "text": "Wat Mangkon closes at 16:30 on weekdays and 17:30 at weekends, so see it before the street food, not after.",
+    "url": null,
+    "also": null
+   }
+  },
+  {
+   "id": "art-sleeps-in",
+   "title": "The Art Sleeps In",
+   "tone": "hazard",
+   "portrait": "locked_door",
+   "mood": "worried",
+   "text": "The door is locked and a small sign explains why. The art gets up at two.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "bangkok-kunsthalle"
+     ],
+     "from": 540,
+     "to": 840
+    },
+    {
+     "on": "place",
+     "places": [
+      "bangkok-kunsthalle"
+     ],
+     "days": [
+      1,
+      2
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "label": "Come back after two",
+     "text": "Noted. The art will be just as confusing at two.",
+     "sets_flags": [
+      "kunsthalle_later"
+     ],
+     "effects": {
+      "time_min": 0,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Have lunch nearby until it opens",
+     "text": "Lunch first, art second. Correct order.",
+     "effects": {
+      "time_min": 40,
+      "energy": 15,
+      "money_baht": -120,
+      "memories": 2
+     },
+     "eats": {
+      "generic": {
+       "name": "Lunch round the corner",
+       "size": 24
+      }
+     }
+    }
+   ],
+   "tip": {
+    "by": "ours",
+    "text": "Bangkok Kunsthalle opens 14:00 to 20:00, Wednesday to Sunday, and entry is free.",
+    "url": null,
+    "also": null
+   }
+  },
+  {
+   "id": "shutters-at-nine",
+   "title": "Too Early for Shopping",
+   "tone": "choice",
+   "portrait": "shutters",
+   "mood": null,
+   "text": "Every shop is shut. The street is all yours and has nothing to sell you.",
+   "when": [
+    {
+     "on": "ambient",
+     "zones": [
+      "song_wat"
+     ],
+     "from": 540,
+     "to": 600
+    },
+    {
+     "on": "place",
+     "places": [
+      "song-wat-road"
+     ],
+     "from": 540,
+     "to": 600
+    }
+   ],
+   "choices": [
+    {
+     "label": "Coffee first",
+     "text": "The one door that is open smells of fresh coffee.",
+     "routes_to": "sunset-coffee-roasters",
+     "effects": {
+      "time_min": 20,
+      "energy": 15,
+      "money_baht": -100,
+      "memories": 2
+     },
+     "eats": {
+      "place": "sunset-coffee-roasters",
+      "dish": "coffee"
+     }
+    },
+    {
+     "label": "Photograph the empty street and the murals",
+     "text": "No crowds, soft light. This is when the good photos happen.",
+     "effects": {
+      "time_min": 15,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 4
+     }
+    },
+    {
+     "label": "Sit on a step and wait for ten o'clock",
+     "text": "You watch a man hose a pavement. It is quite peaceful.",
+     "memo": "Watched a man hose a pavement for forty minutes. Quite peaceful.",
+     "funny": 6,
+     "effects": {
+      "time_min": 40,
+      "energy": 5,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Most of the shops here open at 10am, so that’s when I’d go, ideally on a weekday to avoid the biggest crowds, as weekends get super busy.",
+    "url": "https://thailandwithtereza.com/song-wat-road-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "yaowarat-at-noon",
+   "title": "Where Is Everyone?",
+   "tone": "choice",
+   "portrait": "gold_shop",
+   "mood": null,
+   "text": "You came for the famous street food. At midday the famous street is gold shops and traffic.",
+   "when": [
+    {
+     "on": "ambient",
+     "zones": [
+      "yaowarat"
+     ],
+     "from": 600,
+     "to": 990
+    },
+    {
+     "on": "place",
+     "places": [
+      "yaowarat-road",
+      "thai-crispy-pancake-yaowarat"
+     ],
+     "from": 600,
+     "to": 990
+    }
+   ],
+   "choices": [
+    {
+     "label": "Eat at a shop that is open now",
+     "text": "A bowl of rolled noodles in peppery broth. The street can wait.",
+     "routes_to": "nai-ek-roll-noodle",
+     "effects": {
+      "time_min": 25,
+      "energy": 15,
+      "money_baht": -80,
+      "memories": 4
+     },
+     "eats": {
+      "place": "nai-ek-roll-noodle",
+      "dish": "rolled-noodles"
+     }
+    },
+    {
+     "label": "Come back after five",
+     "text": "The right answer. Go and do something else.",
+     "sets_flags": [
+      "yaowarat_after_five"
+     ],
+     "effects": {
+      "time_min": 0,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Wander anyway looking for stalls",
+     "text": "You find a very nice gold shop.",
+     "memo": "Went looking for street food at noon. Found a very nice gold shop.",
+     "funny": 6,
+     "effects": {
+      "time_min": 20,
+      "energy": -10,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "I once walked it around midday, and it felt surprisingly calm. The real transformation happens after sunset, when the stalls roll out and the pavements fill up.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "also": null
+   }
+  },
+  {
+   "id": "neon-oclock",
+   "title": "Neon O'Clock",
+   "tone": "good_surprise",
+   "portrait": "neon_signs",
+   "mood": "neon",
+   "finale": true,
+   "text": "The stalls roll out, the pans fire up and the signs flicker on. This is what you saved your appetite for.",
+   "when": [
+    {
+     "on": "ambient",
+     "zones": [
+      "yaowarat"
+     ],
+     "from": 1020,
+     "to": 1110,
+     "days": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "label": "A box of crispy pancakes",
+     "text": "Seven tiny taco shells of sweet cream. Gone before you reach the corner.",
+     "sets_flags": [
+      "ate_yaowarat_street_food"
+     ],
+     "effects": {
+      "time_min": 10,
+      "energy": 5,
+      "money_baht": -100,
+      "memories": 6
+     },
+     "eats": {
+      "place": "thai-crispy-pancake-yaowarat",
+      "dish": "pancakes"
+     }
+    },
+    {
+     "label": "Black sesame pudding down the side street",
+     "text": "Grey powder on top, looks very strange, tastes rich and nutty.",
+     "sets_flags": [
+      "ate_yaowarat_street_food"
+     ],
+     "effects": {
+      "time_min": 15,
+      "energy": 5,
+      "money_baht": -128,
+      "memories": 6
+     },
+     "eats": {
+      "place": "ba-hao-tian-mi",
+      "dish": "sesame-pudding"
+     }
+    },
+    {
+     "label": "Just walk and take it all in",
+     "text": "Free, and the best show in town.",
+     "effects": {
+      "time_min": 15,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 4
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Most stalls start setting up around 5 PM and stay busy until late.",
+    "url": "https://thailandwithtereza.com/what-to-do-in-bangkok-in-the-evening/",
+    "also": null
+   }
+  },
+  {
+   "id": "sticker-queue",
+   "title": "The Sticker Queue",
+   "tone": "choice",
+   "portrait": "two_stalls",
+   "mood": null,
+   "text": "The stall with the red stickers has a queue round the corner. The stall next door is busy with office workers and has no queue at all.",
+   "when": [
+    {
+     "on": "ambient",
+     "zones": [
+      "yaowarat",
+      "sampeng"
+     ],
+     "from": 690,
+     "to": 780
+    }
+   ],
+   "choices": [
+    {
+     "label": "Join the famous queue",
+     "text": "Worth it. Your feet disagree.",
+     "effects": {
+      "time_min": 25,
+      "energy": -5,
+      "money_baht": -100,
+      "memories": 6
+     },
+     "eats": {
+      "generic": {
+       "name": "Lunch from the stall with the stickers",
+       "size": 26
+      }
+     }
+    },
+    {
+     "label": "Eat where the locals are eating",
+     "text": "Cooked in front of you, eaten in five minutes, excellent.",
+     "sets_flags": [
+      "ate_where_locals_eat"
+     ],
+     "effects": {
+      "time_min": 8,
+      "energy": 10,
+      "money_baht": -60,
+      "memories": 5
+     },
+     "eats": {
+      "generic": {
+       "name": "Lunch where the office workers eat",
+       "size": 22
+      }
+     }
+    },
+    {
+     "label": "Skip lunch, too much choice",
+     "text": "A foodie who skipped lunch. Bold.",
+     "effects": {
+      "time_min": 0,
+      "energy": -10,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Choose busy stalls where locals eat",
+    "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "worth-the-wait",
+   "title": "Worth the Wait",
+   "tone": "good_surprise",
+   "portrait": "tiny_cafe",
+   "mood": "lift",
+   "text": "The café has room for about six people and you are number nine.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "song-wat-coffee-roasters"
+     ],
+     "from": 600,
+     "to": 1020
+    }
+   ],
+   "choices": [
+    {
+     "label": "Wait for a seat",
+     "text": "Tiny room, serious coffee. You see why people wait.",
+     "effects": {
+      "time_min": 15,
+      "energy": 15,
+      "money_baht": -110,
+      "memories": 4
+     },
+     "eats": {
+      "place": "song-wat-coffee-roasters",
+      "dish": "coffee"
+     }
+    },
+    {
+     "label": "Takeaway and keep walking",
+     "text": "You carry it past the queue. Slowly.",
+     "effects": {
+      "time_min": 5,
+      "energy": 10,
+      "money_baht": -110,
+      "memories": 2
+     },
+     "eats": {
+      "place": "song-wat-coffee-roasters",
+      "dish": "coffee"
+     }
+    },
+    {
+     "label": "Try somewhere bigger",
+     "text": "The bigger café has a free seat. Next to it sits a man who has been coming here twenty years. You drink quickly.",
+     "effects": {
+      "time_min": 5,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Song Wat Coffee Roasters: a super tiny café, but the beans they roast make amazing coffee, and it’s worth the wait.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "also": null
+   }
+  },
+  {
+   "id": "temple-closed-today",
+   "title": "Temple Closed Today",
+   "tone": "hazard",
+   "portrait": "ironed_shirt",
+   "mood": "worried",
+   "text": "A friendly man in a very ironed shirt says the temple is closed today. Luckily his friend has a tuk-tuk.",
+   "when": [
+    {
+     "on": "ambient",
+     "zones": [
+      "gate"
+     ],
+     "from": 540,
+     "to": 990
+    }
+   ],
+   "choices": [
+    {
+     "label": "Smile, say no thank you, and walk to the gate yourself",
+     "text": "The temple is open. It was always open.",
+     "sets_flags": [
+      "dodged_scam"
+     ],
+     "effects": {
+      "time_min": 2,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 2
+     }
+    },
+    {
+     "label": "Take the Lucky Lotus special tour",
+     "text": "Three shops and one \"gem emporium\" later you own a ring. It is already turning your finger green. The temple was open all along.",
+     "sets_flags": [
+      "fell_for_temple_closed"
+     ],
+     "memo": "Bought a ring from the friend of a man in a very ironed shirt.",
+     "funny": 10,
+     "effects": {
+      "time_min": 70,
+      "energy": -15,
+      "money_baht": -600,
+      "memories": 1
+     }
+    },
+    {
+     "label": "Ask him when it reopens",
+     "text": "His answer gets vaguer the more you ask. You walk on.",
+     "sets_flags": [
+      "dodged_scam"
+     ],
+     "effects": {
+      "time_min": 5,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 1
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "telling you that the temple you’re heading to is closed and offering to take you somewhere else instead. This is usually not true and is just another way to get you to specific shops or locations.",
+    "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "twenty-baht-tour",
+   "title": "The Twenty Baht Tour",
+   "tone": "hazard",
+   "portrait": "tuk_tuk_driver",
+   "mood": "worried",
+   "text": "A tuk-tuk pulls up offering all of Chinatown in one hour for twenty baht. That is cheaper than a bottle of water.",
+   "when": [
+    {
+     "on": "ambient",
+     "mainRoad": true,
+     "from": 540,
+     "to": 1020
+    }
+   ],
+   "choices": [
+    {
+     "label": "No thank you",
+     "text": "If it is cheaper than water, you are the product.",
+     "sets_flags": [
+      "dodged_scam"
+     ],
+     "effects": {
+      "time_min": 1,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 1
+     }
+    },
+    {
+     "label": "Twenty baht! Go go go",
+     "text": "You see a tailor, a souvenir warehouse and the same tailor again. Chinatown remains a rumour.",
+     "sets_flags": [
+      "fell_for_cheap_tour"
+     ],
+     "memo": "Toured one tailor, twice, for twenty baht (plus three hundred).",
+     "funny": 9,
+     "effects": {
+      "time_min": 75,
+      "energy": -15,
+      "money_baht": -320,
+      "memories": 1
+     }
+    },
+    {
+     "label": "Ask for one ride to one place and agree the price",
+     "text": "A fair price, a short ride, wind in your face. That is a tuk-tuk done properly.",
+     "sets_flags": [
+      "agreed_tuktuk_price"
+     ],
+     "effects": {
+      "time_min": 5,
+      "energy": 5,
+      "money_baht": -150,
+      "memories": 2
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Other red flags include someone offering you a “special” tuk-tuk tour at a very low price",
+    "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "hop-in",
+   "title": "Hop In!",
+   "tone": "choice",
+   "portrait": "tuk_tuk_driver",
+   "mood": "main",
+   "text": "A tuk-tuk, engine running, driver grinning. You know where you want to go.",
+   "when": [
+    {
+     "on": "hop",
+     "mode": "tuk_tuk"
+    }
+   ],
+   "choices": [
+    {
+     "label": "Agree the price before getting in",
+     "text": "Deal done, off you go. Loud, breezy, brilliant.",
+     "sets_flags": [
+      "agreed_tuktuk_price"
+     ],
+     "effects": {
+      "time_min": 3,
+      "energy": 5,
+      "money_baht": -150,
+      "memories": 2
+     }
+    },
+    {
+     "label": "Just hop in",
+     "text": "Great ride. Then: \"Four hundred baht.\" You agreed nothing, so you agreed to that.",
+     "sets_flags": [
+      "tuktuk_no_price"
+     ],
+     "memo": "Paid four hundred baht for a tuk-tuk ride nobody had priced.",
+     "funny": 7,
+     "effects": {
+      "time_min": 0,
+      "energy": 5,
+      "money_baht": -400,
+      "memories": 1
+     }
+    },
+    {
+     "label": "Book an electric tuk-tuk on the app instead",
+     "text": "Fixed price, no haggling, nearly silent. You wait ten minutes at the pin.",
+     "sets_flags": [
+      "used_muvmi"
+     ],
+     "effects": {
+      "time_min": 10,
+      "energy": 5,
+      "money_baht": -65,
+      "memories": 2
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "the golden rule is to negotiate the price before you get in, otherwise, you might be unpleasantly surprised at the end of the ride.",
+    "url": "https://thailandwithtereza.com/bangkok-transport-guide/",
+    "also": {
+     "text": "If you want the tuk-tuk experience without the haggling, use the MuvMi app instead.",
+     "url": "https://thailandwithtereza.com/bangkok-transport-guide/",
+     "by": "tereza"
+    }
+   }
+  },
+  {
+   "id": "sleeping-meter",
+   "title": "The Meter Is Sleeping",
+   "tone": "choice",
+   "portrait": "taxi_meter",
+   "mood": "worried",
+   "text": "The driver says the meter is broken and the fare is three hundred baht. The meter looks perfectly healthy. It may even be winking.",
+   "when": [
+    {
+     "on": "hop",
+     "mode": "taxi"
+    }
+   ],
+   "choices": [
+    {
+     "label": "Thank him, get out, find another taxi",
+     "text": "The next one switches the meter on without being asked.",
+     "sets_flags": [
+      "insisted_on_meter"
+     ],
+     "effects": {
+      "time_min": 5,
+      "energy": 0,
+      "money_baht": -70,
+      "memories": 1
+     }
+    },
+    {
+     "label": "Fine, three hundred",
+     "text": "A short and expensive sit in traffic.",
+     "sets_flags": [
+      "paid_fixed_taxi"
+     ],
+     "effects": {
+      "time_min": 0,
+      "energy": 0,
+      "money_baht": -300,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Walk to the MRT instead",
+     "text": "Cool, quick and about the price of a snack.",
+     "effects": {
+      "time_min": 10,
+      "energy": -5,
+      "money_baht": -20,
+      "memories": 1
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Avoid taking a taxi that refuses to use the meter. It’s better to get out and find another one.",
+    "url": "https://thailandwithtereza.com/bangkok-transport-guide/",
+    "also": null
+   }
+  },
+  {
+   "id": "tank-top-at-the-gate",
+   "title": "Tank Top at the Gate",
+   "tone": "choice",
+   "portrait": "tank_top",
+   "mood": null,
+   "text": "A man in a vest and very small shorts is being politely turned away at the temple gate. He looks at you, then at the spare sarong in your bag.",
+   "when": [
+    {
+     "on": "bump",
+     "type": "tank_top"
+    },
+    {
+     "on": "place",
+     "places": [
+      "wat-traimit"
+     ],
+     "from": 480,
+     "to": 1020
+    }
+   ],
+   "choices": [
+    {
+     "label": "Lend him your spare cover-up",
+     "text": "He goes in looking like a curtain, and very grateful.",
+     "requires_flag": "has_cover_up",
+     "memo": "Dressed a stranger as a curtain so he could get into a temple.",
+     "funny": 6,
+     "effects": {
+      "time_min": 3,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 3
+     }
+    },
+    {
+     "label": "Sell it to him for 100 baht",
+     "text": "Business is business. Now what are you going to wear?",
+     "sets_flags": [
+      "sold_own_cover_up"
+     ],
+     "requires_flag": "has_cover_up",
+     "memo": "Sold own sarong for 100 baht, then needed a sarong.",
+     "funny": 8,
+     "effects": {
+      "time_min": 2,
+      "energy": 0,
+      "money_baht": 100,
+      "memories": 1
+     }
+    },
+    {
+     "label": "Walk past, you dressed for this",
+     "text": "Shoulders covered, knees covered, straight in. Behind you, somebody sells him elephant trousers at airport prices.",
+     "effects": {
+      "time_min": 0,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 1
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "You need to have your shoulders and knees covered, and this rule applies to both men and women.",
+    "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+    "also": {
+     "text": "Dress for temples: bring something to cover your shoulders and knees if you plan to visit Wat Traimit or Wat Mangkon.",
+     "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+     "by": "tereza"
+    }
+   }
+  },
+  {
+   "id": "take-forty-seven",
+   "title": "Take Forty-Seven",
+   "tone": "choice",
+   "portrait": "influencer",
+   "mood": null,
+   "text": "\"Hi guys! Hidden gem!\" Someone is filming a walk towards the camera in a lane one person wide. This is take forty-seven. Eleven people are queueing to get past the hidden gem.",
+   "when": [
+    {
+     "on": "bump",
+     "type": "influencer"
+    },
+    {
+     "on": "place",
+     "places": [
+      "talad-noi-street-art",
+      "32bar-turtle-car",
+      "song-wat-elephants-mural",
+      "bumblebee-statue",
+      "optimus-prime-statue"
+     ],
+     "from": 630,
+     "to": 1080
+    }
+   ],
+   "choices": [
+    {
+     "label": "Wait for a gap",
+     "text": "Take forty-eight goes well. You are released.",
+     "effects": {
+      "time_min": 8,
+      "energy": -5,
+      "money_baht": 0,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Find the next mural round the corner",
+     "text": "Nobody here at all, and the mural is better.",
+     "effects": {
+      "time_min": 4,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 3
+     }
+    },
+    {
+     "label": "Walk through the shot with a small wave",
+     "text": "You are now in a stranger's video, captioned \"the locals are SO friendly\". You landed on Tuesday.",
+     "sets_flags": [
+      "photobombed"
+     ],
+     "memo": "Appeared in a stranger's \"hidden gem\" video as a friendly local.",
+     "funny": 8,
+     "effects": {
+      "time_min": 0,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 1
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "when I went at 9 AM, it was almost completely empty, which was perfect for taking photos in the soft morning light and enjoying the area without crowds.",
+    "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "flag-and-forty",
+   "title": "The Flag and the Forty",
+   "tone": "hazard",
+   "portrait": "tour_flag",
+   "mood": "worried",
+   "text": "A raised flag, then forty matching hats, all stopping at once. The lane is now full.",
+   "when": [
+    {
+     "on": "bump",
+     "type": "tour_group"
+    },
+    {
+     "on": "ambient",
+     "zones": [
+      "sampeng"
+     ],
+     "from": 600,
+     "to": 960
+    }
+   ],
+   "choices": [
+    {
+     "label": "Squeeze through, bag in front",
+     "text": "Slow, sweaty, wallet still with you.",
+     "effects": {
+      "time_min": 5,
+      "energy": -5,
+      "money_baht": 0,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Duck down a side alley",
+     "text": null,
+     "effects": {
+      "time_min": 8,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     },
+     "roll": [
+      {
+       "chance": 0.4,
+       "text": "The alley has a snack stall you would never have found. Lucky.",
+       "effects": {
+        "money_baht": -30,
+        "memories": 4
+       }
+      },
+      {
+       "chance": 0.6,
+       "text": "The alley goes round in a circle. You are behind the group again.",
+       "effects": {
+        "time_min": 6
+       }
+      }
+     ]
+    },
+    {
+     "label": "Get swept along with them",
+     "text": "You now know a great deal about one fabric shop.",
+     "sets_flags": [
+      "joined_tour_group_by_mistake"
+     ],
+     "memo": "Joined a tour by mistake. Now knows a great deal about one fabric shop.",
+     "funny": 8,
+     "effects": {
+      "time_min": 20,
+      "energy": -5,
+      "money_baht": 0,
+      "memories": 1
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Keep your bag in front: Sampeng Lane and Yaowarat get extremely crowded, so keep your phone and wallet close.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "also": null
+   }
+  },
+  {
+   "id": "head-down",
+   "title": "Head Down",
+   "tone": "choice",
+   "portrait": "phone_zombie",
+   "mood": null,
+   "text": "Every lane looks the same and there are no signs. You are walking and staring at the blue dot.",
+   "when": [
+    {
+     "on": "zombie",
+     "zones": [
+      "talad_noi"
+     ]
+    },
+    {
+     "on": "ambient",
+     "zones": [
+      "talad_noi"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "label": "Step to the side, then check the map",
+     "text": "Out of the way, found the way.",
+     "effects": {
+      "time_min": 2,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Keep walking and scrolling",
+     "text": null,
+     "effects": {
+      "time_min": 0,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     },
+     "roll": [
+      {
+       "chance": 0.35,
+       "text": "You walk into a stack of engine parts. The engine parts win.",
+       "sets_flags": [
+        "walked_into_something"
+       ],
+       "memo": "Lost a fight with a stack of engine parts.",
+       "funny": 9,
+       "effects": {
+        "time_min": 5,
+        "energy": -10
+       }
+      },
+      {
+       "chance": 0.65,
+       "text": "You get away with it. This time.",
+       "effects": {}
+      }
+     ]
+    },
+    {
+     "label": "Ask at a workshop, with your best hello",
+     "text": "A point, a smile, second left. Faster than the phone.",
+     "sets_flags": [
+      "asked_a_local"
+     ],
+     "effects": {
+      "time_min": 3,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 3
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "The lanes here all look similar and there are no street signs to speak of, so you will be following the map on your phone the whole way.",
+    "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "man-who-knows-thailand",
+   "title": "The Man Who Knows Thailand",
+   "tone": "hazard",
+   "portrait": "twenty_years",
+   "mood": "worried",
+   "text": "A man at the next table has been coming here for twenty years and would like to explain Thailand to you. All of it.",
+   "when": [
+    {
+     "on": "bump",
+     "type": "twenty_years"
+    },
+    {
+     "on": "served",
+     "kinds": [
+      "cafe",
+      "historic_house_cafe",
+      "cafe_restaurant",
+      "shop_cafe"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "label": "Polite nod, finish your drink, go",
+     "text": "A clean escape. He has already started on the next table.",
+     "effects": {
+      "time_min": 3,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Listen",
+     "text": "Twenty-five minutes. Taxis are the only way to get around, it was all better in 2004, and you must never trust a map. None of it is true. He has not left that chair since breakfast.",
+     "sets_flags": [
+      "listened_to_the_expert"
+     ],
+     "memo": "Was told about Thailand for twenty-five minutes by a man in a chair.",
+     "funny": 8,
+     "effects": {
+      "time_min": 25,
+      "energy": -15,
+      "money_baht": 0,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Check the guide on your phone instead",
+     "text": "The guide says take the train. The man says the guide is wrong. The guide was here last month.",
+     "effects": {
+      "time_min": 1,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 1
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Many first-time visitors assume taxis are the easiest way to get around, but Bangkok traffic can turn short distances into very long rides.",
+    "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "big-man-abroad",
+   "title": "Big Man Abroad",
+   "tone": "hazard",
+   "portrait": "big_man",
+   "mood": "worried",
+   "text": "The carriage is silent except for one tourist on a video call, telling someone called Dave how cheap everything is. Dave can be heard agreeing.",
+   "when": [
+    {
+     "on": "hop",
+     "mode": "mrt"
+    }
+   ],
+   "choices": [
+    {
+     "label": "Move down the carriage",
+     "text": "Peace, and a seat. Faintly, down the carriage: \"No, Dave, CHEAPER than that.\"",
+     "effects": {
+      "time_min": 1,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Enjoy the quiet everyone else is keeping",
+     "text": "You notice how calm it is in here. You decide to be part of the calm.",
+     "effects": {
+      "time_min": 0,
+      "energy": 5,
+      "money_baht": 0,
+      "memories": 1
+     }
+    },
+    {
+     "label": "Take a call on speaker yourself",
+     "text": "Two of you now. A whole carriage looks at its shoes.",
+     "sets_flags": [
+      "loud_on_the_train"
+     ],
+     "memo": "Took a call on speaker in a silent train. A whole carriage looked at its shoes.",
+     "funny": 7,
+     "effects": {
+      "time_min": 0,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": -1
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "People rarely make loud phone calls, shout, or sit with their legs stretched out into other people’s space.",
+    "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "camera-eats-first",
+   "title": "The Camera Eats First",
+   "tone": "choice",
+   "portrait": "you_phone",
+   "mood": null,
+   "text": "The bowl arrives, steaming and perfect. Your hand goes to your phone before your spoon.",
+   "when": [
+    {
+     "on": "served",
+     "kinds": [
+      "restaurant",
+      "street_food_eatery"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "label": "One quick photo, then eat",
+     "text": "Photo taken, noodles hot. Everybody wins.",
+     "effects": {
+      "time_min": 1,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 1
+     }
+    },
+    {
+     "label": "A proper shoot: angles, steam, chopstick lift",
+     "text": "Forty photos, one of them in focus. The noodles have gone cold out of spite.",
+     "sets_flags": [
+      "let_food_go_cold"
+     ],
+     "memo": "Took forty photos of a bowl of noodles and ate it cold.",
+     "funny": 7,
+     "effects": {
+      "time_min": 8,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": -1
+     }
+    },
+    {
+     "label": "Just eat",
+     "text": "No evidence. No regrets.",
+     "effects": {
+      "time_min": 0,
+      "energy": 5,
+      "money_baht": 0,
+      "memories": 2
+     }
+    }
+   ],
+   "tip": {
+    "by": "ours",
+    "text": "Eat it while it is hot. One photo is plenty.",
+    "url": null,
+    "also": null
+   }
+  },
+  {
+   "id": "table-for-one",
+   "title": "Table for One",
+   "tone": "good_surprise",
+   "portrait": "solo_woman",
+   "mood": "lift",
+   "text": "Every table is full. A woman eating on her own waves you over to the spare stool and points at the best thing on the menu.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "nai-ek-roll-noodle",
+      "lanzhou-noodles"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "label": "Sit down and order what she is having",
+     "text": "She was right about the order, and about the chilli.",
+     "effects": {
+      "time_min": 15,
+      "energy": 10,
+      "money_baht": -80,
+      "memories": 5
+     },
+     "eats": {
+      "place": "$here",
+      "dish": "$first"
+     }
+    },
+    {
+     "label": "Thank her and wait for your own table",
+     "text": "Good noodles, slightly later.",
+     "effects": {
+      "time_min": 12,
+      "energy": 0,
+      "money_baht": -80,
+      "memories": 3
+     },
+     "eats": {
+      "place": "$here",
+      "dish": "$first"
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Bangkok is one of the safest places I’ve ever visited and lived in.",
+    "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "slow-walkers-win",
+   "title": "The Slow Walkers Win",
+   "tone": "good_surprise",
+   "portrait": "retired_couple",
+   "mood": "lift",
+   "text": "A retired couple at the next table have seen two things today and had a very long lunch. They look happier than anyone else on the street.",
+   "when": [
+    {
+     "on": "served",
+     "kinds": [
+      "cafe",
+      "cafe_restaurant",
+      "historic_house_cafe",
+      "shop_cafe"
+     ],
+     "from": 660,
+     "to": 960
+    }
+   ],
+   "choices": [
+    {
+     "label": "Copy them: sit down properly for half an hour",
+     "text": "You stop collecting places and start enjoying one.",
+     "effects": {
+      "time_min": 30,
+      "energy": 25,
+      "money_baht": -120,
+      "memories": 3
+     }
+    },
+    {
+     "label": "No time, there are nine more stops on the list",
+     "text": "The list does not get shorter. You get tireder.",
+     "sets_flags": [
+      "overplanned"
+     ],
+     "effects": {
+      "time_min": 0,
+      "energy": -5,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "During your stay, try to visit a maximum of two or three major sights per day, then slow down.",
+    "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "small-person-big-opinion",
+   "title": "Small Person, Big Opinion",
+   "tone": "good_surprise",
+   "portrait": "small_person",
+   "mood": "lift",
+   "text": "A child has sat down on the pavement and announced: no more walking. Her parents ask if you know anywhere with sweets.",
+   "when": [
+    {
+     "on": "ambient",
+     "zones": [
+      "song_wat"
+     ],
+     "from": 600,
+     "to": 1080
+    }
+   ],
+   "choices": [
+    {
+     "label": "Point them to the candy shop in the courtyard and go too",
+     "text": "Chewy mango sweets all round. The walking resumes.",
+     "effects": {
+      "time_min": 10,
+      "energy": 5,
+      "money_baht": -60,
+      "memories": 4
+     },
+     "eats": {
+      "generic": {
+       "name": "Chewy mango sweets",
+       "size": 5,
+       "kind": "sweet"
+      }
+     }
+    },
+    {
+     "label": "Shrug and move on",
+     "text": "The small person is still sitting there. She has a point about the heat.",
+     "effects": {
+      "time_min": 0,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "The shop’s design is unique and colourful, and their bestsellers are little chewy sweets made from real mango.",
+    "url": "https://thailandwithtereza.com/song-wat-road-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "hostel-terrace-intel",
+   "title": "Tip from a Backpacker",
+   "tone": "good_surprise",
+   "portrait": "backpacker",
+   "mood": "lift",
+   "text": "A backpacker with a sunburnt neck says the road is jammed solid. He says the boat costs less than his coffee.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "pier-ratchawong",
+      "pier-marine-department"
+     ],
+     "from": 540,
+     "to": 1080
+    },
+    {
+     "on": "ambient",
+     "zones": [
+      "song_wat",
+      "sampeng"
+     ],
+     "from": 570,
+     "to": 1080
+    }
+   ],
+   "choices": [
+    {
+     "label": "Take the boat",
+     "text": "Breeze, river, temples sliding past. Why does anyone take a taxi?",
+     "sets_flags": [
+      "took_boat"
+     ],
+     "routes_to": "$other_pier",
+     "effects": {
+      "time_min": 15,
+      "energy": 15,
+      "money_baht": -20,
+      "memories": 4
+     }
+    },
+    {
+     "label": "Stick to the road",
+     "text": "He was right about the road.",
+     "effects": {
+      "time_min": 25,
+      "energy": -10,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "river boats are one of the cheapest, fastest, and most scenic ways to get around Bangkok, especially when road traffic is at a complete standstill.",
+    "url": "https://thailandwithtereza.com/bangkok-transport-guide/",
+    "also": null
+   }
+  },
+  {
+   "id": "yaowarat-car-park",
+   "title": "The Yaowarat Car Park",
+   "tone": "hazard",
+   "portrait": "taxi_meter",
+   "mood": "worried",
+   "text": "You have been next to the same gold shop for eleven minutes. The driver has turned the engine off.",
+   "when": [
+    {
+     "on": "hop",
+     "mode": "taxi",
+     "from": 930,
+     "to": 1110
+    }
+   ],
+   "choices": [
+    {
+     "label": "Pay, get out and walk",
+     "text": "You overtake your own taxi on foot.",
+     "sets_flags": [
+      "abandoned_taxi"
+     ],
+     "memo": "Overtook own taxi on foot.",
+     "funny": 8,
+     "effects": {
+      "time_min": 3,
+      "energy": -5,
+      "money_baht": -60,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Sit tight",
+     "text": "Air con and a long look at one gold shop.",
+     "sets_flags": [
+      "stuck_in_traffic"
+     ],
+     "effects": {
+      "time_min": 25,
+      "energy": 5,
+      "money_baht": -120,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Next time, the train",
+     "text": "Tomorrow, the train. Today, this gold shop.",
+     "effects": {
+      "time_min": 0,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 1
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Bangkok traffic can turn a 5 km Grab ride into a 45-minute ordeal.",
+    "url": "https://thailandwithtereza.com/how-to-use-grab-in-thailand/",
+    "also": null
+   }
+  },
+  {
+   "id": "tap-and-go",
+   "title": "Tap and Go",
+   "tone": "good_surprise",
+   "portrait": "mrt_gate",
+   "mood": "lift",
+   "text": "There is a queue at the ticket machine. The gate has a contactless symbol on it.",
+   "when": [
+    {
+     "on": "hop",
+     "mode": "mrt"
+    },
+    {
+     "on": "place",
+     "places": [
+      "mrt-wat-mangkon",
+      "mrt-hua-lamphong"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "label": "Tap your bank card on the gate",
+     "text": "Beep. Through. That was the whole process.",
+     "sets_flags": [
+      "tapped_card_mrt"
+     ],
+     "effects": {
+      "time_min": 1,
+      "energy": 0,
+      "money_baht": -20,
+      "memories": 1
+     }
+    },
+    {
+     "label": "Queue at the machine for a token",
+     "text": "You get a small black plastic disc and feel you have earned it.",
+     "effects": {
+      "time_min": 7,
+      "energy": 0,
+      "money_baht": -20,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "The easiest way to pay is to tap a contactless Visa or Mastercard at the turnstile, and fares are based on distance, from 17 to 45 THB.",
+    "url": "https://thailandwithtereza.com/bangkok-transport-guide/",
+    "also": {
+     "text": "That’s what I always use, and most of the time it works, but sometimes it doesn’t, so just try a few times or switch to a different turnstile.",
+     "url": "https://thailandwithtereza.com/mrt-bangkok/",
+     "by": "tereza"
+    }
+   }
+  },
+  {
+   "id": "last-boat",
+   "title": "The Last Boat Has Gone",
+   "tone": "hazard",
+   "portrait": "empty_pier",
+   "mood": "worried",
+   "text": "The pier is quiet, the ticket window is shut and the river is very pretty. No more boats today.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "pier-ratchawong",
+      "pier-marine-department"
+     ],
+     "from": 1080,
+     "to": 1110
+    },
+    {
+     "on": "hop",
+     "mode": "boat",
+     "from": 1080,
+     "to": 1110
+    }
+   ],
+   "choices": [
+    {
+     "label": "Watch the sunset from the pier, then walk",
+     "text": "Not the plan, but not a bad view.",
+     "effects": {
+      "time_min": 15,
+      "energy": 5,
+      "money_baht": 0,
+      "memories": 3
+     }
+    },
+    {
+     "label": "Walk to the MRT",
+     "text": "The train is still running. It always is.",
+     "effects": {
+      "time_min": 15,
+      "energy": -10,
+      "money_baht": -20,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "There are four main lines, the Yellow, Green, Orange, and Red Lines, and they generally operate from around 6:00 AM to 6:00 PM.",
+    "url": "https://thailandwithtereza.com/bangkok-transport-guide/",
+    "also": null
+   }
+  },
+  {
+   "id": "cash-is-king",
+   "title": "Cash Is King",
+   "tone": "choice",
+   "portrait": "auntie_wok",
+   "mood": "main",
+   "text": "You hold out your card. The auntie at the wok holds up a laminated sign: CASH.",
+   "when": [
+    {
+     "on": "paid",
+     "kinds": [
+      "street_food_eatery",
+      "street_food_stall",
+      "street"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "label": "Pay with small notes",
+     "text": "Exact change. She nods. You feel like a local.",
+     "requires_flag": "has_small_notes",
+     "effects": {
+      "time_min": 0,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 1
+     }
+    },
+    {
+     "label": "Run to the cash machine",
+     "text": "The machine charges 250 baht for the privilege. Your noodles wait.",
+     "sets_flags": [
+      "paid_atm_fee"
+     ],
+     "memo": "Paid a 250 baht fee to buy a 60 baht snack.",
+     "funny": 7,
+     "effects": {
+      "time_min": 12,
+      "energy": -5,
+      "money_baht": -250,
+      "memories": 0
+     }
+    },
+    {
+     "label": "Offer a 1,000 baht note for a 50 baht bowl",
+     "text": "She sighs and sends her nephew to find change. Everyone waits.",
+     "sets_flags": [
+      "big_note_small_stall"
+     ],
+     "memo": "Tried to buy a 50 baht bowl with a 1,000 baht note.",
+     "funny": 7,
+     "effects": {
+      "time_min": 5,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Bring cash: most street stalls and small restaurants don’t accept cards, so carry small notes.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "also": {
+     "text": "The withdrawal fee is usually 250 THB, which is charged by the local bank.",
+     "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+     "by": "tereza"
+    }
+   }
+  },
+  {
+   "id": "the-search",
+   "title": "The Search",
+   "tone": "choice",
+   "portrait": "you_urgent",
+   "mood": null,
+   "text": "You need a toilet. Chinatown has a thousand wonderful things and roughly none of those.",
+   "when": [
+    {
+     "on": "ambient",
+     "minDrinks": 2
+    }
+   ],
+   "choices": [
+    {
+     "label": "Go into a café and buy a drink",
+     "text": "A coffee break that was always going to happen.",
+     "resets": "drinks",
+     "effects": {
+      "time_min": 15,
+      "energy": 10,
+      "money_baht": -90,
+      "memories": 1
+     },
+     "eats": {
+      "generic": {
+       "name": "A coffee you did not want",
+       "size": 4,
+       "drink": true
+      }
+     }
+    },
+    {
+     "label": "Hunt for a public one",
+     "text": "You find one eventually. You do not wish to discuss it.",
+     "resets": "drinks",
+     "memo": "Found a public toilet. Does not wish to discuss it.",
+     "funny": 6,
+     "effects": {
+      "time_min": 18,
+      "energy": -10,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Use cafés as rest stops: there are very few public toilets, so plan a coffee break around Song Wat or Talad Noi.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "also": null
+   }
+  },
+  {
+   "id": "pile-of-shoes",
+   "title": "A Pile of Shoes",
+   "tone": "good_surprise",
+   "portrait": "pile_of_shoes",
+   "mood": "lift",
+   "text": "There is a neat pile of shoes by the door. Yours are still on your feet.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "wat-traimit",
+      "wat-mangkon-kamalawat",
+      "wat-chakrawat",
+      "hon-wong-kung-shrine"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "label": "Shoes off, in you go",
+     "text": "Cool floor, quiet room. You fit right in.",
+     "effects": {
+      "time_min": 1,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 2
+     }
+    },
+    {
+     "label": "Shoes off, emergency socks on",
+     "text": "Prepared for everything. Smug, but prepared.",
+     "requires_flag": "has_socks",
+     "effects": {
+      "time_min": 2,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 3
+     }
+    },
+    {
+     "label": "Hover in the doorway unsure",
+     "text": "Someone kindly points at your feet, then at the pile.",
+     "memo": "Hovered in a doorway until someone pointed at the shoes.",
+     "funny": 4,
+     "effects": {
+      "time_min": 4,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "If you see a pile of shoes at the entrance, it’s a clear sign you should take yours off too.",
+    "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+    "also": {
+     "text": "When I visit temples, I usually carry a pair of socks in my bag.",
+     "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+     "by": "tereza"
+    }
+   }
+  },
+  {
+   "id": "noodle-theatre",
+   "title": "Noodle Theatre",
+   "tone": "good_surprise",
+   "portrait": "noodle_puller",
+   "mood": "sparkle",
+   "text": "By the door a cook is stretching one lump of dough into a hundred noodles. People have stopped walking to watch.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "lanzhou-noodles"
+     ],
+     "from": 600,
+     "to": 1110
+    }
+   ],
+   "choices": [
+    {
+     "label": "Go in and order the beef noodles",
+     "text": "Hand-pulled two minutes ago. Fragrant broth, generous bowl.",
+     "sets_flags": [
+      "ate_lanzhou"
+     ],
+     "effects": {
+      "time_min": 25,
+      "energy": 15,
+      "money_baht": -150,
+      "memories": 7
+     },
+     "eats": {
+      "place": "lanzhou-noodles",
+      "dish": "beef-noodles"
+     }
+    },
+    {
+     "label": "Watch for a minute, then move on",
+     "text": "Free theatre.",
+     "effects": {
+      "time_min": 2,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 2
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "As soon as you enter, you’ll see someone preparing fresh hand-pulled noodles.",
+    "url": "https://thailandwithtereza.com/where-to-eat-in-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "granita-emergency",
+   "title": "Granita Emergency",
+   "tone": "good_surprise",
+   "portrait": "granita",
+   "mood": "sparkle",
+   "text": "A small juice bar, a short menu, and one word on it you have never tried: mangosteen.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "fv"
+     ],
+     "from": 600,
+     "to": 1080,
+     "weather": [
+      "hot"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "label": "Order the granita",
+     "text": "Ice, fruit, silence. You may have to come back for another.",
+     "effects": {
+      "time_min": 10,
+      "energy": 20,
+      "money_baht": -120,
+      "memories": 6
+     },
+     "eats": {
+      "place": "fv",
+      "dish": "granita"
+     }
+    },
+    {
+     "label": "Just a water, thanks",
+     "text": "Water. Sensible. You will not be telling anyone about the water.",
+     "effects": {
+      "time_min": 3,
+      "energy": 5,
+      "money_baht": -20,
+      "memories": 0
+     },
+     "eats": {
+      "generic": {
+       "name": "A glass of water",
+       "size": 2,
+       "drink": true
+      }
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Their speciality is juices and granitas made from local ingredients, as well as little treats. The mangosteen granita was to die for.",
+    "url": "https://thailandwithtereza.com/song-wat-road-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "fifty-baht-courtyard",
+   "title": "The Fifty Baht Courtyard",
+   "tone": "choice",
+   "portrait": "old_door",
+   "mood": null,
+   "text": "An old wooden door in a wall. Sometimes it is open and sometimes it simply is not.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "so-heng-tai"
+     ],
+     "from": 540,
+     "to": 1080
+    }
+   ],
+   "choices": [
+    {
+     "label": "Try the door",
+     "text": null,
+     "effects": {
+      "time_min": 2,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     },
+     "roll": [
+      {
+       "chance": 0.7,
+       "text": "Open. Fifty baht gets you into a quiet old courtyard a long way from the traffic, and the fifty comes off your drink.",
+       "effects": {
+        "time_min": 25,
+        "energy": 10,
+        "money_baht": -50,
+        "memories": 6
+       },
+       "eats": {
+        "place": "so-heng-tai",
+        "dish": "courtyard-drink"
+       }
+      },
+      {
+       "chance": 0.3,
+       "text": "Closed today. No sign, no reason. It happens.",
+       "sets_flags": [
+        "found_it_closed"
+       ],
+       "effects": {}
+      }
+     ]
+    },
+    {
+     "label": "Skip it",
+     "text": "The door stays a mystery.",
+     "effects": {
+      "time_min": 0,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 0
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "You can enter the courtyard for a fee of 50 THB, which can later be deducted from a drink at the café inside.",
+    "url": "https://thailandwithtereza.com/talad-noi-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "s-m-l-xl",
+   "title": "S, M, L or XL",
+   "tone": "choice",
+   "portrait": "plastic_stool",
+   "mood": null,
+   "text": "Plastic stools, a short menu and four portion sizes. It is not yet lunchtime and you have six more places to eat at.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "nai-mong-hoi-thod"
+     ],
+     "from": 600,
+     "to": 960,
+     "days": [
+      0,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "label": "Small. This is a marathon",
+     "text": "Just enough. Room left for the rest of the day.",
+     "sets_flags": [
+      "paced_myself"
+     ],
+     "effects": {
+      "time_min": 12,
+      "energy": 5,
+      "money_baht": -80,
+      "memories": 5
+     },
+     "eats": {
+      "place": "nai-mong-hoi-thod",
+      "dish": "omelette-s"
+     }
+    },
+    {
+     "label": "Medium, a proper portion for one",
+     "text": "A decent plate. One or two stops fewer later.",
+     "effects": {
+      "time_min": 15,
+      "energy": 10,
+      "money_baht": -110,
+      "memories": 5
+     },
+     "eats": {
+      "place": "nai-mong-hoi-thod",
+      "dish": "omelette-m"
+     }
+    },
+    {
+     "label": "XL. You are on holiday",
+     "text": "You need a sit down. Possibly a lie down.",
+     "sets_flags": [
+      "full_by_noon"
+     ],
+     "blocks": {
+      "what": "eating",
+      "for_min": 90
+     },
+     "memo": "Ordered the XL before noon and needed a lie down.",
+     "funny": 8,
+     "effects": {
+      "time_min": 20,
+      "energy": -10,
+      "money_baht": -200,
+      "memories": 3
+     },
+     "eats": {
+      "place": "nai-mong-hoi-thod",
+      "dish": "omelette-xl"
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "There are only a few dishes on the menu, and you can choose the portion size from S to XL.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "also": {
+     "text": "Come hungry and share every dish, so you can try more places in one evening.",
+     "url": "https://thailandwithtereza.com/yaowarat-road-bangkok/",
+     "by": "tereza"
+    }
+   }
+  },
+  {
+   "id": "trust-the-grey-powder",
+   "title": "Trust the Grey Powder",
+   "tone": "good_surprise",
+   "portrait": "grey_pudding",
+   "mood": "sparkle",
+   "text": "Your pudding arrives under a layer of dark grey dust. It looks like something swept off a shelf.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "ba-hao-tian-mi"
+     ],
+     "from": 1020,
+     "to": 1110
+    }
+   ],
+   "choices": [
+    {
+     "label": "Eat it",
+     "text": "Thick sesame cream, rich and nutty and not too sweet. You were wrong to doubt it.",
+     "sets_flags": [
+      "ate_yaowarat_street_food"
+     ],
+     "memo": "Ate a pudding that looked like it was swept off a shelf. Loved it.",
+     "funny": 5,
+     "effects": {
+      "time_min": 10,
+      "energy": 10,
+      "money_baht": 0,
+      "memories": 7
+     },
+     "eats": {
+      "place": "ba-hao-tian-mi",
+      "dish": "sesame-pudding"
+     }
+    },
+    {
+     "label": "Push it around the bowl suspiciously",
+     "text": "Your friend eats yours as well. Your friend is very happy.",
+     "effects": {
+      "time_min": 5,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 1
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "I went with black sesame, and to be honest, it looked super strange when it arrived, with a layer of dark grey powder on top of thick sesame cream.",
+    "url": "https://thailandwithtereza.com/yaowarat-road-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "which-stall",
+   "title": "Which Stall?",
+   "tone": "choice",
+   "portrait": "two_stalls",
+   "mood": null,
+   "text": "Two stalls side by side. One has a crowd and a wok on full flame, and the other has no customers and a tray of fried things enjoying the sun.",
+   "when": [
+    {
+     "on": "ambient",
+     "zones": [
+      "yaowarat",
+      "sampeng"
+     ],
+     "from": 660,
+     "to": 1110
+    }
+   ],
+   "choices": [
+    {
+     "label": "The busy one",
+     "text": "Hot, fresh, gone. You see why there was a crowd.",
+     "sets_flags": [
+      "ate_where_locals_eat"
+     ],
+     "effects": {
+      "time_min": 10,
+      "energy": 10,
+      "money_baht": -60,
+      "memories": 5
+     },
+     "eats": {
+      "generic": {
+       "name": "Something hot from the busy stall",
+       "size": 20
+      }
+     }
+    },
+    {
+     "label": "The empty one, no queue",
+     "text": null,
+     "effects": {
+      "time_min": 3,
+      "energy": 0,
+      "money_baht": -50,
+      "memories": 0
+     },
+     "eats": {
+      "generic": {
+       "name": "Something lukewarm from the empty stall",
+       "size": 14
+      }
+     },
+     "roll": [
+      {
+       "chance": 0.5,
+       "text": "It was fine. Lukewarm, but fine.",
+       "effects": {
+        "memories": 1
+       }
+      },
+      {
+       "chance": 0.5,
+       "text": "Your stomach files a formal complaint an hour later.",
+       "sets_flags": [
+        "dodgy_stomach"
+       ],
+       "delay_min": 60,
+       "memo": "Chose the stall with no queue. Stomach filed a formal complaint.",
+       "funny": 9,
+       "effects": {
+        "energy": -25
+       }
+      }
+     ]
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Avoid items that have been sitting in the sun for hours",
+    "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "khop-khun",
+   "title": "Khop Khun",
+   "tone": "good_surprise",
+   "portrait": "shopkeeper",
+   "mood": "lift",
+   "text": "You have practised two words all morning. The shop owner hands you your change.",
+   "when": [
+    {
+     "on": "served"
+    }
+   ],
+   "choices": [
+    {
+     "label": "Say thank you in Thai",
+     "text": "A huge smile, and a correction to your tones. Kindly meant.",
+     "effects": {
+      "time_min": 0,
+      "energy": 5,
+      "money_baht": 0,
+      "memories": 3
+     }
+    },
+    {
+     "label": "Say thanks in English",
+     "text": "A smile all the same.",
+     "effects": {
+      "time_min": 0,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 1
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "learning a few basic phrases, and actually using them, will put an even bigger smile on the faces of locals.",
+    "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+    "also": null
+   }
+  },
+  {
+   "id": "is-that-a-crocodile",
+   "title": "Is That a Crocodile?",
+   "tone": "good_surprise",
+   "portrait": "crocodile",
+   "mood": "sparkle",
+   "text": "A quiet temple yard, a pond, a log. The log blinks.",
+   "when": [
+    {
+     "on": "place",
+     "places": [
+      "wat-chakrawat"
+     ],
+     "from": 540,
+     "to": 1020
+    }
+   ],
+   "choices": [
+    {
+     "label": "Stay and watch from behind the railing",
+     "text": "A crocodile, in a pond, in the middle of Bangkok. Nobody at home will believe you.",
+     "memo": "Was looked at by a crocodile.",
+     "funny": 6,
+     "effects": {
+      "time_min": 10,
+      "energy": 5,
+      "money_baht": 0,
+      "memories": 6
+     }
+    },
+    {
+     "label": "Leave briskly",
+     "text": "Reasonable. The log watches you go.",
+     "effects": {
+      "time_min": 1,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 2
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "Just west of Sampeng Lane, Wat Chakrawat is one of Bangkok’s quirkiest temples, as it keeps crocodiles in a pond in its grounds.",
+    "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+    "also": null
+   }
+  },
+  {
+   "id": "fifteen-tastings",
+   "title": "Fifteen Tastings Walk Past",
+   "tone": "good_surprise",
+   "portrait": "food_tour",
+   "mood": "lift",
+   "text": "A small group follows a guide into an alley you had not even noticed. Everyone is holding a skewer.",
+   "when": [
+    {
+     "on": "ambient",
+     "zones": [
+      "yaowarat"
+     ],
+     "from": 975,
+     "to": 1035
+    }
+   ],
+   "choices": [
+    {
+     "label": "Make a note to book a food tour on the real trip",
+     "text": "Added to your cheat sheet.",
+     "sets_flags": [
+      "wants_food_tour"
+     ],
+     "effects": {
+      "time_min": 1,
+      "energy": 0,
+      "money_baht": 0,
+      "memories": 2
+     }
+    },
+    {
+     "label": "Peek down the alley yourself",
+     "text": "You find the skewers. You do not find the guide, so you will never know what you ate. It was good.",
+     "effects": {
+      "time_min": 8,
+      "energy": 0,
+      "money_baht": -40,
+      "memories": 3
+     },
+     "eats": {
+      "generic": {
+       "name": "A skewer from an alley",
+       "size": 6
+      }
+     }
+    }
+   ],
+   "tip": {
+    "by": "tereza",
+    "text": "I tried foods I’d never dare to order myself and visited places I’d normally walk past.",
+    "url": "https://thailandwithtereza.com/things-to-do-in-bangkok/",
+    "also": null
+   }
+  }
+ ]
+}
