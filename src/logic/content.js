@@ -15,7 +15,7 @@ export function indexContent(raw) {
   const tip = Object.fromEntries(raw.tips.tips.map((t) => [t.id, t]));
   const S = raw.scenes;
   if (!S || !S.quest) throw new Error('content: scenes.json is missing (loadContent loads it; run node tools/content/build.mjs)');
-  const scenes = [...S.scenes, S.disasters.tuk_tuk.scene, S.disasters.lizard.scene];
+  const scenes = [...S.scenes, ...(S.incidents || []), S.disasters.tuk_tuk.scene, S.disasters.lizard.scene, S.disasters.step.scene];
   const scene = Object.fromEntries(scenes.map((x) => [x.id, x]));
   const sceneOfPlace = Object.fromEntries(S.scenes.filter((x) => x.place).map((x) => [x.place, x]));
   const sceneOfThing = Object.fromEntries(S.scenes.filter((x) => x.thing).map((x) => [x.thing, x]));

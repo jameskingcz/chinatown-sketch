@@ -77,3 +77,50 @@ export function makeRouter(w) {
   const snap = (x, y) => { if (!cost) build(); let i = nearestOpen(x, y, true); if (i < 0) i = nearestOpen(x, y, false); return i < 0 ? null : [(i % gw) * S + 2, ((i / gw) | 0) * S + 2]; };
   return { find, kindAt, atMainKerb, snap, build: () => { if (!cost) build(); }, S };
 }
+
+// ---------- the planned walk (route loop): pure helpers, tested in node (tests/routeloop.test.mjs) ----------
+// kinds as in makeRouter: 0 not ground, 1 pavement or lane, 2 quiet asphalt, 3 traffic asphalt, 4 main-road asphalt.
+export const TRAFFIC_KIND = 3;
+// May a foot go from one cell to the next? Pavement to the asphalt of a road with vehicles only with a pass (the Cross
+// prompt, half a second of pushing against the kerb, or the blocked pavement's "Walk round in the road").
+export function stepAllowed(fromKind, toKind, pass) { return pass || !(fromKind < TRAFFIC_KIND && toKind >= TRAFFIC_KIND); }
+// Where a walk along a path must pause for the kerb: every index standing on pavement whose next point is traffic asphalt.
+export function kerbStops(kinds) { const out = []; for (let i = 0; i + 1 < kinds.length; i++) if (kinds[i] < TRAFFIC_KIND && kinds[i + 1] >= TRAFFIC_KIND) out.push(i); return out; }
+// The point a fraction (0 to 1) of the way along a path, by length.
+export function pointAt(pts, frac) {
+  if (!pts.length) return null; let total = 0; const seg = [];
+  for (let k = 1; k < pts.length; k++) { const d = Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); seg.push(d); total += d; }
+  let want = Math.max(0, Math.min(1, frac)) * total;
+  for (let k = 0; k < seg.length; k++) { if (want <= seg[k]) { const f = seg[k] ? want / seg[k] : 0; return { i: k, x: pts[k][0] + (pts[k + 1][0] - pts[k][0]) * f, y: pts[k][1] + (pts[k + 1][1] - pts[k][1]) * f }; } want -= seg[k]; }
+  const last = pts[pts.length - 1]; return { i: pts.length - 1, x: last[0], y: last[1] };
+}
+// The nearest point of a path to (x, y): { i, d }.
+export function nearestOnPath(pts, x, y) { let i = -1, d = Infinity; for (let k = 0; k < pts.length; k++) { const q = Math.hypot(pts[k][0] - x, pts[k][1] - y); if (q < d) { d = q; i = k; } } return { i, d }; }
+// Length of a path in world pixels, from index a (default the start).
+export function pathLength(pts, a = 0) { let n = 0; for (let k = Math.max(1, a + 1); k < pts.length; k++) n += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); return n; }
+// One tap walks one leg: from index i to the next decision. Returns the index where the walk ends: the next kerb, the next
+// authored point (extra: indices, such as the blocked pavement), or the end of the path (the stop), whichever comes first.
+export function nextPause(kinds, i, extra = []) {
+  const last = kinds.length - 1; let end = last;
+  for (const k of kerbStops(kinds)) if (k > i && k < end) end = k;
+  for (const k of extra) if (k > i && k < end) end = k;
+  return end;
+}
+// How many taps the whole walk takes: one per leg end (kerbs, authored points, the stop) over every leg.
+export function tapsFor(legs) { let n = 0; for (const l of legs) { let i = 0; const last = l.kinds.length - 1; for (;;) { n++; const e = nextPause(l.kinds, i, l.extra || []); if (e >= last) break; i = e; } } return n; }
+// Chain the route finder through the route's points once: the line is the plan and does not move when the player wanders.
+export function findVia(router, points) { const legs = []; for (let k = 1; k < points.length; k++) { const r = router.find(points[k - 1][0], points[k - 1][1], points[k][0], points[k][1]); if (!r) return null; legs.push(r); } return legs; }
+// Has a walk along a path arrived at its door? Within 16 px of the door, or 26 px once near the end of the path, or at the
+// path's last point: but only ever standing off traffic asphalt (v6 review: at the goose the walker stopped in the middle
+// of Song Wat Road, 16 px from the door, and was left there). kind: the ground under the feet.
+export function arrivedAt({ dDoor, i, last, dLast, kind }) {
+  if (kind >= TRAFFIC_KIND) return false;
+  return dDoor < 16 || (i >= last - 2 && dDoor < 26) || (i >= last && dLast < 7);
+}
+// Where a walk along this path counts as arrived (a walker stepping point by point): { i, x, y, kind }.
+export function arrivalPoint(pts, kinds, door) {
+  const last = pts.length - 1;
+  for (let i = 0; i <= last; i++) { const q = pts[i];
+    if (arrivedAt({ dDoor: Math.hypot(q[0] - door[0], q[1] - door[1]), i, last, dLast: Math.hypot(q[0] - pts[last][0], q[1] - pts[last][1]), kind: kinds[i] })) return { i, x: q[0], y: q[1], kind: kinds[i] }; }
+  return { i: last, x: pts[last][0], y: pts[last][1], kind: kinds[last] };
+}

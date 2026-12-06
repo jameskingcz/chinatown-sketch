@@ -1,6 +1,6 @@
 // Boot: load the map, make the UI, start Phaser, connect the real rules and the music.
 import { loadMap } from './mapdata.js';
-import { WorldScene } from './scene.js';
+import { WorldScene, SPEED } from './scene.js';
 import { api, connect, log } from './adapter.js';
 import { createUI } from '../ui/ui.js';
 import { MISSING } from '../ui/portraits.js';
@@ -27,8 +27,9 @@ const logic = await import('../logic/index.js');
 const content = await logic.loadContent((name) => fetch(`data/content/${name}.json`).then((r) => r.json()));
 const gameOpts = q.get('seed') ? { seed: q.get('seed') } : { date: logic.todayInBangkok ? logic.todayInBangkok() : new Date().toISOString().slice(0, 10) };   // no seed = the daily run, by the Bangkok calendar
 if (q.get('luck')) gameOpts.luck = q.get('luck');   // "Try the day again": the same day, new dice
-if (q.get('cards') !== null) gameOpts.cards = q.get('cards').split(',').filter(Boolean);                        // testing: restrict the deck
-gameOpts.arriveAt = q.get('arrive') || 'mrt-wat-mangkon';   // the quest opens at MRT Wat Mangkon: Jam Jam is a few steps away and open
+gameOpts.walkMps = SPEED / (world.map.ppm || 2);   // the walker's real speed in real-map metres a second: the rules answer "is the goose still reachable?" with it
+if (q.get('debug') && q.get('date')) { delete gameOpts.seed; gameOpts.date = q.get('date'); }   // testing only: a named day (a Monday)
+if (q.get('debug') && q.get('minute')) gameOpts.startMinute = +q.get('minute');   // testing only (with ?debug=1): start later in the day
 if (q.get('loseday') === '0') gameOpts.loseDay = false;
 const rules = logic.createGame(content, gameOpts);
 connect(rules);
@@ -40,9 +41,10 @@ const signals = [];
 const handlers = {
   world: () => world, places: () => (scene ? scene.props.places : []), player: () => (scene ? scene.player : { x: 0, y: 0 }),
   interact: () => scene && scene.interact(),
+  dash: () => scene && scene.dash(),   // the kerb's second button: the risky dash
   goTo: (id) => scene && scene.quest.goTo(id), targets: () => (scene ? scene.quest.targets : []),
   sceneChoose: (i, o) => api.sceneChoose(i, o), sceneNow: () => api.view().scene, sceneClosed: (r) => scene && scene.quest.closed(r),
-  onMainRoad: () => !!(scene && scene.lastFacts && scene.lastFacts.onMainRoad),
+  guide: () => rules.guide, healthName: () => rules.healthName, line: () => (scene ? scene.quest.info() : null), lineAvoid: () => (scene ? scene.quest.ahead() : []),   // where a pop-up line must not sit: the way ahead and the next stop's sign
   firstTouch: () => music.start(),
   signal(s) { // everything that makes a noise goes through here
     signals.push(s); if (signals.length > 100) signals.shift();
@@ -59,8 +61,6 @@ const handlers = {
   fx: (e) => scene && scene.popFx(e),
   eat: (id, dish, opts) => { const r = api.eat(id, dish, opts); if (r && r.ok && scene) scene.carrying = 25; return r; },   // you walk out holding it; pigeons notice
   visit: (pl) => api.visit(pl.id),
-  hop: (mode, to) => api.hop(mode, to),
-  teleportTo: (id) => { const pl = scene.props.places.find((p) => p.id === id); if (pl) scene.teleport(pl.door[0], pl.door[1] + 4); },
   async end(result) {
     if (ended) return; ended = true; if (scene) scene.paused = true;
     const fresh = () => { const u = new URL(location.href); u.searchParams.set('seed', Math.random().toString(36).slice(2, 8)); u.searchParams.delete('luck'); u.searchParams.delete('cards'); location.href = u.href; };
@@ -81,14 +81,13 @@ const game = new Phaser.Game({
 const hudFit = () => ui.resize();
 const seedText = q.get('seed') || gameOpts.date; let seedNum = 7; for (const ch of seedText) seedNum = (Math.imul(seedNum, 31) + ch.charCodeAt(0)) | 0;
 const lines = {}; for (const [k, hz] of Object.entries(content.extras.hazards)) lines[k] = (hz.idle || []).map((t) => t.toUpperCase().replace(/[^A-Z0-9 .,!?':\-]/g, ''));   // what characters mutter comes from the content, not from the world
-if (q.get('start') === 'yaowarat') world.map.start = [1296, 872];   // the day starts on Yaowarat Road, a short walk from the MRT: the station corner itself is the plainest place on the map
 if (content.extras.hazards.trouser_seller.idleAfter) lines.trouser_seller_after = content.extras.hazards.trouser_seller.idleAfter.map((t) => t.toUpperCase().replace(/[^A-Z0-9 .,!?':\-]/g, ''));
 const opts = { signScale: coarse || innerHeight < 480 ? 1.45 : 1, zoom: f.z, seedNum: Math.abs(seedNum) || 7, lines, x: q.get('x') ? +q.get('x') : undefined, y: q.get('y') ? +q.get('y') : undefined, demo: !!q.get('demo'),
   sceneNames: Object.fromEntries(((content.scenes && content.scenes.scenes) || []).filter((sc) => sc.thing).map((sc) => [sc.thing, sc.name])) };
 game.scene.add('world', WorldScene, true, { world, ui, opts });
 game.events.once('step', () => {
   scene = game.scene.getScene('world');
-  const begin = () => { scene.paused = false; scene.quest.intro(); };
+  const begin = () => { scene.paused = false; scene.quest.sync(scene.view, 0, true); };
   if (q.get('skip')) begin(); else ui.showTitle(() => { begin(); handlers.signal({ type: 'start' }); });
   if (q.get('debug')) import('./devtools.js').then((m) => { m.install(window.__dbg); m.installBot(window.__dbg); m.installQuestBot(window.__dbg); }).catch(() => console.info('dev tools are not in this build'));
 });

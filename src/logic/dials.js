@@ -3,18 +3,28 @@
 
 // Cards the street pushes on you unasked (ambient, weather and phone-zombie cards from tick).
 export const QUIET_UNTIL_STAMP = true;   // none at all before the first quest stamp
-export const UNASKED_MAX = 4;            // and at most this many in a day (was up to 12 before round 2)
+export const UNASKED_MAX = 0;            // route loop: the street pushes no card on you. Cards come only from what you walk up to
+export const UNASKED_MAX_OLD = 4;        // the version 4 street (createGame opts.oldStreet), kept for the tests of the deck engine
 
 // The score: memories for finishing the quest (the three boxes), on top of the bingo squares they also fill.
 export const QUEST_POINTS = 15;
 
-// Hearts, counted in halves.
-export const HALVES_MAX = 6;
-export const SIT_MINUTES = 20;           // the heat clock ran out: a sit-down on a step (replaces the 45-minute nap)
-export const KNOCK_COOLDOWN = { heat: 150, zombie: 45, scene: 30 };   // per kind; 'scene' is per scene id. Disasters have none
-export const HEAL_COOLDOWN = 30;         // half a heart back (cold drink or air con) at most this often
-export const REST_MINUTES = 45;          // loseDay: false only. Out of hearts: rest this long ...
-export const REST_HALVES = 2;            // ... and get this many halves back
+// Health (route loop, step 3): one bar, 0 to 100. Hearts, their cool-downs and the rest are gone.
+export const HEALTH_LOW = 34;            // "about a third": the low warning, and the bar pulses below it
+export const HEALTH_LOW_REARM = 45;      // the warning can come again once you have been back above this
+export const HEALTH_STEP = 15;           // nearly gone: the step scene (sit, or push on), once a day
+export const RISK_WELL_AT = 50;          // a risky choice goes well at or above this, badly below it. No dice
+export const HEALTH_LINE_GAP = 20;       // game minutes between two showings of the same small line by the bar
+export const SHADE_CAP = 60;             // standing in the shade restores up to here; water, food and a seat do the rest
+// A prompt waiting for the player (a kerb's Cross or Wait, "Walk on", "Go in" at a door): standing there costs nothing for this
+// many real seconds (fix pass 2). Waiting at a kerb for a gap is not dawdling; standing about long after the prompt came up is.
+export const PROMPT_HOLD_SECONDS = 12;
+export const KERB_WARN_SECONDS = 8;      // real seconds a horn stays "heard": a hit inside it is earned, a hit outside it is only the horn
+export const KERB_REACT_SECONDS = 1.5;   // real seconds after the horn before a hit can count: time to step back (cold review, must-fix 1)
+export const KERB_STILL_SECONDS = 0.5;   // fix pass 2: a hit counts only after standing still on the asphalt this long. Walking across is not staying put
+export const LATE_LEAD = 45;            // game minutes before the end (18:30) when the rules warn that supper is at risk (a 'late' happening, view().late)
+export const SIT_MINUTES = 20;           // old street and loseDay false only: the sit-down when the bar empties and the day may not end
+export const SIT_HEALTH = 55;            // ... and where the bar stands afterwards
 
 // The tuk-tuk at the kerb.
 export const KERB_CHANCE = 0.12;         // per arrival at a main-road kerb (after the first quest stamp)
@@ -27,7 +37,3 @@ export const LIZARD_CHANCE = 0.2;        // about one day in five
 // For the screen-edge arrow: the bots' walking pace.
 export const WALK_MPS = 13;              // real-map metres per real second
 export const STREET_FACTOR = 1.3;        // streets are not straight lines
-
-// Patch, 5 Dec night: a risky scene choice is a gamble (seeded). This is the chance of the bad result; a choice can
-// override it with "badChance". The disasters never roll: their bad choices always cost.
-export const RISK_BAD_CHANCE = 0.6;

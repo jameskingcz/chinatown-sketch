@@ -14,6 +14,7 @@ export function candidates(squareId, C, day) {
   if (sq.rule === 'after_1700') return food.filter((p) => everOpenBetween(p, day, NEON_AT, END)).map((p) => p.id);
   if (sq.rule === 'before_1000') return food.filter((p) => everOpenBetween(p, day, START, TEN)).map((p) => p.id);
   if (sq.rule === 'shared') return food.filter((p) => everOpenBetween(p, day, START, END)).map((p) => p.id);
+  if (sq.rule === 'again' || sq.rule === 'finish') return food.filter((p) => everOpenBetween(p, day, START, END) && p.dishes.some((d) => d.tags.includes(sq.of))).map((p) => p.id);   // route loop: a second dish of that kind
   return food.filter((p) => everOpenBetween(p, day, START, END) && p.dishes.some((d) => d.tags.includes(squareId))).map((p) => p.id);
 }
 
@@ -44,8 +45,8 @@ export function fillable(card, C, day, without = new Set()) {
 export function makeCard(rng, C, day, must = []) {
   const centre = day === 1 ? 'free' : 'neon';
   const musts = must.filter((id) => id !== centre);
-  const pool = C.squares.map((s) => s.id).filter((id) => id !== 'free' && id !== 'neon' && !musts.includes(id) && candidates(id, C, day).length >= 2);
-  const blank = (id) => ({ id, label: C.square[id].label, hint: C.square[id].hint || '', rule: C.square[id].rule || null, filled: id === 'free', by: id === 'free' ? { free: true } : null });
+  const pool = C.squares.map((s) => s.id).filter((id) => id !== 'free' && id !== 'neon' && !C.square[id].questOnly && !musts.includes(id) && candidates(id, C, day).length >= 2);
+  const blank = (id) => ({ id, label: C.square[id].label, hint: C.square[id].hint || '', rule: C.square[id].rule || null, of: C.square[id].of || null, filled: id === 'free', by: id === 'free' ? { free: true } : null });
   for (let attempt = 0; attempt < 300; attempt++) {
     const eight = musts.length ? rng.shuffle([...musts, ...rng.shuffle(pool).slice(0, 8 - musts.length)]) : rng.shuffle(pool).slice(0, 8);
     const ids = [...eight.slice(0, 4), centre, ...eight.slice(4)];
@@ -64,18 +65,18 @@ export function squaresFor(card, dish, { minute = 0, shared = false } = {}) {
   const out = [];
   for (const s of card.squares) {
     if (s.filled) continue;
-    if (s.rule === 'after_1700') { if (minute >= NEON_AT) out.push(s.id); } else if (s.rule === 'before_1000') { if (minute < TEN) out.push(s.id); } else if (s.rule === 'shared') { if (shared) out.push(s.id); } else if ((dish.tags || []).includes(s.id)) out.push(s.id);
+    if (s.rule === 'after_1700') { if (minute >= NEON_AT) out.push(s.id); } else if (s.rule === 'before_1000') { if (minute < TEN) out.push(s.id); } else if (s.rule === 'shared') { if (shared) out.push(s.id); } else if (s.rule === 'finish') { if ((dish.tags || []).includes(s.of)) out.push(s.id); } else if (s.rule === 'again') { const first = card.squares.find((x) => x.id === s.of); if ((dish.tags || []).includes(s.of) && (!first || first.filled)) out.push(s.id); } else if ((dish.tags || []).includes(s.id)) out.push(s.id);
   }
   return out;
 }
 
 // Pick the square that is hardest to fill some other way. An open quest square always wins over a side order.
-export function autoSquare(card, dish, ctx, C, day, eatenPlaces) {
-  const all = squaresFor(card, dish, ctx);
+// all: the squares this dish may fill here (the route loop narrows squaresFor: the finish box only at the finish place).
+export function autoSquare(card, dish, ctx, C, day, eatenPlaces, all = squaresFor(card, dish, ctx)) {
   if (!all.length) return null;
   const quest = all.filter((id) => card.squares.find((q) => q.id === id).quest);
   const can = quest.length ? quest : all;
-  const ruleRank = { after_1700: 50, shared: 60, before_1000: 0 }; // the early square can never be had later; the others can
+  const ruleRank = { after_1700: 50, shared: 60, before_1000: 0, again: 55, finish: 55 }; // the early square can never be had later; the others can
   const score = (id) => {
     const s = C.square[id];
     if (s.rule) return ruleRank[s.rule];

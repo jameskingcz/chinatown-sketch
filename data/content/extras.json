@@ -86,6 +86,14 @@
    "rule": "free",
    "label": "It is Monday. Have this one.",
    "hint": "Half the street is shut. You need the help."
+  },
+  {
+   "id": "noodle-supper",
+   "rule": "finish",
+   "of": "slurp",
+   "questOnly": true,
+   "label": "Noodles again, for supper",
+   "hint": "Monday: the stalls rest, the noodle shops do not."
   }
  ],
  "hazards": {

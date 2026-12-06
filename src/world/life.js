@@ -76,12 +76,10 @@ export class Life {
       v.puff += dt; if (v.puff > 0.12 && v.kind !== 'rider') { v.puff = 0; sc.particle('puff', v.x - wk.dx * 20, v.y - 5 - wk.dy * 12, { vx: -wk.dx * 12, vy: -6, life: 0.5, fade: 0.4, grow: 0.8, depth: Y - 1 }); }
       const dx = p.x - v.x, dy = p.y - v.y, ahead = dx * wk.dx + dy * wk.dy, lat = Math.abs(dx * wk.dy - dy * wk.dx), onRoad = w.at(p.x, p.y) === CLS.ROAD;
       v.honk -= dt; v.hit -= dt;
-      if (onRoad && ahead > 10 && ahead < 95 && lat < 12 && v.honk <= 0) { v.honk = 1.4; sc.pop(v.kind === 'rider' ? 'MEEP!' : 'BEEP!', v.x + wk.dx * 14, v.y - 26); sc.ui.signal({ type: 'sfx', sfx: 'beep' }); }
-      if (onRoad && v.hit <= 0 && Math.abs(ahead) < (v.kind === 'rider' ? 12 : 17) && lat < 8) { // on the asphalt you are fair game; on the pavement you are safe
-        v.hit = 1.5; const s = (dx * wk.dy - dy * wk.dx) > 0 ? 1 : -1;
-        sc.knock(wk.dy * s + wk.dx * 0.5, -wk.dx * s + wk.dy * 0.5, 230, 0.55); sc.burst('star', p.x, p.y - 18, 5, 46); sc.cameras.main.shake(140, 0.006);
-        sc.bump(v.kind === 'tuktuk' ? 'tuk_tuk' : 'tuk_tuk', v.x, v.y);
-      }
+      // The kerb incident is the rules' (API.md, route loop step 3): the world only reports. The horn goes while a vehicle bears down on
+      // you from two seconds off (a hit counts only 1.5 s or more after it), and contact is reported for as long as it lasts.
+      if (onRoad && ahead > 10 && ahead < v.speed * 2 && lat < 12) { sc.veh.near = true; sc.veh.nearBy = v; if (v.honk <= 0) { v.honk = 1.4; sc.pop(v.kind === 'rider' ? 'MEEP!' : 'BEEP!', v.x + wk.dx * 14, v.y - 26); } }
+      if (onRoad && Math.abs(ahead) < (v.kind === 'rider' ? 12 : 17) && lat < 8) { sc.veh.hit = true; sc.veh.by = v; }   // on the asphalt you are fair game; on the pavement you are safe
       if (Math.hypot(dx, dy) > 860) { v.im.destroy(); v.sh.destroy(); this.vehicles.splice(i, 1); }
     }
   }

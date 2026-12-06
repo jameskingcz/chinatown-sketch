@@ -4,9 +4,9 @@ import { everOpenBetween } from './places.js';
 import { candidates } from './bingo.js';
 
 // A box stands today if the places it needs are open today and at least two places could fill it.
-export function questFor(C, day) {
+export function questFor(C, day, from = START) {   // from: the quest's start minute (route loop); a box must be doable after it
   const Q = C.S.quest;
-  const can = (o) => (o.needsOpen || []).every((pid) => everOpenBetween(C.place[pid], day, START, END)) && candidates(o.square, C, day).length >= 2;
+  const can = (o) => (o.needsOpen || []).every((pid) => everOpenBetween(C.place[pid], day, from, END)) && candidates(o.square, C, day).length >= 2 && (!o.place || from === START || everOpenBetween(C.place[o.place], day, from, END));
   const used = new Set(Q.objectives.map((o) => o.square));
   let swapped = null; let note = null;
   const objectives = Q.objectives.map((o) => {
@@ -15,7 +15,7 @@ export function questFor(C, day) {
     if (!sw) return o; // nothing better: keep it (the content build and the tests make sure this never happens)
     used.add(sw.square);
     swapped = { from: o.square, to: sw.square };
-    note = Q.swapNote.replace('{short}', sw.short);
+    note = Q.swapNote.replace('{short}', sw.short);   // the note may or may not name the box
     return sw;
   });
   return { id: Q.id, name: Q.name, tapHint: Q.tapHint, win: Q.win, objectives, swapped, note };

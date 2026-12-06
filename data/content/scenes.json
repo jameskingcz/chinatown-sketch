@@ -3,26 +3,186 @@
   "id": "chinatown-supper-run",
   "name": "The Chinatown Supper Run",
   "tapHint": "tap me",
-  "swapNote": "It is Monday and Yaowarat's street food is having a lie-in. Today's last box: {short}.",
+  "swapNote": "It is Monday and Yaowarat's street food is having a lie-in. Supper is hand-pulled noodles instead.",
   "win": "Quest done! Three boxes ticked, one very full tourist. Send your postcard now, or keep eating until half past six.",
+  "cutCards": [
+   "hostel-terrace-intel",
+   "last-boat",
+   "sleeping-meter",
+   "yaowarat-car-park",
+   "hop-in",
+   "tap-and-go",
+   "big-man-abroad",
+   "yaowarat-at-noon",
+   "neon-oclock",
+   "it-is-monday",
+   "heat-noon",
+   "cloudy-still-burning",
+   "downpour",
+   "sticker-queue",
+   "s-m-l-xl",
+   "the-search",
+   "shutters-at-nine",
+   "art-sleeps-in",
+   "take-forty-seven",
+   "small-person-big-opinion",
+   "fifteen-tastings",
+   "temple-closed-today",
+   "man-who-knows-thailand",
+   "camera-eats-first",
+   "slow-walkers-win",
+   "last-goose",
+   "table-for-one",
+   "which-stall",
+   "head-down",
+   "flag-and-forty",
+   "twenty-baht-tour",
+   "cash-is-king",
+   "khop-khun",
+   "fifty-baht-courtyard"
+  ],
+  "transport": false,
+  "route": {
+   "startMinute": 930,
+   "startAt": "mrt-wat-mangkon",
+   "hideMarkers": [
+    "thai-crispy-pancake-yaowarat",
+    "chop-chop-cook-shop"
+   ],
+   "dishes": {
+    "dishDefault": 3,
+    "sharedShare": 0.67,
+    "nai-ek-roll-noodle/rolled-noodles": {
+     "food": 6,
+     "health": 10
+    },
+    "fv/granita": {
+     "food": 4,
+     "health": 0
+    },
+    "urai-braised-goose/goose": {
+     "food": 6,
+     "health": 10
+    },
+    "yaowarat-road/stall-omelette": {
+     "food": 6,
+     "health": 5
+    },
+    "yaowarat-road/soy-ice-cream": {
+     "food": 3,
+     "health": 8
+    },
+    "yaowarat-road/pa-tong-go": {
+     "food": 3,
+     "health": 5
+    },
+    "lanzhou-noodles/beef-noodles": {
+     "food": 6,
+     "health": 10
+    }
+   },
+   "detour": {
+    "place": "urai-braised-goose",
+    "from": "fv",
+    "opensAt": 960,
+    "soldOutAt": 1010,
+    "label": "Goose: from 16:00, tray empty 16:50 (game clock)",
+    "soldOutLine": "Sold out. The tray is empty and somebody is wiping it."
+   },
+   "points": [
+    {
+     "id": "pavement",
+     "kind": "blocked",
+     "leg": 1,
+     "at": 0.05,
+     "scene": "pavement"
+    }
+   ],
+   "tray": {
+    "label": "Eat at the one cart already out",
+    "shows": "No wait · it has been there a while",
+    "line": "No customers, and a tray of fried things enjoying the sun.",
+    "result": "No queue, no wait. The fried thing is exactly as warm as the pavement. You call that a win. Give it half an hour.",
+    "snack": "Something lukewarm from the empty stall",
+    "delay_min": 30,
+    "health": -35,
+    "block_min": 30,
+    "later": "Your stomach files a formal complaint.",
+    "memo": "Ate something that had been sunbathing all afternoon. Stomach filed a complaint.",
+    "funny": 7,
+    "price": {
+     "money_baht": 50,
+     "stomach": 10
+    },
+    "tip": {
+     "text": "Avoid items that have been sitting in the sun for hours",
+     "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+     "by": "tereza"
+    }
+   },
+   "wait": {
+    "until": 1020,
+    "label": "Find a shady step and wait for five",
+    "shows": "Skips to 17:00 · a rest",
+    "result": "You sit. A cart arrives, then a wok, then a queue with nothing yet to queue for. At five the street goes red and gold all at once.",
+    "fiveLine": "At five the street goes red and gold all at once.",
+    "health": 10,
+    "moments": 3,
+    "tip": {
+     "text": "The best time to come is in the evening, from 5 to 6 PM, when the stalls start setting up.",
+     "url": "https://thailandwithtereza.com/yaowarat-road-bangkok/",
+     "by": "tereza"
+    }
+   }
+  },
+  "score": {
+   "tick": 20,
+   "food": 20,
+   "moments": 10,
+   "health": 10,
+   "momentsPerPoint": 2,
+   "good": 75,
+   "brag": 90,
+   "labels": {
+    "ticks": "The walk: three stops",
+    "food": "Food",
+    "moments": "Moments and photos",
+    "health": "Health left"
+   },
+   "bandNames": {
+    "pass": "Pass",
+    "good": "Good",
+    "brag": "The brag"
+   }
+  },
   "objectives": [
    {
     "square": "slurp",
-    "short": "Slurp something"
+    "short": "Slurp something",
+    "place": "nai-ek-roll-noodle"
    },
    {
     "square": "cold",
-    "short": "Something cold"
+    "short": "Something cold",
+    "place": "fv"
    },
    {
     "square": "neon",
     "short": "Supper under neon",
     "needsOpen": [
      "yaowarat-road"
-    ]
+    ],
+    "place": "yaowarat-road",
+    "title": "Yaowarat Road: supper under the neon"
    }
   ],
   "swapIn": [
+   {
+    "square": "noodle-supper",
+    "short": "Noodle supper",
+    "place": "lanzhou-noodles",
+    "title": "Lanzhou Noodles: supper, stalls or no stalls"
+   },
    {
     "square": "sweet",
     "short": "Something sweet"
@@ -55,8 +215,105 @@
   "memo": "Sat on a step for twenty minutes because the weather won.",
   "funny": 6
  },
- "rest": {
-  "text": "Out of puff. A long sit in a café with something cold, and you are upright again. Mostly."
+ "health": {
+  "name": "Health",
+  "lines": {
+   "sun": "Sun on your neck. The other pavement is in shade.",
+   "thirst": "Thirsty. There is a 7-Eleven on almost every corner.",
+   "knock": "Ow. That is what the kerb is for.",
+   "standing": "You are cooking. Move or sit.",
+   "shade": "Shade. Better already.",
+   "water": "Water. You hold the bottle to your neck like a love letter.",
+   "sit": "A seat. Your legs forgive you.",
+   "food": "Fed. The world improves.",
+   "low": "You are flagging. Shade, water or a seat, soon."
+  },
+  "risky": {
+   "first": "Risky choices go well when you are fresh and badly when you are not.",
+   "well": "Risky · you are fresh enough",
+   "badly": "Risky · you are too worn out for this"
+  },
+  "endsDay": "Risky · this would end your day",
+  "ended": {
+   "knock": "One knock too many. The day ends here, limping.",
+   "stomach": "Your stomach has cancelled supper, and the rest of the day with it."
+  },
+  "late": "Getting late. Supper by half past six, or the day ends hungry."
+ },
+ "guide": {
+  "opening": {
+   "title": "Chinatown, half past three.",
+   "text": "Three stops before dark: noodles, something cold, then supper on Yaowarat when the stalls roll out at five.",
+   "monday": "Three stops before dark: noodles, something cold, then hand-pulled noodles for supper. It is Monday and the stalls are resting.",
+   "score": "Score out of 100. Finish supper to pass. 90 is the brag.",
+   "button": "Show me the walk",
+   "skip": "Skip"
+  },
+  "teach": {
+   "kerb": "A kerb. Tap Cross when there is a gap. Look right first: the traffic comes from there.",
+   "bowl": "Your call. Every choice shows what you get and what it costs.",
+   "health": "That is your health. Sun and thirst take it. Shade, water and a sit-down give it back. Empty ends the day.",
+   "risky": "Risky choices go well when you are fresh and badly when you are not."
+  }
+ },
+ "incidents": [
+  {
+   "id": "pavement",
+   "name": "The pavement runs out",
+   "backdrop": "kerb",
+   "portrait": null,
+   "beats": [
+    {
+     "text": "Scooters, parked nose to tail. No pavement for ten metres. The road is right there, and busy.",
+     "choices": [
+      {
+       "label": "Squeeze past",
+       "shows": "2 min · a small knock",
+       "why": "knock",
+       "result": "You go through sideways, apologising to a scooter.",
+       "tip": {
+        "text": "Wear comfortable shoes: pavements are narrow and uneven, and in the evening the stalls spill into the road, so watch out for motorbikes.",
+        "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+        "by": "tereza"
+       },
+       "price": {
+        "time_min": 2
+       },
+       "effects": {
+        "health": -5
+       }
+      },
+      {
+       "label": "Wait for a gap in the scooters",
+       "shows": "4 min · costs nothing else",
+       "result": "Somebody rides one away. You walk through the gap like someone who lives here.",
+       "tip": {
+        "text": "Wear comfortable shoes: pavements are narrow and uneven, and in the evening the stalls spill into the road, so watch out for motorbikes.",
+        "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+        "by": "tereza"
+       },
+       "price": {
+        "time_min": 4
+       }
+      },
+      {
+       "label": "Walk round in the road",
+       "shows": "No wait · you are in the traffic",
+       "road": true,
+       "result": "Into the road, then. You are traffic now.",
+       "tip": {
+        "text": "Traffic drives on the left here, so it comes from the side you are not watching. Look right first, then left, then right again.",
+        "by": "ours"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notebook": {
+  "title": "Tereza’s notebook",
+  "link": "Read her guide"
  },
  "souvenirs": {
   "flip_flop": {
@@ -93,10 +350,6 @@
    "headline": "Out of time, still peckish",
    "share": "Supper Run: ran out of day"
   },
-  "hearts": {
-   "headline": "Out of puff before supper",
-   "share": "Supper Run: ran out of puff"
-  },
   "tuk_tuk": {
    "headline": "Tuk-tuk 2, flip-flops 0",
    "share": "Supper Run: lost to something with three wheels"
@@ -104,6 +357,10 @@
   "lizard": {
    "headline": "Selfie with a dinosaur. Briefly.",
    "share": "Supper Run: ended wetter than planned"
+  },
+  "health": {
+   "headline": "Out of puff before supper",
+   "share": "Supper Run: ran out of puff"
   }
  },
  "scenes": [
@@ -119,6 +376,70 @@
     },
     {
      "card": "khop-khun"
+    }
+   ]
+  },
+  {
+   "id": "nai-ek",
+   "place": "nai-ek-roll-noodle",
+   "backdrop": "cafe",
+   "portrait": null,
+   "beats": [
+    {
+     "menu": true
+    },
+    {
+     "title": "The Camera Eats First",
+     "text": "The bowl arrives, steaming and perfect. Your hand goes to your phone before your spoon.",
+     "choices": [
+      {
+       "label": "Eat it now",
+       "shows": "Hot bowl · no photo",
+       "result": "No evidence. No regrets.",
+       "tip": {
+        "text": "Eat it while it is hot. One photo is plenty.",
+        "by": "ours"
+       }
+      },
+      {
+       "label": "One photo, then eat",
+       "shows": "Warm bowl · one photo",
+       "result": "Photo taken, noodles hot. Everybody wins.",
+       "tip": {
+        "text": "Eat it while it is hot. One photo is plenty.",
+        "by": "ours"
+       },
+       "price": {
+        "time_min": 1
+       },
+       "effects": {
+        "moments": 2,
+        "food": -1
+       }
+      },
+      {
+       "label": "Shoot it properly: angles, steam, chopstick lift",
+       "shows": "Cold bowl · the photo of the day",
+       "result": "Forty photos, one of them in focus. The noodles have gone cold out of spite.",
+       "memo": "Took forty photos of one bowl of noodles. Ate it cold. One photo is in focus.",
+       "funny": 7,
+       "sets_flags": [
+        "photo_of_the_day",
+        "let_food_go_cold"
+       ],
+       "tip": {
+        "text": "Eat it while it is hot. One photo is plenty.",
+        "by": "ours"
+       },
+       "price": {
+        "time_min": 8
+       },
+       "effects": {
+        "moments": 6,
+        "food": -3
+       }
+      }
+     ]
     }
    ]
   },
@@ -168,21 +489,7 @@
        },
        "effects": {
         "memories": 5,
-        "halves": -1
-       }
-      },
-      {
-       "label": "Film it for the people at home",
-       "result": "Nine seconds of you losing to a dumpling. Dave replies with one word: \"pathetic\". It is raining where Dave is.",
-       "tip": {
-        "text": "Eat first, post later. Soup does not improve while you find the angle.",
-        "by": "ours"
-       },
-       "price": {
-        "time_min": 3
-       },
-       "effects": {
-        "memories": 2
+        "health": -10
        }
       }
      ]
@@ -205,6 +512,8 @@
      "choices": [
       {
        "label": "Small spoonfuls, in the shade",
+       "shows": "Cool down · 5 min",
+       "why": "shade",
        "result": "Slow, cold and smug. For five minutes you are the coolest person on Song Wat Road. In one sense only.",
        "tip": {
         "text": "I would avoid walking around this area in the middle of the day if you do not like heat, as it can get seriously hot.",
@@ -215,12 +524,12 @@
         "time_min": 5
        },
        "effects": {
-        "memories": 2,
-        "energy": 5
+        "health": 15
        }
       },
       {
        "label": "All of it, now, before it melts",
+       "shows": "Risky · back on the road in 1 min",
        "result": "Brain freeze. You grip your forehead and make a noise like a small kettle. Nobody on Song Wat Road looks surprised.",
        "risk": true,
        "memo": "Got brain freeze from a mangosteen granita and made a noise like a kettle.",
@@ -228,7 +537,11 @@
        "lucky": {
         "text": "Gone in four gulps. You shut your eyes and wait for the brain freeze. Nothing comes. You open them, unpunished, to find the next customer watching you brace.",
         "memo": "Ate a whole granita in four gulps and nothing happened. Still suspicious.",
-        "funny": 5
+        "funny": 5,
+        "effects": {
+         "moments": 2,
+         "food": -1
+        }
        },
        "tip": {
         "text": "Cold things work better slowly. So does Bangkok.",
@@ -238,24 +551,27 @@
         "time_min": 1
        },
        "effects": {
-        "memories": 3,
-        "halves": -1
+        "moments": 2,
+        "health": -10,
+        "food": -1
        }
       },
       {
-       "label": "Photograph it first, four angles",
-       "result": "By the fourth angle it is soup. Lovely light, though. You drink the evidence.",
-       "memo": "Photographed a granita until it became a drink.",
-       "funny": 6,
+       "label": "Stay put. Sit like the couple at the next table",
+       "shows": "A proper rest · 15 min",
+       "why": "sit",
+       "result": "They have seen two things today and look happier than anyone on the street. You copy them. It works.",
        "tip": {
-        "text": "Ice does not wait for good light. One photo, then eat.",
-        "by": "ours"
+        "text": "During your stay, try to visit a maximum of two or three major sights per day, then slow down.",
+        "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+        "by": "tereza"
        },
        "price": {
-        "time_min": 6
+        "time_min": 15
        },
        "effects": {
-        "memories": 1
+        "moments": 1,
+        "health": 30
        }
       }
      ]
@@ -278,6 +594,7 @@
      "choices": [
       {
        "label": "A shady seat further back",
+       "why": "shade",
        "result": "Less river, more shade. You also get a fine view of the people cooking themselves for the view.",
        "tip": {
         "text": "Drink plenty of water, there are 7-Eleven convenience stores on almost every corner and take regular breaks in air-conditioned malls or shops.",
@@ -289,7 +606,7 @@
        },
        "effects": {
         "memories": 2,
-        "energy": 10
+        "health": 10
        }
       },
       {
@@ -313,7 +630,7 @@
        },
        "effects": {
         "memories": 5,
-        "halves": -1
+        "health": -15
        }
       },
       {
@@ -351,6 +668,7 @@
      "choices": [
       {
        "label": "Look up. Just look",
+       "shows": "A memory · 5 min",
        "result": "Red, gold and green for as far as the traffic goes. Your neck hurts. You are grinning as if you invented it.",
        "tip": {
         "text": "The best time to come is in the evening, from 5 to 6 PM, when the stalls start setting up.",
@@ -361,11 +679,12 @@
         "time_min": 5
        },
        "effects": {
-        "memories": 4
+        "moments": 4
        }
       },
       {
        "label": "Join the queue. Queues know things",
+       "shows": "A snack and a story · 12 min · 40 baht",
        "result": "It was not a queue. It was a tour. You leave with a skewer, a yellow hat and a number. You are forty-one.",
        "souvenir": "tour_hat",
        "memo": "Joined a queue on Yaowarat. It was a tour. Is now number forty-one.",
@@ -381,11 +700,14 @@
         "stomach": 6
        },
        "effects": {
-        "memories": 5
+        "moments": 3,
+        "health": -5,
+        "food": 2
        }
       },
       {
        "label": "Step into the road for the photo",
+       "shows": "Risky · a photo for the postcard, little for the score",
        "result": "One step off the kerb. A motorbike stacked with noodle boxes parts your hair. The photo is mostly elbow.",
        "risk": true,
        "souvenir": "blurry_neon",
@@ -394,7 +716,13 @@
        "lucky": {
         "text": "One step off the kerb and, for three seconds, nothing comes. You get the photo, all neon and no elbow. A motorbike horn then asks what you think you are doing.",
         "memo": "Stood in Yaowarat Road for the neon photo and got it. Not trying that twice.",
-        "funny": 6
+        "funny": 6,
+        "sets_flags": [
+         "neon_photo"
+        ],
+        "effects": {
+         "moments": 2
+        }
        },
        "tip": {
         "text": "Wear comfortable shoes: pavements are narrow and uneven, and in the evening the stalls spill into the road, so watch out for motorbikes.",
@@ -405,8 +733,8 @@
         "time_min": 2
        },
        "effects": {
-        "memories": 3,
-        "halves": -1
+        "moments": 1,
+        "health": -25
        }
       }
      ]
@@ -436,30 +764,6 @@
        },
        "effects": {
         "memories": 2
-       }
-      },
-      {
-       "label": "Back him up. It IS hot",
-       "result": "Two of you now, reasoning with a sign in full sun. The sign wins on points. You have caught the sun and his opinions.",
-       "risk": true,
-       "memo": "Argued with a dress-code sign in full sun. The sign won.",
-       "funny": 8,
-       "next": "end",
-       "lucky": {
-        "text": "You draw breath to agree. A tour group in yellow hats floods between you. When it clears he is explaining shirts to all eleven. Nobody heard whose side you were on.",
-        "memo": "Nearly took the vest man's side at the temple gate. Saved by a tour group.",
-        "funny": 6
-       },
-       "tip": {
-        "text": "Shoulders and knees covered at temples, however hot it is. The rule does not melt. You do.",
-        "by": "ours"
-       },
-       "price": {
-        "time_min": 10
-       },
-       "effects": {
-        "memories": 1,
-        "halves": -1
        }
       },
       {
@@ -493,8 +797,8 @@
      "choices": [
       {
        "label": "A bottle of water",
+       "why": "water",
        "result": "Fifteen baht, ice cold, gone in four swallows. You hold the empty bottle to your neck like a love letter.",
-       "heal": "cold",
        "tip": {
         "text": "Drink plenty of water, there are 7-Eleven convenience stores on almost every corner and take regular breaks in air-conditioned malls or shops.",
         "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
@@ -505,14 +809,16 @@
         "money_baht": 15
        },
        "effects": {
-        "energy": 10,
-        "halves": 1
+        "health": 25
        }
       },
       {
        "label": "Just stand here. Study the fridge",
+       "why": "shade",
        "result": "Ninety seconds of studying the drinks fridge with great seriousness. The fridge is not fooled. Nor is the person at the till.",
-       "heal": "aircon",
+       "every_min": 20,
+       "again": "The person at the till remembers you. Try again later.",
+       "shade_cap": true,
        "tip": {
         "text": "A minute of free cold beats pushing on in the heat. Buy a water now and then, so it stays free.",
         "by": "ours"
@@ -521,8 +827,7 @@
         "time_min": 2
        },
        "effects": {
-        "energy": 6,
-        "halves": 1
+        "health": 10
        }
       },
       {
@@ -571,7 +876,7 @@
        },
        "effects": {
         "memories": 2,
-        "energy": 2
+        "health": 2
        }
       },
       {
@@ -590,6 +895,7 @@
       },
       {
        "label": "Pick it up for a selfie",
+       "shows": "Risky · the selfie, if the cat agrees",
        "result": "For one second you are holding a cat. Then you are holding a mistake. One scratch, and hair on everything you will ever own.",
        "risk": true,
        "souvenir": "cat_hair",
@@ -599,7 +905,10 @@
         "text": "For one second you are holding a cat. It opens one eye, reviews your whole life and goes back to sleep. You get the selfie. You will never be this lucky again.",
         "souvenir": "cat_hair",
         "memo": "Picked up a sleeping cat for a selfie and lived. The cat has not forgiven it.",
-        "funny": 6
+        "funny": 6,
+        "effects": {
+         "memories": 4
+        }
        },
        "tip": {
         "text": "Street cats are for looking at. Never pick one up, and if one breaks the skin, wash it well and have it looked at the same day.",
@@ -610,7 +919,131 @@
        },
        "effects": {
         "memories": 1,
-        "halves": -1
+        "health": -10
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last-stool",
+   "place": "urai-braised-goose",
+   "backdrop": "stall",
+   "portrait": "goose_tray",
+   "beats": [
+    {
+     "menu": true,
+     "exchange": {
+      "title": "The Last Stool",
+      "text": "One stool left, one tray, and a woman eating alone who has clearly done this before. She nods at the spare half of her table.",
+      "options": [
+       {
+        "label": "A small plate, all mine",
+        "shows": "The whole trophy · very full for supper",
+        "share": false,
+        "stomach_extra": 30,
+        "result": "You eat it in silence, like someone reading a will in their favour. Supper is now a rumour.",
+        "tip": {
+         "text": "Come hungry and share every dish, so you can try more places in one evening.",
+         "url": "https://thailandwithtereza.com/yaowarat-road-bangkok/",
+         "by": "tereza"
+        },
+        "effects": {
+         "moments": 1
+        }
+       },
+       {
+        "label": "Split a plate with her",
+        "shows": "Half the trophy · room for supper",
+        "share": true,
+        "time_min": 15,
+        "result": "She shows you the dip, you show her your map. She is not impressed by the map. The goose is perfect.",
+        "memo": "Split a plate of goose with a stranger. Showed her the map. She kept eating.",
+        "funny": 6,
+        "tip": {
+         "text": "Come hungry and share every dish, so you can try more places in one evening.",
+         "url": "https://thailandwithtereza.com/yaowarat-road-bangkok/",
+         "by": "tereza"
+        },
+        "effects": {
+         "moments": 3
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "longest-noodle",
+   "place": "lanzhou-noodles",
+   "backdrop": "cafe",
+   "portrait": "noodle_puller",
+   "beats": [
+    {
+     "menu": true,
+     "text": "By the door a cook is stretching one lump of dough into a hundred noodles. You have stopped walking. So has everyone behind you."
+    },
+    {
+     "title": "The Longest Noodle",
+     "text": "One noodle in your bowl has no end. You have found the start. Honour demands you find the finish.",
+     "choices": [
+      {
+       "label": "Bite it, like a sensible person",
+       "shows": "The whole bowl, hot · no story",
+       "result": "Sensible. Dignified. The broth gets your shirt anyway, on principle.",
+       "tip": {
+        "text": "Avoid Mondays for street food: many Yaowarat stalls close on Mondays, and some restaurants (including Chop Chop and Nai Mong) do too.",
+        "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
+        "by": "tereza"
+       }
+      },
+      {
+       "label": "Slurp the whole thing in one go",
+       "shows": "Risky · a story, and some broth escapes",
+       "result": "Eleven seconds, one breath, total commitment. The tail end whips hot broth into your eye. The next table applauds.",
+       "risk": true,
+       "memo": "Slurped one endless noodle in a single breath. Got broth in one eye and a round of applause.",
+       "funny": 8,
+       "lucky": {
+        "text": "Eleven seconds, one breath, and the end arrives like the last carriage of a train. The next table applauds. Your shirt is, somehow, clean.",
+        "memo": "Slurped one endless noodle in a single breath. Got a round of applause and kept a clean shirt.",
+        "funny": 6,
+        "effects": {
+         "moments": 5,
+         "food": -1
+        }
+       },
+       "tip": {
+        "text": "Long noodles are best eaten bent over the bowl. Your shirt will thank you.",
+        "by": "ours"
+       },
+       "price": {
+        "time_min": 1
+       },
+       "effects": {
+        "moments": 2,
+        "health": -10,
+        "food": -1
+       }
+      },
+      {
+       "label": "Put your chopsticks down and watch the cook",
+       "shows": "A rest · 10 min · cooler noodles",
+       "why": "sit",
+       "result": "He pulls one lump of dough as wide as the doorway, folds it, pulls again. A hundred noodles. Yours sits in the bowl, cooling, feeling ordinary.",
+       "tip": {
+        "text": "The noodles are pulled fresh at the entrance. It is worth a minute of your supper to watch.",
+        "by": "ours"
+       },
+       "price": {
+        "time_min": 10
+       },
+       "effects": {
+        "moments": 1,
+        "health": 15,
+        "food": -2
        }
       }
      ]
@@ -631,6 +1064,7 @@
       "choices": [
        {
         "label": "Wait",
+        "shows": "1 min · safe",
         "result": "It goes by in a blur of fairy lights and bass. The driver waves. His passenger films you. You are now in a stranger's holiday video, doing nothing, quite well.",
         "tip": {
          "text": "Traffic drives on the left here, so it comes from the side you are not watching. Look right first, then left, then right again.",
@@ -641,20 +1075,79 @@
         }
        },
        {
-        "label": "Dash. You can make it",
-        "result": "You make it. Your left flip-flop does not. It was last seen heading for Hua Lamphong at forty kilometres an hour.",
+        "label": "Dash for it",
+        "shows": "Risky · it is too close and will not stop",
+        "result": "You jump back. Your left flip-flop does not. Last seen heading for Hua Lamphong at speed.",
         "risk": true,
         "bad": true,
-        "lostResult": "The second dash takes the second flip-flop. You are barefoot on a pavement you could fry an egg on. The day ends here, hopping.",
-        "souvenir": "flip_flop",
-        "memo": "Raced a tuk-tuk across the road. The tuk-tuk won a flip-flop.",
+        "lostResult": "The tuk-tuk takes both flip-flops and the afternoon. You are barefoot on a pavement you could fry an egg on. The day ends here, hopping.",
+        "memo": "Raced a tuk-tuk. The tuk-tuk won a flip-flop.",
         "funny": 9,
         "tip": {
          "text": "Traffic drives on the left in Thailand. Look right first. The tuk-tuk was always coming from the right.",
          "by": "ours"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "hit": {
+    "health": -80,
+    "warning": "Something with fairy lights is coming. Back on the kerb.",
+    "survive": "You jump back. Your left flip-flop does not. Last seen heading for Hua Lamphong at speed.",
+    "lost": "The tuk-tuk takes both flip-flops and the afternoon. You are barefoot on a pavement you could fry an egg on. The day ends here, hopping.",
+    "souvenir": "flip_flop",
+    "memo": "Raced a tuk-tuk. The tuk-tuk won a flip-flop.",
+    "funny": 9,
+    "tip": {
+     "text": "Traffic drives on the left in Thailand. Look right first. The tuk-tuk was always coming from the right.",
+     "by": "ours"
+    }
+   }
+  },
+  "step": {
+   "scene": {
+    "id": "step",
+    "name": "The step",
+    "backdrop": "kerb",
+    "portrait": null,
+    "beats": [
+     {
+      "text": "Your legs have called a meeting.",
+      "choices": [
+       {
+        "label": "Sit in the shade",
+        "shows": "Health back · 20 min",
+        "why": "sit",
+        "result": "The heat wins this round. Twenty minutes on a shady step, wondering whether you could simply live on this step.",
+        "memo": "Sat on a step for twenty minutes because the weather won.",
+        "funny": 6,
+        "tip": {
+         "text": "Drink plenty of water, there are 7-Eleven convenience stores on almost every corner and take regular breaks in air-conditioned malls or shops.",
+         "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+         "by": "tereza"
+        },
+        "price": {
+         "time_min": 20
         },
         "effects": {
-         "halves": -2
+         "health": 35
+        }
+       },
+       {
+        "label": "Push on",
+        "shows": "No rest · the legs say no",
+        "result": "Legs: no. You sit on a shady step and stay there, overtaken by a man carrying a fridge. The day ends here, sitting.",
+        "risk": true,
+        "bad": true,
+        "lostResult": "Legs: no. You sit on a shady step and stay there, overtaken by a man carrying a fridge. The day ends here, sitting.",
+        "memo": "Pushed on. Legs did not. Overtaken by a man carrying a fridge.",
+        "funny": 8,
+        "tip": {
+         "text": "Drink plenty of water, there are 7-Eleven convenience stores on almost every corner and take regular breaks in air-conditioned malls or shops.",
+         "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
+         "by": "tereza"
         }
        }
       ]
@@ -721,6 +1214,7 @@
        },
        {
         "label": "Crouch beside it for a selfie",
+        "shows": "Risky · it is a wild animal",
         "result": "It opens one eye and puffs its throat out like a bagpipe. You step back smartly, into the water. Both socks.",
         "risk": true,
         "bad": true,
@@ -735,7 +1229,7 @@
          "time_min": 2
         },
         "effects": {
-         "halves": -1
+         "health": -20
         }
        }
       ]
@@ -759,6 +1253,7 @@
        },
        {
         "label": "One more go. It is basically posing",
+        "shows": "Risky · that was your last warning",
         "result": "The tail lands once, like a wet belt, and it slides into the river. So, less gracefully, do you.",
         "risk": true,
         "bad": true,
@@ -770,7 +1265,7 @@
          "by": "ours"
         },
         "effects": {
-         "halves": -2
+         "health": -100
         }
        }
       ]

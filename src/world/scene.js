@@ -8,9 +8,11 @@ import { api, makeFacts, sunForWorld } from './adapter.js';
 import { Props } from './props.js';
 import { Life } from './life.js';
 import { Quest } from './quest.js';
+import { stepAllowed } from './route.js';
 const Phaser = window.Phaser;
 
-export const SPEED = 112;            // world pixels a second: the district is crossed in about half a minute
+export const SPEED = 66;             // world pixels a second (33 real-map metres): slow enough that a leg of the walk feels like a walk (route loop; was 112)
+export const KERB_PUSH = 0.5;        // seconds of pushing against a kerb with the stick or keys before the foot steps off it
 const DEPTH_TOP = 400000;
 
 export class WorldScene extends Phaser.Scene {
@@ -20,17 +22,17 @@ export class WorldScene extends Phaser.Scene {
   create() {
     const w = this.world;
     this.K = K; this.atlas = buildAtlas(this, this.opts.seedNum);
-    this.facts = makeFacts(w, SPEED);
+    this.facts = makeFacts(w);
     this.chunks = new Chunks(this, w);
     this.actors = new Set();          // anything with update(dt)
     this.interactables = new Set();   // { x, y, r, label, use() }
     this.solids = new Set();          // { x, y, r } things the player cannot walk through
     this.fxList = [];
-    this.neon = false; this.rain = false; this.snaps = []; this.carrying = 0; this.paused = true; this.acc = { t: 0, moved: 0 }; this.streetName = '';
+    this.neon = false; this.rain = false; this.veh = { near: false, hit: false, by: null }; this.snaps = []; this.carrying = 0; this.paused = true; this.acc = { t: 0, moved: 0 }; this.streetName = '';
     this.player = this.makePlayer(this.opts.x || w.map.start[0], this.opts.y || w.map.start[1]);
     this.props = new Props(this);
     this.life = new Life(this);
-    this.quest = new Quest(this); this.baseZoom = this.opts.zoom || 4; this.zoomK = 1; this.focus = null; this.lost = null;
+    this.kerbPass = 0; this.quest = new Quest(this); this.baseZoom = this.opts.zoom || 4; this.zoomK = 1; this.focus = null; this.lost = null;
     const cam = this.cameras.main; cam.setBounds(0, 0, w.W, w.H); cam.setZoom(this.opts.zoom || 4); this.K = K;
     this.camPos = { x: this.player.x, y: this.player.y };
     this.dusk = this.add.rectangle(0, 0, 4000, 4000, 0x2a1650).setOrigin(0).setScrollFactor(0).setDepth(DEPTH_TOP).setAlpha(0);
@@ -41,7 +43,6 @@ export class WorldScene extends Phaser.Scene {
       if (e.repeat) return;
       if (this.paused || this.ui.blocking()) return;   // the UI listens for its own keys
       if (e.code === 'Space' || e.code === 'KeyE' || e.code === 'Enter') this.interact();
-      if (e.code === 'KeyB') this.ui.toggleBingo();
     });
     this.portrait = matchMedia('(orientation: portrait) and (pointer: coarse)');
     addEventListener('blur', () => this.input.keyboard.resetKeys());
@@ -98,6 +99,11 @@ export class WorldScene extends Phaser.Scene {
     p.arrow = this.spr('arrow', x, y - 30, DEPTH_TOP - 5);
     return p;
   }
+  walkSpeed() { return SPEED * ((this.view && this.view.speedFactor) || 1) * this.player.slow; }
+  // The kerb hold: from the pavement, the asphalt of a road with vehicles is closed unless the player has asked for it (the Cross
+  // prompt, half a second of pushing against the kerb, or "Walk round in the road"). Once on the road you move freely, and the traffic is real.
+  kerbOpen() { const wk = this.quest && this.quest.walk; return this.kerbPass > 0 || !!(wk && wk.active && wk.cross); }
+  canStep(x, y) { const r = this.quest.router, p = this.player; return stepAllowed(r.kindAt(p.x, p.y), r.kindAt(x, y), this.kerbOpen()); }
   canStand(x, y) {
     const w = this.world;
     if (!(w.walkable(x - 3, y) && w.walkable(x + 3, y) && w.walkable(x, y - 2) && w.walkable(x, y + 1))) return false;
@@ -106,7 +112,7 @@ export class WorldScene extends Phaser.Scene {
   }
   movePlayer(dx, dy) {
     const p = this.player; if (!dx && !dy) return 0;
-    const tryMove = (mx, my) => { if (this.canStand(p.x + mx, p.y + my)) { p.x += mx; p.y += my; return true; } return false; };
+    const tryMove = (mx, my) => { if (this.canStand(p.x + mx, p.y + my) && this.canStep(p.x + mx, p.y + my)) { p.x += mx; p.y += my; return true; } return false; };
     if (tryMove(dx, dy)) return Math.hypot(dx, dy);
     // slide: along either axis, then along angled walls
     const len = Math.hypot(dx, dy);
@@ -132,6 +138,11 @@ export class WorldScene extends Phaser.Scene {
     let ix = inp.x, iy = inp.y;
     if (p.stun > 0) { p.stun -= dt; ix = iy = 0; }
     const sp = SPEED * (v.speedFactor || 1) * p.slow;
+    // the stick or the keys against a kerb: nothing for half a second, then the foot steps off (a stray push never does)
+    if (this.kerbPass > 0) this.kerbPass -= dt;
+    if (inp.hand && (ix || iy)) { const r = this.quest.router, d = Math.hypot(ix, iy) || 1; let push = false;
+      if (r.kindAt(p.x, p.y) < 3) for (const k of [5, 9]) if (r.kindAt(p.x + ix / d * k, p.y + iy / d * k) >= 3 && this.canStand(p.x + ix / d * k, p.y + iy / d * k)) push = true;
+      this.pushT = push ? (this.pushT || 0) + dt : 0; if (this.pushT >= KERB_PUSH) this.kerbPass = Math.max(this.kerbPass || 0, 0.4); } else this.pushT = 0;
     const moved = this.movePlayer((ix * sp + p.kx) * dt, (iy * sp + p.ky) * dt);
     const decay = Math.exp(-dt * 7); p.kx *= decay; p.ky *= decay; if (Math.abs(p.kx) + Math.abs(p.ky) < 4) p.kx = p.ky = 0;
     p.moving = (ix || iy) && moved > 0.01;
@@ -160,9 +171,11 @@ export class WorldScene extends Phaser.Scene {
 
   interact() {
     if (this.paused || this.ui.blocking()) return;
+    if (this.ui.hideTeach) this.ui.hideTeach();   // pressing the prompt: the teach line has done its job
     if (this.quest.interact()) return;   // look closer where you stand, or take the next hop of a walk
     const it = this.nearest; if (it) it.use(); else this.ui.signal({ type: 'gesture' });
   }
+  dash() { if (this.paused || this.ui.blocking()) return; if (this.ui.hideTeach) this.ui.hideTeach(); this.quest.dash(); }
   findNearest() {
     const p = this.player; let best = null, bd = 1e9;
     for (const it of this.interactables) { if (it.placeId && (this.quest.byId.has(it.placeId) || this.quest.owned.has(it.placeId))) continue;   // a place with dishes or a scene is the quest's to open (no old "Eat here?" once you have eaten there)
@@ -212,7 +225,11 @@ export class WorldScene extends Phaser.Scene {
     else if (h.type === 'end') { this.endDay(); }
     else if (h.type === 'stamp') this.ui.stamped(h);                                   // the strip (or, for a side order, the old bingo stamp)
     else if (h.type === 'win') this.ui.showWin(h, () => this.endDay());                // send the postcard now, or keep eating
-    else if (h.type === 'hearts') { this.ui.quest.knock(h.change > 0); if (h.change < 0) { this.cameras.main.shake(160, 0.007); this.ui.signal({ type: 'sfx', sfx: 'bump' }); this.burst('star', this.player.x, this.player.y - 20, 4, 40); } else this.burst('heart', this.player.x, this.player.y - 20, 3, 30); }
+    else if (h.type === 'health') { this.whyKey = h.why; this.ui.health(h); if (h.change < 0) this.ui.teach('health'); if (h.why === 'knock' && h.change < 0) { this.cameras.main.shake(160, 0.007); this.ui.signal({ type: 'sfx', sfx: 'bump' }); this.burst('star', this.player.x, this.player.y - 20, 4, 40); } else if (h.change >= 5) this.burst('heart', this.player.x, this.player.y - 20, 3, 30); }
+    else if (h.type === 'score') this.ui.scored(h.change, this.whyKey);                // the number moves: the change floats up beside it
+    else if (h.type === 'warning') { if (!(this.hitLineAt && this.time.now - this.hitLineAt < 6000)) this.ui.toast(h.text, null, true); this.ui.signal({ type: 'sfx', sfx: h.sfx || 'beep' }); this.quest.horn(); }   // a horn just after a hit beeps but keeps the hit's line up   // the horn's line: always before a hit can count. After a dash the walker stops in the road: back, or on?
+    else if (h.type === 'hit') { this.whyKey = 'hit'; this.vehicleHit(h); }
+    else if (h.type === 'five' || h.type === 'late') { this.whyKey = h.type; this.ui.toast(h.text); this.ui.signal({ type: 'sfx', sfx: h.type === 'five' ? 'star' : 'uhoh' }); }
     else if (h.type === 'lose') this.lost = h;                                         // the end follows in the same list
     else if (h.type === 'scene') this.quest.show(h.scene, this.player.x, this.player.y - 12);   // the rules opened the kerb scene
     else if (h.type === 'weather') { this.rain = h.weather === 'rain'; this.ui.signal({ type: 'sfx', sfx: 'splash' }); }
@@ -222,14 +239,17 @@ export class WorldScene extends Phaser.Scene {
   endDay() { // the day is over (18:30, the postcard sent early, or lost): wait for any panel to close, then the end screen
     if (this.ending) return; this.ending = true; const lost = this.lost;
     const go = () => { this.paused = true; this.ui.end(api.finish()); };
-    if (lost) this.ui.loseBeat(lost.why, () => api.finish().headline || (lost.why === 'hearts' ? lost.text : ''), go); else this.ui.after(go);   // the ending line with the sticker (finish() gives the same summary when asked twice)
+    if (lost) this.ui.loseBeat(lost.why, () => lost.text || api.finish().headline || '', go); else this.ui.after(go);   // the ending line with the sticker (finish() gives the same summary when asked twice)
   }
   popFx(e, x, y) { // score pop-ups: what a moment gave or cost, floating up from the player
-    if (!e) return; const p = this.player; x = x === undefined ? p.x : x; y = y === undefined ? p.y - 30 : y; let k = 0;
-    const put = (t, st) => this.time.delayedCall(k++ * 260, () => this.pop(t, x, y, st));
-    if (e.memories) put((e.memories > 0 ? '+' : '') + e.memories + (Math.abs(e.memories) === 1 ? ' memory' : ' memories'), e.memories > 0 ? 'good' : 'bad');
-    if (e.money_baht) put((e.money_baht > 0 ? '+' : '-') + '\u0e3f' + Math.abs(e.money_baht), e.money_baht > 0 ? 'good' : 'bad');
-    if (e.memories > 0) { this.burst('star', x, y + 8, 4, 36); p.hop = 0.3; }
+    if (!e) return; const p = this.player; x = x === undefined ? p.x : x; y = y === undefined ? p.y - 30 : y;
+    if (e.memories > 0 || e.health > 0) { this.burst('star', x, y + 8, 4, 36); p.hop = 0.3; }   // the numbers are the score's now (the float by the score pill); the street only hops
+  }
+  vehicleHit(h) { // the rules say a vehicle reached you after its horn: show it (a day-ending one is followed by lose and end in the same list)
+    const p = this.player, v = this.veh.by; this.capture('tuk_tuk');
+    if (v && v.wk) { const dx = p.x - v.x, dy = p.y - v.y, s = (dx * v.wk.dy - dy * v.wk.dx) > 0 ? 1 : -1; this.knock(v.wk.dy * s + v.wk.dx * 0.5, -v.wk.dx * s + v.wk.dy * 0.5, 230, 0.55); }
+    this.burst('star', p.x, p.y - 18, 5, 46); this.cameras.main.shake(160, 0.007); this.ui.signal({ type: 'sfx', sfx: 'bump' });
+    if (h.text) { this.ui.toast(h.text, null, true); this.hitLineAt = this.time.now; }
   }
   bump(type, x, y, look) { // tell the rules; show what comes back
     if (this.quest.at && type !== 'cat' && type !== 'tank_top') return null;   // at a place with "Look closer" up, the street leaves you be: no card over the prompt
@@ -238,6 +258,7 @@ export class WorldScene extends Phaser.Scene {
     const CAP = { influencer: 'influencer', tour_group: 'tour_group', tuk_tuk: 'tuk_tuk', cat: 'cat', trouser_seller: 'trousers' };
     if (CAP[type] && (type !== 'trouser_seller' || (r.effects && r.effects.money_baht < 0))) this.capture(CAP[type]);
     if (r.text) this.ui.toast(r.text);
+    if (r.score) this.ui.scored(r.score, type);   // a cat, a tour group: the number moves with its reason (v6 review)
     if (r.sfx && !r.card) this.ui.signal({ type: 'sfx', sfx: r.sfx });
     // r.speed is not applied here: the rules already fold a bump's slow-down into view().speedFactor
     if (r.card) this.ui.showCard(r.card, look);
@@ -248,18 +269,24 @@ export class WorldScene extends Phaser.Scene {
     const p = this.player, w = this.world, ll = this.facts.latLon(p.x, p.y), c = w.at(p.x, p.y), st = w.nearestStreet(p.x, p.y, 4);
     this.streetName = st ? st.name : '';
     let near = null, nd = 50; for (const pl of this.props.places) { const d = Math.hypot(pl.door[0] - p.x, pl.door[1] - p.y); if (d < nd) { nd = d; near = pl.id; } }
-    const facts = { moved: this.facts.metres(a.moved), lat: ll.lat, lon: ll.lon, inSun: this.sun.up && !this.rain && !w.inShade(p.x, p.y, this.sun) && !this.props.inCool(p.x, p.y), indoors: this.ui.indoors(),
-      airCon: this.props.inCool(p.x, p.y), mapOpen: this.ui.mapOpen(), nearPlace: near, onMainRoad: !!st && STREET[st.c].v === 1 && (c === CLS.ROAD || c === CLS.PAVE), carryingFood: this.carrying > 0,
+    const kind = this.quest.router.kindAt(p.x, p.y), veh = this.veh;
+    const facts = { moved: this.facts.metres(a.moved), mps: this.facts.metres(SPEED * ((this.view && this.view.speedFactor) || 1)), lat: ll.lat, lon: ll.lon,
+      onRoad: kind >= 3, vehicleNear: veh.near, vehicleHit: veh.hit,   // the kerb incident: the horn first, and a hit only counts 1.5 s or more after it (the rules keep the time)
+ inSun: this.sun.up && !this.rain && !w.inShade(p.x, p.y, this.sun) && !this.props.inCool(p.x, p.y), indoors: this.ui.indoors(),
+      airCon: this.props.inCool(p.x, p.y), mapOpen: this.ui.mapOpen(), nearPlace: this.quest.nearPlace() || near, carryingFood: this.carrying > 0,
       atMarker: !!this.quest.at,   // standing where "Look closer" is offered: the rules hold their street cards
+      paused: !!(this.ui.teaching && this.ui.teaching()),   // a teach line is up: the clock and the bar wait while you read it (fix pass 2)
+      waiting: !!this.quest.act, kerbHeld: !!(this.quest.walk && this.quest.walk.wait === 'gap'), walkingAcross: !!(this.quest.walk && this.quest.walk.active && this.quest.walk.crossing),   // Wait pressed and the game is holding you at the kerb: never a cost (v6 review)
+        // a prompt is waiting for you (Cross, Wait, Walk on, Go in): standing there does not drain, for a while (the rules' PROMPT_HOLD_SECONDS)
       atMainRoadKerb: this.kerbTest ? (this.kerbFlip = !this.kerbFlip) : this.quest.router.atMainKerb(p.x, p.y) };   // at the kerb of a main road, about to cross: the rules react to arriving (kerbTest: a debug switch for the scripted checks)
-    this.lastFacts = facts;
+    this.lastFacts = facts; veh.near = false; veh.hit = false;
     const r = api.tick(a.t, facts); a.t = 0; a.moved = 0;
-    for (const h of (r && r.happenings) || []) this.handle(h);
+    this.whyKey = ''; for (const h of (r && r.happenings) || []) this.handle(h);
     this.applyView(api.view());
   }
   tickScene(dt) { // a close-up is open: the clock is paused, but news queued by a choice still comes out of tick (the stamp, hearts, the win)
     const a = this.acc; a.t += dt; if (a.t < 0.1) return; a.t = 0; a.moved = 0;
-    const r = api.tick(0.1, { ...(this.lastFacts || {}), moved: 0, atMainRoadKerb: false });
+    const r = api.tick(0.1, { ...(this.lastFacts || {}), moved: 0, atMainRoadKerb: false, vehicleNear: false, vehicleHit: false });
     for (const h of (r && r.happenings) || []) this.handle(h);
     this.applyView(api.view());
   }
@@ -275,8 +302,11 @@ export class WorldScene extends Phaser.Scene {
     // watchdog: the rules say a card is open but nothing is on screen. Show it again; if that fails, close it so the day cannot lock.
     if (this.view && this.view.phase === 'card' && !ui.blocking()) { this.stuckT = (this.stuckT || 0) + dt; if (this.stuckT > 1.5) { this.stuckT = 0; try { ui.showCard(api.view().card); } catch (e) { /* fall through */ } if (!ui.blocking()) { api.closeCard(); this.applyView(api.view()); } } } else this.stuckT = 0;
     const frozen = this.paused || ui.blocking();
-    if (!frozen) { if (x || y) this.quest.manual(); else if (!ui.mapOpen()) { const a = this.quest.steer(dt); if (a) { x = a.x; y = a.y; } } }   // keys and the stick take over at once; otherwise the tapped route walks itself, hop by hop. It waits while the map is up: the game never walks you into a lamp post
-    const inp = frozen ? { x: 0, y: 0 } : { x, y }; this.lastInput = inp;
+    let hand = !!(x || y);
+    const teaching = !!(ui.teaching && ui.teaching()); if (teaching && hand && !frozen) ui.hideTeach();   // moving by hand: you have read it
+    const held = teaching && !(this.quest.walk && this.quest.walk.crossing);   // a teach line holds the walk too, as it holds the clock and the bar (v6 review); never mid-crossing
+    if (!frozen) { if (hand) this.quest.manual(); else if (!ui.mapOpen() && !held) { const a = this.quest.steer(dt); if (a) { x = a.x; y = a.y; } } }   // keys and the stick take over at once; otherwise the tapped route walks itself, hop by hop. It waits while the map is up: the game never walks you into a lamp post
+    const inp = frozen ? { x: 0, y: 0 } : { x, y, hand }; this.lastInput = inp;
     if (this.view && this.view.phase === 'scene' && !ui.blocking()) { this.sceneStuck = (this.sceneStuck || 0) + dt; if (this.sceneStuck > 1.5) { this.sceneStuck = 0; this.quest.closed(null); } } else this.sceneStuck = 0;   // a scene with no panel must not lock the day
     { const cam = this.cameras.main, zt = this.baseZoom * this.zoomK; if (Math.abs(cam.zoom - zt) > 0.001) cam.setZoom(cam.zoom + (zt - cam.zoom) * (1 - Math.exp(-dt * 11))); }
     if (!frozen) {

@@ -1,4 +1,4 @@
-// The goal on screen: the quest strip (name and three boxes), hearts, a marker over every place with a scene,
+// The goal on screen: the itinerary strip (the three stops in order, the optional detour), a marker over every place with a scene,
 // the arrow at the screen edge, and the one big prompt at your feet. Plain DOM over the game. No rules in here.
 const PINS = {
   bowl: '<svg viewBox="0 0 24 24"><path d="M3 12h18c0 5-4 8.500-9 8.500S3 17 3 12z" fill="#fff"/><path d="M8.500 9c0-2 1.800-2 1.800-4.200M13.600 9c0-2 1.800-2 1.800-4.200" fill="none"/></svg>',
@@ -7,8 +7,7 @@ const PINS = {
   shop: '<svg viewBox="0 0 24 24"><path d="M3.500 9.500h17L19 4.500H5z" fill="#fff"/><path d="M5 9.500V20h14V9.500M10 20v-6h4v6" fill="none"/></svg>',
   lizard: '<svg viewBox="0 0 24 24"><path d="M3 15c2-4 5-1 8-3 2-1.500 4-3 8-2.500 2 .3 2 2.500 0 2.800-3 .4-4 2.200-7 3.200-3 1-5-1.500-9-.5z" fill="#9fb35a"/><path d="M9 12.500l-2-3M14 14.500l1 3" fill="none"/></svg>',
 };
-const HEART_D = 'M10 16.500C4 12 1.500 8.500 1.500 5.500A4 4 0 0 1 10 4a4 4 0 0 1 8.500 1.500c0 3-2.500 6.500-8.500 11z';
-const heart = (state, k) => `<svg viewBox="0 0 20 18" class="h-${state}"><defs><clipPath id="hc${k}"><rect x="0" y="0" width="10" height="18"/></clipPath></defs><path d="${HEART_D}" class="h-bg"/>${state === 'empty' ? '' : `<path d="${HEART_D}" class="h-fill"${state === 'half' ? ` clip-path="url(#hc${k})"` : ''}/>`}<path d="${HEART_D}" class="h-line"/></svg>`;
+import { stripModel } from './strip.js';
 
 // Where the edge arrow may sit, top to bottom (centre y): under the strip and buttons, above the prompt band, and above a
 // pop-up line if one is showing (floorTop: its top edge, or null). Never inside out.
@@ -43,28 +42,32 @@ export function nearestPin(pins, x, y, reach = 30) {
   for (const p of pins) { const d = Math.hypot(p.x - x, p.y - y); if (d <= bd) { bd = d; best = p; } }
   return best;
 }
-export function createQuestHud(root, { el, esc, clock, onGo, onPrompt, avoid, floor }) {
-  const strip = el('div', 'quest'), hearts = el('div', 'pill hearts'), layer = el('div', 'markers'), arrow = el('button', 'edge'), prompt = el('button', 'prompt');
-  arrow.type = 'button'; prompt.type = 'button'; arrow.style.display = 'none';
-  root.append(layer, arrow, prompt, strip);
+export function createQuestHud(root, { el, esc, clock, onGo, onPrompt, onAlt, onBack, onTry, avoid, floor, yieldTo }) {
+  const strip = el('div', 'quest'), back = el('button', 'backbtn', 'Back to the route'), layer = el('div', 'markers'), arrow = el('button', 'edge'), prompt = el('button', 'prompt'), alt = el('button', 'prompt-alt');
+  arrow.type = 'button'; prompt.type = 'button'; alt.type = 'button'; arrow.style.display = 'none';
+  back.type = 'button'; root.append(layer, arrow, prompt, alt, strip, back);
+  // The settle rule (v6 review must-fix 1): a prompt takes no tap until it has finished appearing and about 400 ms have passed,
+  // counted again whenever its words change. Dash is never where Cross sits (ui.css) and waits the same.
+  const SETTLE = 400; let promptAt = 0, altAt = 0;
+  alt.addEventListener('click', (e) => { e.stopPropagation(); alt.blur(); if (performance.now() < altAt) { if (onTry) onTry(); return; } if (onAlt) onAlt(); });
+  back.addEventListener('click', (e) => { e.stopPropagation(); back.blur(); if (onBack) onBack(); });
+  // a tap on a stop in the strip walks one leg towards it (the same as its marker); the detour line is its own tap
+  strip.addEventListener('click', (e) => { const li = e.target.closest('[data-go]'); if (!li) return; e.stopPropagation(); onGo(li.dataset.go); });
   arrow.addEventListener('click', (e) => { e.stopPropagation(); arrow.blur(); if (arrow.dataset.id) onGo(arrow.dataset.id); });
-  prompt.addEventListener('click', (e) => { e.stopPropagation(); prompt.blur(); onPrompt(); });
+  prompt.addEventListener('click', (e) => { e.stopPropagation(); prompt.blur(); if (performance.now() < promptAt) { if (onTry) onTry(); return; } onPrompt(); });
 
-  // ---- strip and hearts ----
-  let sKey = '', hKey = -1, due = [];
+  // ---- the strip: what stripModel (strip.js) says ----
+  let sKey = '', due = [];
   function setView(v) {
-    const q = v.quest; if (!q) return;
-    const title = q.title || q.name, done = q.objectives.filter((o) => o.done).length;
-    const key = title + '|' + q.objectives.map((o) => o.square + (o.done ? 1 : 0) + (o.from && v.minute < o.from ? 'w' : '')).join(',') + '|' + (q.note || '') + '|' + q.outcome;
-    if (key !== sKey) { sKey = key;   // the heading, how far along (1/3), and "from 17:00" on a box that cannot be done yet: a start time, not a deadline
-      strip.innerHTML = `<b class="q-name"><span>${esc(title)}</span><em class="q-of">${done}/${q.of || q.objectives.length}</em></b><ol>${q.objectives.map((o) => `<li data-sq="${esc(o.square)}" class="${o.done ? 'done' : ''}"><i class="box"></i><span>${esc(o.short)}</span>${!o.done && o.from && v.minute < o.from ? `<em>from ${esc(clock(o.from))}</em>` : ''}</li>`).join('')}</ol>${q.note ? `<small class="q-note">${esc(q.note)}</small>` : ''}`;
-      strip.classList.toggle('won', q.outcome === 'won'); }
-    const hv = v.hearts ? v.hearts.halves : 6;
-    if (hv !== hKey) { hKey = hv; const n = Math.round(((v.hearts && v.hearts.max) || 6) / 2); hearts.innerHTML = Array.from({ length: n }, (_, i) => heart(hv >= (i + 1) * 2 ? 'full' : hv === i * 2 + 1 ? 'half' : 'empty', i)).join(''); hearts.setAttribute('aria-label', `${hv / 2} of ${n} hearts`); }
+    const m = stripModel(v); if (!m) return;
+    const key = JSON.stringify(m);
+    if (key === sKey) return; sKey = key;
+    strip.innerHTML = `<b class="q-name"><span>${esc(m.title)}</span><em class="q-of">${m.done}/${m.of}</em></b><ol>${m.rows.map((r) => `<li data-sq="${r.n}" data-go="${esc(r.id)}" class="${r.done ? 'done' : ''}${r.next ? ' next' : ''}"><i class="box">${r.done ? '' : r.n}</i><span>${esc(r.text)}</span>${r.from ? `<em>${esc(r.from)}</em>` : ''}</li>`).join('')}</ol>${m.detour ? `<button type="button" class="q-det${m.detour.gone ? ' gone' : ''}" data-go="${esc(m.detour.id)}"><b>Optional</b> ${esc(m.detour.note)}${m.detour.word ? ` <i>${esc(m.detour.word)}</i>` : ''}</button>` : ''}${m.note ? `<small class="q-note">${esc(m.note)}</small>` : ''}`;
+    strip.classList.toggle('won', m.won);
   }
   // A box has been ticked: the stamp lands on the strip (called when nothing is covering it).
-  function stampBox(square) { const li = strip.querySelector(`li[data-sq="${square}"]`); if (!li) return; li.classList.remove('thud'); void li.offsetWidth; li.classList.add('thud'); strip.classList.remove('bump'); void strip.offsetWidth; strip.classList.add('bump'); }
-  function knock(up) { hearts.classList.remove('knock', 'heal'); void hearts.offsetWidth; hearts.classList.add(up ? 'heal' : 'knock'); }
+  function stampBox() { const all = strip.querySelectorAll('li.done'), li = all[all.length - 1]; if (!li) return; li.classList.remove('thud'); void li.offsetWidth; li.classList.add('thud'); strip.classList.remove('bump'); void strip.offsetWidth; strip.classList.add('bump'); }
+  function setBack(on) { if (back.classList.contains('on') !== !!on) back.classList.toggle('on', !!on); }
 
   // ---- markers: one DOM button per target, moved every frame ----
   const mk = new Map(); let list = [];
@@ -72,12 +75,12 @@ export function createQuestHud(root, { el, esc, clock, onGo, onPrompt, avoid, fl
   function setTargets(targets, sel, hint) {
     list = targets; const seen = new Set();
     for (const t of targets) {
-      seen.add(t.id); let m = mk.get(t.id);
+      if (t.hidden) continue; seen.add(t.id); let m = mk.get(t.id);
       if (!m) { m = { el: el('button', 'mk'), sig: '' }; m.el.type = 'button'; m.el.dataset.id = t.id; m.el.setAttribute('aria-label', t.name); m.el.addEventListener('click', (e) => { e.stopPropagation(); m.el.blur(); onGo(t.id); }); layer.append(m.el); mk.set(t.id, m); }
       const gold = t.kind === 'quest', closed = t.kind === 'closed', isSel = sel === t.id, isHint = !!hint && hint.id === t.id;
-      const tag = isSel ? `${esc(t.name)}${t.minutes ? ` <b>${Math.max(1, Math.round(t.minutes))} min</b>` : ''}` : isHint ? `Next: ${esc(hint.short)}${hint.word ? ` <b>\u00b7 ${esc(hint.word)}</b>` : ''}` : gold ? esc(t.tag || '') : closed ? esc(clock(t.opensAt)) + (t.quest && t.tag ? ` \u00b7 ${esc(t.tag)}` : '') : '';
+      const tag = isSel ? `${esc(t.name)}${t.minutes ? ` <b>${Math.max(1, Math.round(t.minutes))} min</b>` : ''}` : isHint ? `Next: ${esc(hint.short)}${hint.word ? ` <b>\u00b7 ${esc(hint.word)}</b>` : ''}` : t.detour ? `Optional${t.word ? ` <b>\u00b7 ${esc(t.word)}</b>` : ''}` : t.stop ? `${t.stop} \u00b7 ${esc(t.tag || t.name)}` : gold ? esc(t.tag || '') : closed && t.opensAt == null ? '' : closed ? esc(clock(t.opensAt)) + (t.quest && t.tag ? ` \u00b7 ${esc(t.tag)}` : '') : '';
       const sig = [t.kind, t.quest, t.icon, tag, isSel, isHint].join('|');
-      if (sig !== m.sig) { m.sig = sig; m.el.className = 'mk mk-' + t.kind + (t.quest ? ' q' : '') + (isSel ? ' sel' : '') + (isHint ? ' hint' : '') + (isHint && hint.wait ? ' wait' : '') + (t.icon === 'shop' ? ' shop' : '') + (t.icon === 'lizard' ? ' liz' : '');
+      if (sig !== m.sig) { m.sig = sig; m.el.className = 'mk mk-' + t.kind + (t.quest ? ' q' : '') + (isSel ? ' sel' : '') + (isHint ? ' hint' : '') + (isHint && hint.wait ? ' wait' : '') + (t.icon === 'shop' ? ' shop' : '') + (t.icon === 'lizard' ? ' liz' : '') + (t.detour ? ' det' : '') + (t.stop ? ' stop' : '');
         m.el.innerHTML = `<span class="mk-in">${tag ? `<span class="mk-tag">${tag}</span>` : ''}<span class="mk-pin">${PINS[closed ? 'shut' : t.icon] || PINS.look}</span></span>`; }
     }
     for (const [id, m] of mk) if (!seen.has(id)) { m.el.remove(); mk.delete(id); }
@@ -110,10 +113,21 @@ export function createQuestHud(root, { el, esc, clock, onGo, onPrompt, avoid, fl
       }
     }
     const disp = shown ? '' : 'none'; if (arrow.style.display !== disp) arrow.style.display = disp;
+    // a marker's tag is how you find your way; the street name is only news. Where they meet, the street name steps aside
+    const y = yieldTo ? yieldTo() : null, now = performance.now();
+    if (y && now - (frame.yt || 0) > 40) { frame.yt = now; let hit = false;
+      if (y.classList.contains('on') && !hide) { const r = y.getBoundingClientRect(); for (const m of mk.values()) { if (!m.on) continue; for (const tg of m.el.querySelectorAll('.mk-tag, .mk-pin')) { const q = tg.getBoundingClientRect(); if (q.width && q.right > r.left - 4 && q.left < r.right + 4 && q.bottom > r.top - 4 && q.top < r.bottom + 4) hit = true; } if (hit) break; } }
+      y.classList.toggle('tucked', hit); }
   }
   // The one prompt: "Look closer" at a place, or the next step of a walk. null hides it.
   let pKey = '';
-  function setPrompt(p) { const key = p ? p.label + '|' + (p.sub || '') + '|' + (p.cls || '') : ''; if (key === pKey) return; pKey = key; prompt.className = 'prompt' + (p ? ' on ' + (p.cls || '') : ''); if (p) prompt.innerHTML = `<b>${esc(p.label)}</b>${p.sub ? `<small>${esc(p.sub)}</small>` : ''}<kbd>Space</kbd>`; }
+  // p.alt: a second button beside it (the kerb's risky Dash while traffic is coming): the two sit side by side, the safe one first.
+  let pLabel = '', aLabel = '';
+  function setPrompt(p) { const a = p && p.alt, key = p ? p.label + '|' + (p.sub || '') + '|' + (p.cls || '') + '|' + (a ? a.label + a.sub : '') : ''; if (key === pKey) return; pKey = key;
+    const now = performance.now(), pl = p ? p.label : '', al = a ? a.label : '';
+    if (pl && pl !== pLabel) promptAt = now + 150 + SETTLE; if (al && al !== aLabel) altAt = now + 100 + SETTLE; pLabel = pl; aLabel = al;   // 150 ms: the prompt's own slide in
+    prompt.className = 'prompt' + (p ? ' on ' + (p.cls || '') + (a ? ' pair' : '') : ''); if (p) prompt.innerHTML = `<b>${esc(p.label)}</b>${p.sub ? `<small>${esc(p.sub)}</small>` : ''}<kbd>Space</kbd>`;
+    alt.className = 'prompt-alt' + (a ? ' on ' + (a.cls || '') : ''); if (a) alt.innerHTML = `<b>${esc(a.label)}</b>${a.sub ? `<small>${esc(a.sub)}</small>` : ''}`; }
 
-  return { setView, stampBox, knock, setTargets, frame, setPrompt, hearts, strip, queue: due };
+  return { setView, stampBox, setBack, setTargets, frame, setPrompt, strip, back, alt, queue: due };
 }

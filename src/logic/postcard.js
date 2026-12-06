@@ -13,6 +13,8 @@ export function buildPostcard(C, s, sum) {
     ate, plate,
     funniest: funniest ? funniest.memo : C.extras.funniestFallback,
     photobombs: s.stats.photobombs || 0,
+    photoOfTheDay: s.flags.has('photo_of_the_day'),   // route loop: the proper shoot at stop 1 bought this (and cold noodles)
+    neonPhoto: s.flags.has('neon_photo'),             // fix pass: the road photo at the finish, taken fresh (worn out, it is an elbow)
     home: { from: home.from, place: C.extras.home.place, text: home.text },
   };
 }

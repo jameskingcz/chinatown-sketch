@@ -4,9 +4,8 @@
 import { drawBackdrop, actorFor, youFace } from './backdrops.js';
 import { iconCanvas } from './end/icons.js';
 
-const HEART = '<svg viewBox="0 0 20 18" class="hrt"><path d="M10 16.5C4 12 1.5 8.5 1.5 5.5A4 4 0 0 1 10 4a4 4 0 0 1 8.5 1.5c0 3-2.500 6.500-8.500 11z"/></svg>';
 const WARN = '<svg viewBox="0 0 20 18" class="warn" role="img" aria-label="Risky"><path d="M10 1.500 19 16.500H1z"/><path d="M10 6.500v5M10 13.800v.6" class="w2"/></svg>';
-const halves = (n) => { const a = Math.abs(n), whole = Math.floor(a / 2), half = a % 2; return (n < 0 ? '−' : '+') + (whole ? whole : '') + (half ? '½' : '') + (a > 2 ? ' hearts' : ' heart'); };
+const signed = (n) => (n > 0 ? '+' : '\u2212') + Math.abs(n);
 
 // ctx: { el, esc, link, quoteBox, tipBox, choose(i, opts), scene(), view(), close(result), signal(s), origin: [x, y] | null }
 export function buildScene(sv, ctx) {
@@ -26,13 +25,15 @@ export function buildScene(sv, ctx) {
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(cue) : null;
   const watch = () => { if (!ro) return; ro.disconnect(); ro.observe(content); for (const c of content.children) ro.observe(c); };
   if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) document.fonts.ready.then(cue, () => {});
-  const settle = () => { content.scrollTop = 0; watch(); cue(); if (typeof requestAnimationFrame === 'function') requestAnimationFrame(cue); setTimeout(cue, 400); };
+  const settle = () => { if (ctx.rearm) ctx.rearm(); content.scrollTop = 0; watch(); cue();   // a new beat or result: its buttons wait to settle (v6 review)
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(cue); setTimeout(cue, 400); };
   const left = el('div', 'sp-left'); left.append(pic, head); body.append(scroll, foot); root.append(left, body);
   let actor = null, actorKey, last = null;
   function setActor(key) { if (key === actorKey) return; actorKey = key; actor = actorFor(key, null); slot.className = 'sp-actor ' + actor.cls; slot.replaceChildren(actor.el); }
   function swap(canvas) { if (canvas) slot.replaceChildren(canvas); }
   function react(cls) { slot.classList.remove('hop', 'hit', 'pass', 'dash'); void slot.offsetWidth; slot.classList.add(cls); }
   function dots(step, of) { const d = head.querySelector('.dots'); if (d) d.innerHTML = Array.from({ length: of }, (_, i) => `<i class="${i < step ? 'on' : ''}"></i>`).join(''); }
+  const hname = (ctx.healthName && ctx.healthName()) || 'Health';
   const objectives = () => ((ctx.view() || {}).quest || {}).objectives || [];
   const squares = () => (((ctx.view() || {}).bingo || {}).squares) || [];
   const shortOf = (id) => { const o = objectives().find((q) => q.square === id); if (o) return o.short; const s = squares().find((q) => q.id === id); return s ? (s.short || s.label) : id; };
@@ -41,31 +42,50 @@ export function buildScene(sv, ctx) {
     const out = [];
     if (p.time_min) out.push(`<i>${p.time_min} min</i>`);
     if (p.money_baht) out.push(`<i class="baht">${ch.priceIsReal ? '✓ ' : ''}฿${p.money_baht}${ch.priceIsReal ? '' : '<u>game money</u>'}</i>`);
-    if (p.stomach) out.push(`<i class="tum"><b style="--f:${Math.min(100, Math.round(p.stomach))}%"></b>tummy +${Math.round(p.stomach)}</i>`);
+    if (p.stomach) out.push(`<i class="tum"><b style="--f:${Math.min(100, Math.round(p.stomach))}%"></b>fills ${Math.round(p.stomach)}% of tummy</i>`);   // room used, not a reward (stranger test; FLAGGED.md)
     return out.join('');
   }
   function choiceRow(ch, i) {
     const wrap = el('div', 'ch-row'), opens = objectives().filter((o) => !o.done).map((o) => o.square);
-    const ticks = (ch.stamps || []).filter((s) => opens.includes(s)), side = (ch.stamps || []).filter((s) => !opens.includes(s)).slice(0, 1);
+    const ticks = ch.quest ? (ch.stamps || []).filter((s) => opens.includes(s)) : [];   // only the walk's own boxes are shown (the bingo card is off the screen)
     // a button that looks like one: the action first (the dish), then what it costs and ticks, then the joke line, and an arrow
-    const b = el('button', 'ch' + (ch.quest ? ' gold' : '') + (ch.risk ? ' risky' : ''),
-      `<span class="ch-l">${esc(ch.label)}${ch.risk ? WARN : ''}</span>
-       <span class="ch-p">${priceChips(ch, ch.price || {})}${ticks.map((s) => `<i class="tick">✓ ${esc(shortOf(s))}</i>`).join('')}${side.map((s) => `<i class="sq">▣ ${esc(shortOf(s))}</i>`).join('')}</span>${ch.disabled && ch.why ? `<span class="ch-why">${esc(ch.why)}</span>` : ch.line ? `<span class="ch-line">${esc(ch.line)}</span>` : ''}${ch.disabled ? '' : '<span class="ch-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h12M12 6l6 6-6 6" fill="none"/></svg></span>'}`);
+    // Draw: the label, then the rules' one line of what it gets you and costs ("shows"), then the one warning ("hint") on a risky or
+    // day-ending choice. No words are added here. Older scenes have no "shows": they keep their price chips. Baht stays on the button.
+    const p = ch.price || {}, chips = ch.shows ? (p.money_baht ? priceChips(ch, { money_baht: p.money_baht }) : '') : priceChips(ch, p);
+    const b = el('button', 'ch' + (ch.quest ? ' gold' : '') + (ch.risk ? ' risky' : '') + (ch.endsDay ? ' danger' : ''),
+      `<span class="ch-l">${esc(ch.label)}${ch.risk || ch.endsDay ? WARN : ''}</span>
+       ${ch.shows ? `<span class="ch-shows">${esc(ch.shows)}</span>` : ''}${ch.hint ? `<span class="ch-hint">${esc(ch.hint)}</span>` : ''}
+       <span class="ch-p">${chips}${ticks.map((s) => `<i class="tick">✓ ${esc(shortOf(s))}</i>`).join('')}</span>${ch.disabled && ch.why ? `<span class="ch-why">${esc(ch.why)}</span>` : ch.line ? `<span class="ch-line">${esc(ch.line)}</span>` : ''}${ch.disabled ? '' : '<span class="ch-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h12M12 6l6 6-6 6" fill="none"/></svg></span>'}`);
     if (ch.disabled) b.disabled = true;
-    b.addEventListener('click', (e) => { e.stopPropagation(); if (!ctx.armed()) return; pick(i, false); });
+    b.addEventListener('click', (e) => { e.stopPropagation(); if ((ch.risk || ch.endsDay) && performance.now() < riskyAt) return; if (!ctx.armed()) return; pick(i, false); });   // a risky or day-ending choice waits longer (v6 review should-fix 7)
     wrap.append(b);
     if (ch.share && !ch.share.disabled) { // her tip: share a dish. Half the price, half the room
-      const s = el('button', 'ch share', `<span class="ch-l">Split it</span><span class="ch-p">${priceChips(ch, { money_baht: (ch.share.price || {}).money_baht, stomach: (ch.share.price || {}).stomach })}</span>`);
+      const s = el('button', 'ch share' + (ticks.length ? ' gold' : ''), `<span class="ch-l">Split it</span><span class="ch-p">${priceChips(ch, { money_baht: (ch.share.price || {}).money_baht, stomach: (ch.share.price || {}).stomach })}${ticks.map((q) => `<i class="tick">✓ ${esc(shortOf(q))}</i>`).join('')}</span>`);   // it ticks the stop too: say so (stranger test)
       s.addEventListener('click', (e) => { e.stopPropagation(); if (!ctx.armed()) return; pick(i, true); }); wrap.append(s);
     }
     return wrap;
   }
+  // Tereza's notebook: her quote and a link to her article, under the choices on every beat of a place's scene. A photo box is drawn
+  // only if the build supplies a bundled photo (none does). The link passes the same strict test as the end screen (her site only).
+  function notebook() {
+    const n = (ctx.scene() || sv).notebook; if (!n || !n.quote) return null;
+    const box = el('div', 'nb'), url = ctx.safeLink ? ctx.safeLink(n.url) : null, photo = typeof n.photo === 'string' && !/^[a-z][a-z0-9+.-]*:|^\/\//i.test(n.photo) ? n.photo : null;
+    box.innerHTML = `<b class="nb-t">${esc(n.title || '')}</b>${photo ? `<img class="nb-photo" alt="" src="${esc(photo)}">` : ''}<blockquote>\u201c${esc(n.quote)}\u201d</blockquote>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(n.link || '')}</a>` : ''}`;
+    return box;
+  }
+  // A risky or day-ending choice ("Dash for it", "Push on") takes no tap until 1.2 s after its beat appeared: a finger that set off
+  // for "Wait" while the panel was still zooming in must not land on the risky one below it (seen in the eager scripted walk).
+  let riskyAt = 0;
   function showBeat() {
+    riskyAt = (typeof performance !== 'undefined' ? performance.now() : 0) + 1200;
     const s = ctx.scene() || sv, beat = s.beat; dots(s.step, s.of);
     if (!beat) return showResult(s.result || last, true);
     setActor(beat.portrait || sv.portrait); slot.classList.remove('hop', 'hit', 'pass', 'dash'); if (actor.you) swap(youFace());
-    content.className = 'sp-content beat'; content.innerHTML = `${beat.title && beat.title !== sv.name ? `<h3>${esc(beat.title)}</h3>` : ''}<p>${esc(beat.text || '')}</p>${ctx.quoteBox(beat.quote)}`;
+    content.className = 'sp-content beat'; content.innerHTML = `${beat.title && beat.title !== sv.name ? `<h3>${esc(beat.title)}</h3>` : ''}<p>${esc(beat.text || '')}</p>`;
+    const risky = (beat.choices || []).some((c) => c.risk), tl = ctx.teach ? ((beat.kind === 'menu' && ctx.teach('bowl')) || (risky && ctx.teach('risky'))) : null;   // taught once, when it first matters
+    if (tl) content.append(el('p', 'sp-teach', esc(tl)));
     const list = el('div', 'ch-list'); (beat.choices || []).forEach((ch, i) => list.append(choiceRow(ch, i))); content.append(list);
+    const nb = notebook(); if (nb) content.append(nb);
     if (beat.kind === 'closed' && beat.opensAt != null) content.append(el('p', 'sp-opens', `<span class="shut"></span>${esc(ctx.clock(beat.opensAt))}`));
     for (const n of [beat.priceNote, beat.hoursNote]) if (n) content.append(el('p', 'small', esc(n)));
     out.replaceChildren(); foot.replaceChildren();
@@ -82,22 +102,21 @@ export function buildScene(sv, ctx) {
     out.replaceChildren();
     if (!r) { content.innerHTML = ''; foot.replaceChildren(ctx.button('Back to the street', 'coral', () => ctx.close(last))); settle(); return; }
     const e = r.effects || {}, chips = []; let k = 0; const chip = (cls, html) => chips.push(`<span class="${cls}" style="--i:${k++}">${html}</span>`);
+    if (typeof r.score === 'number' && r.score) chip(r.score > 0 ? 'good score' : 'bad score', `${signed(r.score)} <small>score</small>`);   // the true change in the total, from the rules
     for (const s of r.quest || []) chip('tick', `✓ ${esc(shortOf(s))}`);
-    for (const s of (r.stamped || []).filter((q) => !(r.quest || []).includes(q))) chip('sq', `▣ ${esc(shortOf(s))}`);
-    if (r.rolled) chip(r.rolled === 'lucky' ? 'good' : 'bad', r.rolled === 'lucky' ? 'Lucky' : 'Unlucky');
-    if (e.halves) chip(e.halves > 0 ? 'good heart' : 'bad heart', HEART + halves(e.halves));
-    if (e.memories) chip(e.memories > 0 ? 'good' : 'bad', `${e.memories > 0 ? '+' : ''}${e.memories} ${Math.abs(e.memories) === 1 ? 'memory' : 'memories'}`);
+    if (e.health) chip(e.health > 0 ? 'good' : 'bad', `${esc(hname)} ${signed(e.health)}`);
     if (r.souvenir) chip('souv', `<b data-ico="${esc(r.souvenir.id)}"></b>${esc(r.souvenir.name)}`);
     if (e.money_baht) chip(e.money_baht > 0 ? 'good' : '', `${e.money_baht > 0 ? '+' : '−'}฿${Math.abs(e.money_baht)}`);
     if (e.time_min) chip('', `${e.time_min} min`);
     content.className = 'sp-content result';
     content.innerHTML = `<p class="punch">${esc(r.text || '')}</p>${chips.length ? `<div class="chips">${chips.join('')}</div>` : ''}${ctx.tipBox(r.tip)}`;
+    const nb = notebook(); if (nb) content.append(nb);
     content.querySelectorAll('[data-ico]').forEach((b) => b.append(iconCanvas(b.dataset.ico, 22)));
     foot.replaceChildren(r.more && !r.ended ? ctx.button('Next', 'coral', showBeat) : ctx.button('Back to the street', 'coral', () => ctx.close(r)));
     settle();
     if (bare) return;
     // the picture answers: a stamp lands, the character jumps or flinches, the tuk-tuk goes past
-    const bad = (e.halves || 0) < 0 || !!r.ended, good = !bad && ((r.quest || []).length || e.memories > 0 || e.halves > 0 || r.souvenir);
+    const bad = (e.health || 0) <= -15 || r.went === 'badly' || !!r.ended, good = !bad && ((r.quest || []).length || r.score > 0 || e.health > 0 || r.souvenir);
     if ((r.quest || []).length) { stamp.innerHTML = `<b>✓</b><span>${esc(shortOf(r.quest[0]))}</span>`; stamp.classList.remove('go'); void stamp.offsetWidth; stamp.classList.add('go'); }
     if (bad) { pic.classList.remove('shake'); void pic.offsetWidth; pic.classList.add('shake'); }
     if (actorKey === 'tuk_tuk_driver') { react(bad ? 'dash' : 'pass'); if (bad) fling('flip_flop'); }

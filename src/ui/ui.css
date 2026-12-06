@@ -289,3 +289,88 @@ html, body { margin: 0; height: 100%; background: #1a1a1a; overflow: hidden; ove
 /* the map: your own dot never swallows a tap meant for the station under it; a shorter caption on a phone hides fewer pins */
 .me { pointer-events: none; }
 @media (max-height: 480px) { .map-cap { font-size: 13px; line-height: 1.25; padding: 4px 10px; } .street { left: calc(50% + 124px); } }   /* and the street name sits clear of the quest strip */
+
+/* ---------- version 6, the route loop: a quiet screen (the score and one health bar), the walk, the notebook ---------- */
+.pill.score { position: relative; gap: 4px; } .pill.score b { font-size: 1.15em; min-width: 1.3em; text-align: right; } .pill.score small { font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.sc-float { position: absolute; left: 0; top: 100%; margin-top: 4px; font-style: normal; font-family: 'Jost', sans-serif; font-size: 15px; font-weight: 700; white-space: nowrap; background: #fff; border: 2.5px solid #1f1a24; border-radius: 10px; padding: 1px 8px; opacity: 0; pointer-events: none; }
+.sc-float.up { color: #2d6a4f; } .sc-float.down { color: var(--red); }
+.sc-float.go { animation: scfloat 2.2s ease-out both; } @keyframes scfloat { 0% { opacity: 0; transform: translateY(22px) scale(.8); } 12% { opacity: 1; transform: translateY(8px) scale(1.12); } 22% { transform: translateY(6px) scale(1); } 80% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-14px); } }
+.pill.health { position: relative; } #ui .hud .pill.health span { display: inline; }
+.hbar { width: 96px; height: 12px; border-radius: 7px; background: #e7e0d6; border: 2px solid #1f1a24; overflow: hidden; box-sizing: border-box; } .hbar i { display: block; height: 100%; width: 100%; background: #3fa66b; border-radius: 4px 0 0 4px; transition: width .5s ease, background .4s; }
+.pill.health.low .hbar i { background: var(--red); animation: hpulse .7s ease-in-out infinite alternate; } @keyframes hpulse { to { opacity: .45; } }
+.pill.health.knock { animation: knock .5s; } .pill.health.heal { animation: bump .45s; }
+.hline { position: absolute; left: 0; top: 100%; margin-top: 4px; width: max-content; max-width: min(300px, 46vw); font-style: normal; font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 600; line-height: 1.25; background: #fff; border: 2.5px solid #1f1a24; border-radius: 10px; padding: 2px 8px; opacity: 0; transform: translateY(-4px); transition: opacity .3s, transform .3s; pointer-events: none; white-space: normal; }
+.hline.on { opacity: 1; transform: none; }
+.pill.clock .late { display: none; font-style: normal; font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--red); border-radius: 6px; padding: 1px 6px; white-space: nowrap; } .pill.clock .late.on { display: inline-block; }
+/* the strip: three numbered stops in order, the next one marked, the optional detour as its own small line */
+.quest li { cursor: pointer; pointer-events: auto; } .quest { pointer-events: auto; }
+.quest .box { font-style: normal; font-size: 11px; font-weight: 700; line-height: 12px; text-align: center; color: #1f1a24; display: inline-block; }
+.quest li.next span { text-decoration: underline; text-decoration-color: #f6c443; text-decoration-thickness: 3px; text-underline-offset: 2px; }
+.quest li span { white-space: normal; }
+#ui .q-det { display: block; width: 100%; margin-top: 5px; padding: 4px 0 0; min-height: 30px; border: 0; border-top: 1.5px dashed #cfc8c2; background: none; text-align: left; font-size: 11.5px; line-height: 1.25; color: #4a4450; cursor: pointer; pointer-events: auto; }
+.q-det b { font-weight: 700; color: #22818c; letter-spacing: .06em; text-transform: uppercase; font-size: 10.5px; } .q-det i { font-style: normal; font-weight: 700; color: #22818c; } .q-det.gone { color: #9a938c; text-decoration: line-through; } .q-det.gone i { text-decoration: none; display: inline-block; }
+/* "Back to the route": under the top-right buttons, clear of the prompt and the pop-up line */
+#ui .backbtn { position: absolute; right: max(8px, env(safe-area-inset-right)); top: max(56px, calc(env(safe-area-inset-top) + 52px)); z-index: 6; display: none; min-height: 44px; padding: 6px 14px; background: #fff; border: 3px solid #1f1a24; border-radius: 14px; font-size: 14px; font-weight: 700; color: #1f1a24; box-shadow: 0 3px 0 rgba(31,26,36,.3); pointer-events: auto; cursor: pointer; }
+#ui .backbtn.on { display: block; } #ui:has(.mapbox.on) .backbtn, #ui:has(.veil.on) .backbtn { display: none; }
+.prompt.wait { background: #fff; color: #1f1a24 !important; animation: none; } .prompt.wait kbd { display: none; }
+.mk.det .mk-tag { background: #e3f6f8; } .mk.stop .mk-tag { font-weight: 700; }
+/* the walk on the map */
+.map-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.map-line path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; } .ml-under { stroke: #1f1a24; stroke-width: 8px; } .ml-leg { stroke: #f6c443; stroke-width: 4.5px; stroke-dasharray: 1 8; } .ml-leg.done { stroke: #b9b2ab; }
+.ml-det { stroke: #22818c; stroke-width: 4.5px; stroke-dasharray: 1 9; } .ml-start { fill: #fff; stroke: #1f1a24; stroke-width: 6; }
+#ui .map-pins .pin-q { width: 22px; height: 22px; margin: -11px 0 0 -11px; background: #fff; }   /* places off the walk are small and plain on the map: the walk is the gold thing */
+#ui .pin-stop { width: 34px; height: 34px; margin: -17px 0 0 -17px; background: #fff; font-size: 16px; font-weight: 800; color: #1f1a24; z-index: 2; } #ui .pin-stop.next { background: #f6c443; } #ui .pin-stop.done { background: #cfc8c2; }
+#ui .pin-det { width: 26px; height: 26px; margin: -13px 0 0 -13px; background: #7fd6e0; z-index: 1; } #ui .pin-det.gone { background: #dfe3e6; }
+.pin-lb { position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); background: #fff; border: 2px solid #1f1a24; border-radius: 8px; padding: 1px 7px; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: #1f1a24; white-space: nowrap; pointer-events: none; }
+.pin-det .pin-lb { font-weight: 600; font-size: 11.5px; white-space: normal; width: max-content; max-width: 190px; left: auto; right: calc(100% + 6px); text-align: left; }
+/* the opening card */
+.title .logo .stamp { font-size: 11px; margin-left: 8px; vertical-align: middle; position: static; display: inline-block; }
+.title h2 { text-align: center; } .open-stops { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: clamp(14px, 2.7vh, 17px); font-weight: 600; }
+.open-stops li { display: flex; align-items: center; gap: 6px; } .open-stops b { width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid #1f1a24; background: #f6c443; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+@media (max-height: 480px) { .card.title { flex-direction: row; align-items: center; text-align: left; width: min(820px, 100%); max-height: 100%; } .card.title .logo { flex: 0 0 34%; font-size: clamp(26px, 9vh, 40px); } .card.title .body { align-items: stretch !important; gap: 5px; overflow-y: auto; max-height: calc(100vh - 40px); } .title h2 { text-align: left; font-size: 21px; } .open-stops { justify-content: flex-start; } .card.title .credit { font-size: 10.5px; } }
+/* choices as exchanges: what it gets you and costs before the tap; the one warning; a day-ending choice looks dangerous */
+.ch-shows { display: block; font-size: 13.5px; font-weight: 600; color: #4a4450; line-height: 1.25; } .ch-hint { display: block; font-size: 13px; font-weight: 700; color: #a8571a; line-height: 1.25; }
+#ui .ch.danger { border-color: var(--red); background: #fff1ee; } #ui .ch.danger .ch-hint, #ui .ch.danger .ch-shows { color: var(--red); }
+.chips .score { font-size: 1.15em; font-weight: 800; } .chips .score small { font-weight: 600; font-size: .7em; }
+.sp-teach { margin: 0; font-size: 13.5px !important; font-weight: 600; background: #fff3c9; border: 2px solid #1f1a24; border-radius: 10px; padding: 4px 10px; }
+/* Tereza's notebook */
+.nb { margin-top: 8px; padding: 8px 12px 9px; background: #fbf6ea; border: 2px solid #1f1a24; border-radius: 4px 12px 12px 4px; border-left: 8px solid var(--coral); order: 2; }
+.nb-t { display: block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--coral); } .nb blockquote { margin: 3px 0 4px; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(14px, 2.8vh, 17px); line-height: 1.35; }
+.nb a { display: inline-block; min-height: 30px; line-height: 30px; font-size: 14px; font-weight: 700; color: var(--coral); } .nb-photo { display: block; max-width: 100%; max-height: 120px; border: 2px solid #1f1a24; border-radius: 6px; margin: 4px 0; }
+.toast { z-index: 7; }   /* a pop-up line is read over the street markers, never under one */
+@media (max-height: 480px) { .rbtn { min-height: 44px; } }   /* the mobile rule: 44 px or more for anything that is a way out (the Map button shuts the map too) */
+.sc-float { left: auto; right: 0; }   /* grows leftwards, under the clock, so it never runs under the line by the Health bar */
+
+/* a teach line on the street (fix pass 2): under the top row on the right, clear of the walker and the prompt; a tap puts it away */
+.teach { position: absolute; right: max(10px, calc(env(safe-area-inset-right) + 6px)); top: 110px; width: min(300px, 38vw); box-sizing: border-box; z-index: 7; display: none; align-items: flex-start; gap: 6px;
+  background: #fff; border: 3px solid var(--ink); border-left: 10px solid var(--gold, #f6c443); border-radius: 14px; padding: 7px 6px 7px 12px; font-size: clamp(13px, 1.9vw, 16px); font-weight: 500; line-height: 1.3; box-shadow: 4px 4px 0 rgba(26,26,26,.35); cursor: pointer; pointer-events: auto; }
+.teach.on { display: flex; animation: teachin .18s; } @keyframes teachin { from { opacity: 0; transform: translateY(-6px); } }
+.teach span { flex: 1; }
+#ui .teach-x { flex: none; width: 44px; height: 44px; margin: -6px -2px -6px 0; border: 0; background: none; font-size: 24px; line-height: 1; color: var(--ink); cursor: pointer; }
+#ui:has(.veil.on) .teach { visibility: hidden; }
+
+/* the kerb while traffic is coming (fix pass 2): Wait and the risky Dash side by side, the safe one on the left */
+.prompt.pair { transform: translate(calc(-100% - 5px), 0); animation: none; max-width: calc(50vw - 18px); }
+.prompt-alt { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translate(5px, 0); display: none; z-index: 6; pointer-events: auto; max-width: calc(50vw - 18px); min-height: 44px; box-sizing: border-box;
+  background: #fff3f1; color: var(--red) !important; border: 3px solid var(--red) !important; border-radius: 16px; padding: 6px 14px; text-align: left; flex-direction: column; justify-content: center; box-shadow: 3px 3px 0 rgba(26,26,26,.3); }
+.prompt-alt.on { display: flex; }
+.prompt-alt b { font-size: 17px; font-weight: 700; color: #8f1d12; } .prompt-alt small { font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+.prompt.wait.pick { animation: none; cursor: pointer; }
+.street.on.tucked { opacity: 0; transition: opacity .08s; }   /* a marker's tag under it: the street name steps aside (fix pass 2) */
+.pin-lb.flip { left: auto; right: calc(100% + 6px); } .pin-det .pin-lb.flip { right: auto; left: calc(100% + 6px); }   /* the label goes to the side with room */
+#ui:has(.mapbox.on) .prompt, #ui:has(.mapbox.on) .prompt-alt, #ui:has(.mapbox.on) .teach, #ui:has(.mapbox.on) .street { visibility: hidden; }   /* the map is up: nothing of the street over its caption and "Close map" (fix pass 2) */
+/* the goose's line in the strip is a way to walk the side branch: a 44 px tap target (fix pass 2; it was 30). The extra height
+   runs into the strip's own bottom padding, so the strip grows by about 7 px */
+#ui .q-det { min-height: 44px; margin-bottom: -7px; padding: 5px 0 6px; box-sizing: border-box; }
+/* v6 last pass: the one pop-up line moves under the top row on the right when the way ahead or the next stop's sign is at the foot of the screen */
+.toast.up { left: auto; right: max(10px, calc(env(safe-area-inset-right) + 6px)); top: var(--upt, 60px); bottom: auto; transform: translateY(-8px); max-width: min(320px, 40vw); }
+.toast.up.on { transform: none; }
+/* the kerb's two buttons (v6 review must-fix 1): Cross and Wait always in the one place (the middle, where every prompt sits), Dash in
+   another (the right side, never under a finger aimed at Cross), each no wider than its own part of the screen */
+.prompt.cross, .prompt.wait { max-width: 40vw; box-sizing: border-box; }
+.prompt.pair { transform: translate(-50%, 0); max-width: 40vw; }
+.prompt-alt { left: calc(70vw + 12px); right: auto; transform: none; max-width: calc(30vw - 12px - max(10px, env(safe-area-inset-right))); }
+/* the first map: the instruction first and big, "Close map" quiet beside it (stranger test) */
+.map-cap.intro span b { font-size: 1.15em; display: block; } .map-cap.intro span small { font-size: .9em; opacity: .85; }
+#ui .map-cap .btn.quiet { min-height: 44px; padding: 4px 12px; background: #fff; color: var(--ink) !important; border: 2px solid #8a8594; border-radius: 12px; box-shadow: none; text-transform: none; letter-spacing: 0; font-size: 14px !important; font-weight: 500; }
+#ui:has(.prompt-alt.on) .toast:not(.up) { bottom: max(98px, calc(env(safe-area-inset-bottom) + 88px)); }   /* clear of Dash, which is taller than the prompt */

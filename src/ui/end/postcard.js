@@ -32,7 +32,7 @@ export function pickCapture(captures, tourist) {
 
 // A daily run is played on the real weekday of its date, so the two can be printed together. A free run has no date.
 export function dateLine(result) {
-  if (!result.date) return 'A free run';
+  if (!result.date) return result.run === 'again' ? 'Another go at today' : 'A free run';
   const [y, m, d] = result.date.split('-').map(Number);
   const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   return `The daily challenge, ${names[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]} ${d} ${MONTHS[m - 1]} ${y}`;
@@ -200,15 +200,12 @@ export async function drawPostcard({ result, captures = [], canvas = null }) {
   const ff = fit(ctx, (result.postcard && result.postcard.funniest) || '', (s) => `500 ${s}px ${SANS}`, 44, 30, W - 2 * M, 3);
   const home = (result.postcard && result.postcard.home) || { from: '', place: '', text: '' };
   const hf = fit(ctx, home.text, (s) => `italic 500 ${s}px ${SERIF}`, 38, 24, W - 2 * M - 176, 2);
-  const card = (result.bingo && result.bingo.card) || [];
   const blocks = [
-    { h: 116, draw(y) { // stars, memories, and the bingo card as nine squares
-      for (let i = 0; i < 3; i++) drawIcon(ctx, 'star', M - 6 + i * 118, y - 4, 118, { off: i >= result.stars });
-      ctx.font = `600 104px ${SERIF}`; ctx.fillStyle = INK; const mem = String(result.memories); ctx.fillText(mem, M + 372, y + 92);
-      const mw = ctx.measureText(mem).width; label(ctx, 'memories', M + 386 + mw, y + 90, MUTED);
-      const cell = 30; const gx = W - M - cell * 3 - 20; const gy = y;
-      p.rr(gx - 12, gy - 6, cell * 3 + 36, cell * 3 + 36, 12, '#FFFFFF', 6);
-      card.forEach((q, i) => p.rr(gx + (i % 3) * (cell + 6), gy + 6 + Math.floor(i / 3) * (cell + 6), cell, cell, 7, q.filled ? CORAL : C.cream, 3));
+    { h: 116, draw(y) { // stars (only on a day that passed), then the score out of 100. No bingo card
+      const passed = !!result.passed, sx = passed ? M + 372 : M;
+      if (passed) for (let i = 0; i < 3; i++) drawIcon(ctx, 'star', M - 6 + i * 118, y - 4, 118, { off: i >= result.stars });
+      ctx.font = `600 104px ${SERIF}`; ctx.fillStyle = INK; const mem = String(typeof result.score === 'number' ? result.score : result.memories); ctx.fillText(mem, sx, y + 92);
+      const mw = ctx.measureText(mem).width; label(ctx, 'out of ' + ((result.scoreParts && result.scoreParts.of) || 100), sx + 14 + mw, y + 90, MUTED);
     } },
     { h: 184 + vf.lines.length * (vf.size + 10), draw(y) { // which tourist were you
       p.rr(M + 8, y + 10, 156, 156, 26, INK, 0); p.rr(M, y, 156, 156, 26, C.cream, 8);

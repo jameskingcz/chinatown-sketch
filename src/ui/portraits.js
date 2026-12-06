@@ -76,49 +76,16 @@ const PEOPLE = {
   you_happy: { bg: '#fff0b8', skin: '#f6cfa8', hair: '#6b4226', hat: 'cap', eyes: 'happy', mouth: 'grin', shirt: CORAL, blush: true },
   food_tour: { bg: '#e2f2ea', skin: '#e8b48c', hair: '#3a2a2a', eyes: 'happy', mouth: 'talk', shirt: '#2d6a4f' },
 };
-function catPortrait() {
-  const g = new Pix(64, 64), c = '#e8964a', l = '#f0a860';
-  g.r(8, 30, 48, 30, c); g.r(14, 18, 36, 26, l); g.r(14, 10, 8, 10, c); g.r(42, 10, 8, 10, c); g.r(16, 13, 4, 5, '#f7a8c8'); g.r(44, 13, 4, 5, '#f7a8c8');
-  g.r(20, 30, 8, 2, INK); g.r(36, 30, 8, 2, INK); g.r(30, 35, 4, 3, '#f7a8c8'); g.r(28, 39, 3, 2, INK); g.r(33, 39, 3, 2, INK); for (const y of [34, 38]) { g.r(6, y, 8, 1, '#fff'); g.r(50, y, 8, 1, '#fff'); }
-  for (let i = 0; i < 4; i++) g.r(18 + i * 8, 46, 4, 10, shade(c, 0.8));
-  g.outline(INK); g.text('Z', 50, 4, '#fff', { shadow: INK }); g.text('Z', 56, 12, '#fff', { shadow: INK });
-  return g;
-}
 export const MISSING = new Set();   // keys asked for and not drawn (for the debugger and the full-day run)
 function standIn(key) { MISSING.add(key); // not drawn yet: a framed question card with the key, so nothing is ever blank
   const g = new Pix(64, 64); g.r(6, 6, 52, 52, CREAM); g.r(6, 6, 52, 4, CORAL); g.text('?', 32, 20, CORAL, { s: 3, align: 'c' });
   g.outline(INK); return g;
 }
 
-// Things rather than people: small scenes, same 64 x 64 frame.
-const R_ = (g, x, y, w, h, c, a) => g.r(x, y, w, h, c, a);
-const SCENES = {
-  goose_tray: ['#ffe9d0', (g) => { g.ell(32, 46, 26, 8, '#cfd8dc'); g.ell(32, 44, 24, 7, '#eef1f4'); for (let i = 0; i < 5; i++) { g.r(14 + i * 8, 32, 6, 12, '#a0522d'); g.r(14 + i * 8, 32, 6, 3, '#c97a50'); } g.r(40, 20, 12, 10, '#f3e9d8'); g.r(48, 12, 5, 10, '#f3e9d8'); g.r(52, 12, 5, 3, '#f4a22b'); g.p(50, 14, INK); for (const x of [20, 30, 42]) g.r(x, 22, 2, 6, '#fff', 0.7); }],
-  shutters: ['#e7ddd4', (g) => { g.r(8, 8, 48, 50, '#8a8f98'); for (let y = 10; y < 56; y += 4) g.r(8, y, 48, 1, '#6b6f78'); g.r(8, 8, 48, 3, '#4a4450'); g.r(28, 50, 8, 5, '#33293a'); g.r(22, 26, 20, 12, CREAM); g.r(24, 29, 16, 2, CORAL); g.r(24, 33, 11, 2, '#8a8480'); }],
-  two_stalls: ['#fdebc2', (g) => { for (const [x, c] of [[4, '#d62828'], [34, '#2a9d8f']]) { g.r(x, 34, 26, 16, '#aab4ba'); g.r(x, 34, 26, 3, '#e3e6e8'); for (let i = 0; i < 26; i++) g.r(x + i, 16, 1, 8, (i >> 2) & 1 ? c : CREAM); g.r(x + 12, 24, 2, 10, '#7f8a91'); g.r(x + 3, 50, 3, 6, INK); g.r(x + 20, 50, 3, 6, INK); } g.r(8, 28, 4, 6, '#e9c46a'); g.r(16, 29, 6, 5, '#a0522d'); for (let i = 0; i < 7; i++) g.r(36 + i * 3, 28, 2, 6, i % 2 ? '#f3d9b1' : '#d8553f'); }],
-  taxi_meter: ['#dff0e4', (g) => { g.r(10, 14, 44, 34, '#33293a'); g.r(14, 18, 36, 14, '#1f3d2b'); g.text('35', 20, 21, '#7ff0a0', { s: 1 }); g.text('ZZZ', 34, 21, '#7ff0a0'); g.r(16, 36, 8, 6, '#d62828'); g.r(28, 36, 8, 6, '#8a8f98'); g.r(40, 36, 8, 6, '#8a8f98'); g.r(26, 48, 12, 8, '#4a4450'); }],
-  rain_cloud: ['#b9c9d8', (g) => { g.ell(24, 22, 14, 9, '#eef1f4'); g.ell(40, 20, 14, 10, '#dfe6e9'); g.ell(32, 26, 20, 7, '#cfd8dc'); for (let i = 0; i < 9; i++) { const x = 12 + i * 5, y = 36 + (i % 3) * 6; g.r(x, y, 2, 6, '#5b8fd0'); } }],
-  puddle_neon: ['#2a2450', (g) => { g.ell(32, 44, 24, 9, '#3d5a80'); g.r(18, 40, 10, 2, '#ff7eb6'); g.r(30, 44, 14, 2, '#7ff0d0'); g.r(22, 48, 12, 2, GOLD); g.r(40, 8, 8, 24, '#c22d2d'); g.r(40, 8, 8, 2, GOLD); g.r(14, 10, 8, 20, '#1f5f5b'); g.r(14, 10, 8, 2, '#7ff0d0'); }],
-  museum_door: ['#e6f0e0', (g) => { g.r(12, 10, 40, 48, CREAM); g.r(10, 8, 44, 4, '#8a8480'); g.r(22, 22, 20, 36, '#22577a'); g.r(31, 22, 2, 36, '#1a3f5a'); g.r(16, 14, 32, 5, '#33293a'); g.r(19, 16, 26, 1, GOLD); g.p(28, 40, GOLD); g.p(35, 40, GOLD); }],
-  temple_gate: ['#fdf1d6', (g) => { g.r(4, 18, 56, 4, '#2f7d4f'); g.r(10, 12, 44, 6, '#d9722e'); g.r(20, 7, 24, 5, '#d9722e'); g.r(31, 2, 2, 6, GOLD); g.r(4, 22, 56, 2, GOLD); g.r(10, 24, 8, 34, '#b9302a'); g.r(46, 24, 8, 34, '#b9302a'); g.r(18, 24, 28, 6, CREAM); g.r(24, 40, 16, 18, '#7a4a3a'); g.r(31, 40, 2, 18, '#5a3528'); }],
-  locked_door: ['#e7ddd4', (g) => { g.r(14, 8, 36, 50, '#7a4a3a'); g.r(16, 10, 14, 20, '#8a5a44'); g.r(34, 10, 14, 20, '#8a5a44'); g.r(16, 34, 14, 22, '#8a5a44'); g.r(34, 34, 14, 22, '#8a5a44'); g.r(27, 30, 10, 9, GOLD); g.ring(32, 28, 4, '#8a8f98'); g.r(31, 33, 2, 3, INK); }],
-  gold_shop: ['#7a1f1f', (g) => { g.r(6, 10, 52, 8, GOLD); for (let i = 0; i < 5; i++) g.r(10 + i * 10, 12, 5, 4, '#7a1f1f'); g.r(6, 22, 52, 34, '#5a1414'); for (let y = 0; y < 3; y++) for (let x = 0; x < 6; x++) { g.r(10 + x * 8, 26 + y * 10, 5, 2, GOLD); g.p(12 + x * 8, 29 + y * 10, '#fff3b0'); } }],
-  neon_signs: ['#2a2450', (g) => { [['#ff7eb6', 6], ['#7ff0d0', 22], [GOLD, 38], ['#8ecae6', 52]].forEach(([c, x], i) => { g.r(x - 1, 6 + i * 3, 10, 40, c, 0.25); g.r(x, 7 + i * 3, 8, 38, '#33293a'); g.r(x, 7 + i * 3, 8, 1, c); g.r(x, 44 + i * 3, 8, 1, c); for (let k = 0; k < 4; k++) { g.r(x + 2, 11 + i * 3 + k * 8, 4, 1, c); g.r(x + 3, 12 + i * 3 + k * 8, 2, 4, c); } }); }],
-  tiny_cafe: ['#f3ead8', (g) => { g.r(14, 30, 36, 6, '#b08968'); g.r(18, 36, 3, 20, '#8a6a48'); g.r(43, 36, 3, 20, '#8a6a48'); g.r(24, 18, 14, 12, CREAM); g.r(38, 21, 4, 6, CREAM); g.r(26, 20, 10, 3, '#7a4a3a'); g.r(28, 8, 2, 7, '#fff', 0.8); g.r(33, 6, 2, 9, '#fff', 0.8); }],
-  mrt_gate: ['#cfe0f0', (g) => { g.r(6, 8, 52, 12, '#22577a'); g.text('M', 32, 10, '#fff', { align: 'c' }); g.r(12, 28, 10, 28, '#8a8f98'); g.r(42, 28, 10, 28, '#8a8f98'); g.r(22, 36, 20, 4, CORAL); g.r(14, 30, 6, 4, '#7ff0a0'); g.r(44, 30, 6, 4, '#7ff0a0'); }],
-  empty_pier: ['#bfe0e6', (g) => { g.r(0, 34, 64, 30, '#6d9c98'); for (let i = 0; i < 6; i++) g.r(4 + i * 11, 40 + (i % 2) * 8, 7, 1, '#9cc4bd'); g.r(18, 26, 30, 6, '#b08968'); for (let x = 18; x < 48; x += 5) g.r(x, 26, 1, 6, '#93714f'); g.r(20, 32, 3, 14, '#93714f'); g.r(43, 32, 3, 14, '#93714f'); g.r(44, 8, 2, 18, '#7f8a91'); g.r(36, 8, 9, 6, '#f4722b'); }],
-  pile_of_shoes: ['#fdf1d6', (g) => { [['#d8553f', 10, 44], ['#3d5a80', 24, 46], ['#74a36b', 38, 43], ['#e9c46a', 18, 36], ['#7a4fa0', 32, 35], ['#fff', 26, 26]].forEach(([c, x, y]) => { g.r(x, y, 14, 5, c); g.r(x + 8, y - 3, 6, 4, c); g.r(x, y + 5, 14, 1, shade(c, 0.6)); }); }],
-  granita: ['#e9d6f2', (g) => { g.r(22, 22, 20, 30, '#eef1f4', 0.9); g.r(24, 24, 16, 26, '#7b2d5b'); g.r(24, 24, 16, 6, '#b05a8a'); g.ell(32, 22, 9, 4, '#c97aa5'); g.r(36, 6, 2, 22, CORAL); g.r(26, 52, 12, 3, '#cfd8dc'); for (const [x, y] of [[27, 32], [35, 38], [29, 44]]) g.p(x, y, '#fff'); }],
-  old_door: ['#e9e0c8', (g) => { g.r(12, 8, 40, 50, '#2f6f5f'); g.r(14, 10, 17, 46, '#3a8a76'); g.r(33, 10, 17, 46, '#3a8a76'); g.ring(27, 34, 2, GOLD); g.ring(36, 34, 2, GOLD); g.r(10, 6, 44, 3, '#b9302a'); g.r(18, 14, 9, 12, '#256b5b'); g.r(37, 14, 9, 12, '#256b5b'); }],
-  plastic_stool: ['#fdebc2', (g) => { g.r(18, 22, 28, 8, CORAL); g.r(18, 22, 28, 2, '#ff9f92'); g.r(20, 30, 4, 24, '#b8392b'); g.r(40, 30, 4, 24, '#b8392b'); g.r(24, 38, 16, 3, '#b8392b'); g.ell(32, 16, 8, 3, CREAM); g.r(30, 8, 1, 5, '#fff', 0.8); g.r(34, 6, 1, 7, '#fff', 0.8); }],
-  grey_pudding: ['#e7e2db', (g) => { g.ell(32, 44, 22, 7, '#fff'); g.ell(32, 40, 18, 8, '#6b6660'); g.ell(32, 37, 15, 5, '#8a8480'); g.r(26, 35, 4, 2, '#cfc8c2'); g.r(46, 26, 3, 16, '#cfd8dc'); g.ell(47, 24, 3, 3, '#cfd8dc'); }],
-  crocodile: ['#cfe8d8', (g) => { g.r(0, 44, 64, 20, '#6d9c98'); g.r(8, 36, 44, 10, '#4f7a4a'); g.r(44, 34, 16, 8, '#4f7a4a'); g.r(52, 42, 8, 2, '#fff'); for (let x = 12; x < 44; x += 6) g.r(x, 33, 3, 3, '#3d5f39'); g.r(48, 31, 4, 4, '#4f7a4a'); g.p(50, 32, INK); g.r(2, 38, 8, 4, '#4f7a4a'); }],
-};
-function scene(key) { const g = new Pix(64, 64); SCENES[key][1](g); g.outline(INK); return g; }
 
 // ---- Things rather than people, in frame C (vectors, flat colour, thick ink line). Same 64 by 64 frame as the faces.
-// No words are made up: the only writing is two checked sign words (THAI-LOOK.md), a taxi's 35 and the M of the MRT.
-const PI = Math.PI, STEEL = '#cfd8dc', WOOD = '#c8743a', LEAF = '#4f9a5a';
+// No words are made up: the only writing is the checked sign words (four Chinese, one Thai: THAI-LOOK.md), a taxi's 35 and the M of the MRT.
+const PI = Math.PI, STEEL = '#cfd8dc', LEAF = '#4f9a5a';
 const hasTC = (t) => { try { return document.fonts.check('900 12px ' + TC_FONT, t); } catch { return false; } };
 const fatc = (v, draw, col, w, ink = 3.2) => { const c = v.x; for (const [k, lw] of [[INK, w + ink], [col, w]]) { c.beginPath(); draw(c); c.strokeStyle = k; c.lineWidth = lw; c.stroke(); } };
 const puff = (v, x, y, r, a = 0.9) => v.alpha(a).el(x, y, r, r * 0.62, '#ffffff', 1).alpha(1);
@@ -216,13 +183,12 @@ function vscene(key) { const [bg, draw] = VSCENES[key], c = document.createEleme
 // look = { skin, hair } overrides who is drawn (the influencer's look comes from the seed).
 export function portrait(key, look) {
   if (key === 'monitor_lizard') return lizardPortrait();
-  if (VSCENES[key]) return vscene(key);                       // the frame C drawings win; the old pixel ones stay below as a fallback
-  const o = PEOPLE[key] ? { ...PEOPLE[key], ...(look || {}) } : null, sc = SCENES[key];
-  const bg = o ? o.bg : sc ? sc[0] : key === 'sleeping_cat' ? '#ffe6c2' : '#eef1f4';
-  if (o) { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, 256, 256); x.drawImage(face(o).c, 0, 0); c.dataset.drawn = 'yes'; return c; }
-  const out = new Pix(64, 64); out.r(0, 0, 64, 64, bg);
-  out.blit(sc ? scene(key) : key === 'sleeping_cat' ? catPortrait() : standIn(key), 0, 0);
-  out.c.dataset.drawn = sc || key === 'sleeping_cat' ? 'yes' : 'stand-in'; out.c.style.imageRendering = 'pixelated';   // the object scenes are still the pixel drawings
+  if (VSCENES[key]) return vscene(key);                       // every object picture is a frame C drawing (the old pixel ones are gone)
+  const o = PEOPLE[key] ? { ...PEOPLE[key], ...(look || {}) } : null;
+  if (o) { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = o.bg; x.fillRect(0, 0, 256, 256); x.drawImage(face(o).c, 0, 0); c.dataset.drawn = 'yes'; return c; }
+  const out = new Pix(64, 64); out.r(0, 0, 64, 64, '#eef1f4');
+  out.blit(standIn(key), 0, 0);
+  out.c.dataset.drawn = 'stand-in'; out.c.style.imageRendering = 'pixelated';
   return out.c;
 }
 // The water monitor (frame C, vectors): long, olive, yellow-spotted, minding its own business. puffed: the throat is up, which means go away.
@@ -249,4 +215,4 @@ function lizardPortrait() {
 // A person without the coloured square behind them, for standing in a close-up scene. null if the key is not a person.
 export function bust(key, look) { return PEOPLE[key] ? face({ ...PEOPLE[key], ...(look || {}) }).c : null; }
 export const isPerson = (key) => !!PEOPLE[key];
-export const DRAWN = [...Object.keys(PEOPLE), ...Object.keys(SCENES), 'sleeping_cat', 'monitor_lizard'];
+export const DRAWN = [...Object.keys(PEOPLE), ...Object.keys(VSCENES), 'monitor_lizard'];

@@ -137,3 +137,8 @@
   .end-hero-main > .end-actions, .end-hero-main > .end-small { order: 1; } .end-hero-main > .end-stars, .end-hero-main > .end-tourist { order: 2; }
   .end-headline { font-size: clamp(24px, 4.4vw, 38px) !important; }
 }
+/* version 6: the score out of 100, passed or not */
+.end-band { flex: 1 0 100%; font-weight: 700; font-size: 15px; letter-spacing: .04em; } .end-band.pass { color: #2d6a4f; text-transform: uppercase; } .end-band.no { color: #8a5a44; }
+.end-stars { flex-wrap: wrap; } .end-stars.nopass .end-mem { margin-left: 0; }
+.end-band { flex: 0 1 auto; align-self: center; margin-left: 14px; }   /* beside the number, so the pinned row never hides it */
+.end-score td.n { white-space: nowrap; }   /* "60 / 60" on one line (fix pass 2: it wrapped at 1280 by 720) */

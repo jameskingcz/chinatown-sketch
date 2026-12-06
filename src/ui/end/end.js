@@ -1,4 +1,4 @@
-// The end screen: stars, the score at a glance, the bingo card as played, which tourist you were, the postcard to share,
+// The end screen: the score out of 100 with its four lines, passed or not, which tourist you were, the postcard to share,
 // and the cheat sheet: how to do this in real life, in Tereza's words, with links to her guides. Plain DOM. See SEAM.md.
 import { drawPostcard, dateLine } from './postcard.js';
 import { shareNow, canvasToBlob, makeFile, copyText, SHARE_WORDS } from './share.js';
@@ -31,19 +31,23 @@ export function showEnd({ root, result, view = null, captures = [], onReplay = n
   // ---- the top: stars with a little ceremony, the tourist, the postcard ----
   const hero = el('section', 'end-hero');
   const left = el('div', 'end-hero-main');
-  left.append(el('div', 'end-eyebrow', result.date ? dateLine(result) : `A free run${result.day ? '. In the game it was a ' + result.day.name : ''}`));
+  left.append(el('div', 'end-eyebrow', result.date ? dateLine(result) : `${dateLine(result)}${result.day ? '. In the game it was a ' + result.day.name : ''}`));
   // how the day ended, in the content's own words (the quest loop): won, out of time, out of hearts, the tuk-tuk, the lizard
   if (result.headline) { const hl = el('h1', 'end-headline ' + (result.outcome || ''), result.headline); left.append(hl); }
   if (result.quest && result.quest.objectives) { const qb = el('div', 'end-quest'); qb.append(el('b', null, result.quest.name)); for (const o of result.quest.objectives) { const sp = el('span', o.done ? 'on' : ''); sp.append(el('i'), document.createTextNode(o.short)); qb.append(sp); } left.append(qb); }
   // (the retry button that sat here on a lost day has gone: "Try the day again" now rides the bottom edge of every end screen, see .end-again)
-  const starRow = el('div', 'end-stars'); starRow.setAttribute('aria-label', `${result.stars} of 3 stars`);
-  for (let i = 0; i < 3; i++) {
+  // The score out of 100 (route loop): the number, whether the day passed (supper eaten at the finish, nothing else), and the band.
+  // Stars only on a day that passed. No pass mark is drawn anywhere: there is none.
+  const total = typeof result.score === 'number' ? result.score : result.memories, of = (result.scoreParts && result.scoreParts.of) || 100, passed = !!result.passed;
+  const starRow = el('div', 'end-stars' + (passed ? '' : ' nopass')); starRow.setAttribute('aria-label', passed ? `${result.stars} of 3 stars` : 'Not passed');
+  if (passed) for (let i = 0; i < 3; i++) {
     const got = i < result.stars; const st = el('span', 'end-star' + (got ? ' got' : ''));
     st.append(iconCanvas('star', 56, { off: !got })); starRow.append(st);
     if (calm) st.classList.add('in'); else later(() => { st.classList.add('in'); if (got && music && music.sfx) { try { music.sfx('star'); } catch { /* sound is optional */ } } }, 350 + i * 420);
   }
-  const mem = el('div', 'end-mem'); const num = el('b', null, calm ? String(result.memories) : '0'); mem.append(num, el('span', null, ' memories')); starRow.append(mem);
-  if (!calm) { const t0 = performance.now(); const tick = () => { if (closed) return; const f = Math.min(1, (performance.now() - t0 - 300) / 1300); num.textContent = String(Math.round(result.memories * Math.max(0, f) ** 0.6)); if (f < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+  const mem = el('div', 'end-mem'); const num = el('b', null, calm ? String(total) : '0'); mem.append(num, el('span', null, ` out of ${of}`)); starRow.append(mem);
+  starRow.append(el('div', 'end-band ' + (passed ? 'pass' : 'no'), passed ? (result.bandName || 'Pass') : 'Not passed. Finish supper to pass.'));
+  if (!calm) { const t0 = performance.now(); const tick = () => { if (closed) return; const f = Math.min(1, (performance.now() - t0 - 300) / 1300); num.textContent = String(Math.round(total * Math.max(0, f) ** 0.6)); if (f < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
   left.append(starRow);
   if (result.tourist) {
     const t = el('div', 'end-tourist');
@@ -94,17 +98,11 @@ export function showEnd({ root, result, view = null, captures = [], onReplay = n
   day.append(pc);
 
   const sc = el('div', 'end-panel');
-  sc.append(el('div', 'end-eyebrow', 'Where the memories came from'));
-  const tb = el('table', 'end-score'); const max = Math.max(1, ...result.breakdown.map((b) => b.points));
-  for (const b of result.breakdown) { const tr = el('tr'); const bar = el('i'); bar.style.width = Math.max(4, Math.round(60 * Math.abs(b.points) / max)) + 'px'; const td = el('td'); td.append(bar); tr.append(el('th', null, b.label), td, el('td', 'n', String(b.points))); tb.append(tr); }
-  const tot = el('tr', 'total'); tot.append(el('th', null, 'Memories'), el('td'), el('td', 'n', String(result.memories))); tb.append(tot);
+  sc.append(el('div', 'end-eyebrow', 'The score'));
+  const tb = el('table', 'end-score');   // the four lines of the score, each out of its own cap (the rules' breakdown)
+  for (const b of result.breakdown) { const tr = el('tr'); const bar = el('i'); bar.style.width = Math.max(4, Math.round(60 * Math.max(0, b.points) / Math.max(1, b.of || 1))) + 'px'; const td = el('td'); td.append(bar); tr.append(el('th', null, b.label), td, el('td', 'n', b.of ? `${b.points} / ${b.of}` : String(b.points))); tb.append(tr); }
+  const tot = el('tr', 'total'); tot.append(el('th', null, 'Score'), el('td'), el('td', 'n', `${total} / ${of}`)); tb.append(tot);
   sc.append(tb); day.append(sc);
-
-  const bg = el('div', 'end-panel');
-  bg.append(el('div', 'end-eyebrow', `Foodie bingo: ${result.bingo.squares} squares, ${result.bingo.lines} ${result.bingo.lines === 1 ? 'line' : 'lines'}${result.bingo.full ? ', the whole card' : ''}`));
-  const grid = el('div', 'end-bingo');
-  for (const q of result.bingo.card || []) { const c = el('div', 'sq' + (q.filled ? ' on' : '')); c.append(el('span', null, q.label)); if (q.dish) c.append(el('em', null, q.dish)); grid.append(c); }
-  bg.append(grid); day.append(bg);
   page.append(day);
 
   // ---- the cheat sheet ----
@@ -128,10 +126,11 @@ export function showEnd({ root, result, view = null, captures = [], onReplay = n
 
   // ---- again ----
   const again = el('section', 'end-again');
-  if (onRetry) { const tb = el('button', 'end-btn coral', 'Try the day again'); tb.type = 'button'; tb.append(el('small', null, 'The same day, from nine o\u2019clock')); tb.addEventListener('click', () => { api.close(); onRetry(); }); again.append(tb); }
+  const t0 = performance.now(), settled = () => performance.now() - t0 > 700;   // the settle rule (v6 review): a tap left over from the day is not a choice here
+  if (onRetry) { const tb = el('button', 'end-btn coral', 'Try the day again'); tb.type = 'button'; tb.append(el('small', null, 'Half past three again. New luck.')); tb.addEventListener('click', () => { if (!settled()) return; api.close(); onRetry(); }); again.append(tb); }
   const replay = el('button', 'end-btn ink', 'Play again'); replay.type = 'button'; if (onRetry) replay.append(el('small', null, 'A different day'));
-  replay.addEventListener('click', () => { api.close(); if (onReplay) onReplay(); }); again.append(replay);
-  if (onDaily) { const d = el('button', 'end-btn line', 'Today’s challenge'); d.type = 'button'; d.append(el('small', null, 'The same day for everyone')); d.addEventListener('click', () => { api.close(); onDaily(); }); again.append(d); }
+  replay.addEventListener('click', () => { if (!settled()) return; api.close(); if (onReplay) onReplay(); }); again.append(replay);
+  if (onDaily) { const d = el('button', 'end-btn line', 'Today’s challenge'); d.type = 'button'; d.append(el('small', null, 'The same day for everyone')); d.addEventListener('click', () => { if (!settled()) return; api.close(); onDaily(); }); again.append(d); }
   page.append(again);
   page.append(el('p', 'end-small end-credit', 'Map data © OpenStreetMap contributors.'));
 

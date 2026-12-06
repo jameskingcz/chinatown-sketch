@@ -71,12 +71,12 @@ export class Props {
         else if (p.id === 'optimus-prime-statue') { sc.spr('robot1', sx + 10, sy - 2); }
         const at = pl.signAt || [sx - (base ? 0 : 8), sy];
         pl.sign = sc.spr('sign_' + (p.kind in { food: 1, cafe: 1, drink: 1, sweet: 1, photo: 1, temple: 1, shrine: 1, art: 1, shop: 1, gate: 1, mrt: 1, pier: 1 } ? p.kind : 'shop'), at[0], at[1]);
-        pl.arrow = sc.spr(p.group === 'transport' ? 'arrow' : 'arrow_gold', at[0], at[1] - 33, TOP - 6); pl.arrowY = at[1] - 33; if (p.group !== 'transport') pl.arrow.setVisible(false);   // the quest markers (DOM) say what is tappable now; the old gold arrows would compete
+        pl.arrow = sc.spr(p.group === 'transport' ? 'arrow' : 'arrow_gold', at[0], at[1] - 33, TOP - 6); pl.arrowY = at[1] - 33; pl.arrow.setVisible(false);   // the quest markers (DOM) say what is tappable now; the old gold arrows would compete
         pl.label = sc.add.image(at[0], at[1] - 38, bubbleTexture(sc, pl.name.replace(/ \(.*\)$/, '').replace(/ at the start of.*$/, '').replace(/ Flagship Store$/, ''), 'name')).setOrigin(0.5, 1).setScale(sc.K).setDepth(TOP + 5).setVisible(false);
         pl.h = pl.h || 30;
       }
-      const verb = p.group === 'transport' ? (pl.kind === 'pier' ? 'Take the boat' : 'Ride the MRT') : p.kind in { food: 1, cafe: 1, drink: 1, sweet: 1 } ? 'Go in' : 'Look';
-      sc.interactables.add({ placeId: pl.id, x: pl.door[0], y: pl.door[1], r: 24, h: -16, label: verb, use: () => sc.ui.openPlace(pl) });   // the prompt sits under your feet, clear of the name plate
+      const verb = p.kind in { food: 1, cafe: 1, drink: 1, sweet: 1 } ? 'Go in' : 'Look';
+      if (p.group !== 'transport') sc.interactables.add({ placeId: pl.id, x: pl.door[0], y: pl.door[1], r: 24, h: -16, label: verb, use: () => sc.ui.openPlace(pl) });   // stations and piers are scenery on this walk: no ride, no boat   // the prompt sits under your feet, clear of the name plate
       this.places.push(pl);
     }
     sc.actors.add({ update: () => {
