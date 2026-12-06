@@ -10,7 +10,40 @@ const PINS = {
 const HEART_D = 'M10 16.500C4 12 1.500 8.500 1.500 5.500A4 4 0 0 1 10 4a4 4 0 0 1 8.500 1.500c0 3-2.500 6.500-8.500 11z';
 const heart = (state, k) => `<svg viewBox="0 0 20 18" class="h-${state}"><defs><clipPath id="hc${k}"><rect x="0" y="0" width="10" height="18"/></clipPath></defs><path d="${HEART_D}" class="h-bg"/>${state === 'empty' ? '' : `<path d="${HEART_D}" class="h-fill"${state === 'half' ? ` clip-path="url(#hc${k})"` : ''}/>`}<path d="${HEART_D}" class="h-line"/></svg>`;
 
-export function createQuestHud(root, { el, esc, clock, onGo, onPrompt, avoid }) {
+// Where the edge arrow may sit, top to bottom (centre y): under the strip and buttons, above the prompt band, and above a
+// pop-up line if one is showing (floorTop: its top edge, or null). Never inside out.
+export function arrowBand(vh, ah, hudBottom, floorTop) {
+  const yMin = Math.min(vh / 2, hudBottom + ah / 2 + 6);
+  let floor = vh - 72; if (floorTop != null && floorTop - 6 < floor) floor = floorTop - 6;
+  return [yMin, Math.max(yMin, floor - ah / 2)];
+}
+
+// The arrow must not sit on the player. me: where they stand on screen ([x, y] of the feet), or null. If the arrow's box
+// would cover them it slides sideways (towards the target if there is room, else the other way); if neither side has room
+// (a narrow phone) it goes above them, else below, staying inside the band [yMin, yMax]. Returns [x, y] of its centre.
+export function clearOfPlayer(ax, ay, aw, ah, me, vw, yMin, yMax, dirX) {
+  if (!me) return [ax, ay];
+  const px = me[0], py = me[1] - 24, hw = 24, hh = 34;                       // the player is about 48 by 58 on screen, feet at the bottom; this box has a little air
+  if (Math.abs(ax - px) >= aw / 2 + hw || Math.abs(ay - py) >= ah / 2 + hh) return [ax, ay];
+  const right = px + hw + aw / 2, left = px - hw - aw / 2, okR = right + aw / 2 <= vw - 8, okL = left - aw / 2 >= 8;
+  if (dirX >= 0 ? okR : !okL && okR) return [right, ay];
+  if (okL) return [left, ay];
+  const above = py - hh - ah / 2, below = py + hh + ah / 2;
+  if (above >= yMin) return [ax, Math.min(above, yMax)];
+  if (below <= yMax) return [ax, below];
+  return [ax, ay];
+}
+
+// The map: a tap goes to the pin whose centre is nearest the finger, within reach (screen px). Each pin has an invisible
+// ring to make it easier to hit, and rings overlap neighbours' dots (Marine Department pier, Mother Roaster and Hon Wong
+// Kung Shrine sit 7 to 27 px apart on a phone), so which button the tap landed on does not decide where you go.
+// pins: [{ x, y, ... }] centres. Returns the nearest within reach, or null.
+export function nearestPin(pins, x, y, reach = 30) {
+  let best = null, bd = reach;
+  for (const p of pins) { const d = Math.hypot(p.x - x, p.y - y); if (d <= bd) { bd = d; best = p; } }
+  return best;
+}
+export function createQuestHud(root, { el, esc, clock, onGo, onPrompt, avoid, floor }) {
   const strip = el('div', 'quest'), hearts = el('div', 'pill hearts'), layer = el('div', 'markers'), arrow = el('button', 'edge'), prompt = el('button', 'prompt');
   arrow.type = 'button'; prompt.type = 'button'; arrow.style.display = 'none';
   root.append(layer, arrow, prompt, strip);
@@ -54,7 +87,7 @@ export function createQuestHud(root, { el, esc, clock, onGo, onPrompt, avoid }) 
   // buttons, which sit over it; otherwise the arrow points to it.
   let rects = [], rectT = 0;
   function blockers() { const now = performance.now(); if (now - rectT > 500) { rectT = now; rects = [strip, ...(avoid ? avoid() : [])].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); } return rects; }
-  function frame(project, vw, vh, pointer, hide) {
+  function frame(project, vw, vh, pointer, hide, me) {
     layer.style.display = hide ? 'none' : '';
     let shown = false;
     if (!hide) for (const t of list) {
@@ -69,9 +102,9 @@ export function createQuestHud(root, { el, esc, clock, onGo, onPrompt, avoid }) 
           const sig = pointer.id + '|' + pointer.text + '|' + pointer.sub + '|' + pointer.gold + pointer.shut;
           if (arrow.dataset.sig !== sig) { arrow.dataset.sig = sig; arrow.dataset.id = pointer.id; arrow.className = 'edge' + (pointer.gold ? ' gold' : '') + (pointer.shut ? ' edge-shut' : ''); arrow.setAttribute('aria-label', pointer.text + '. ' + pointer.sub); arrow.innerHTML = `<i class="ar"><svg viewBox="0 0 24 24"><path d="M4 12h12M11 5l7 7-7 7" fill="none"/></svg></i>${pointer.shut ? '<i class="shut"></i>' : ''}<span><b>${esc(pointer.text)}</b><small>${esc(pointer.sub || '')}</small></span>`; }
           const aw = arrow.offsetWidth || 260, ah = arrow.offsetHeight || 48, hudBottom = Math.max(0, ...rs.map((r) => r.bottom));
-          const yMin = Math.min(vh / 2, hudBottom + ah / 2 + 6), yMax = Math.max(yMin, vh - 72 - ah / 2);   // below the strip, above the prompt band
+          const [yMin, yMax] = arrowBand(vh, ah, hudBottom, floor ? floor() : null);   // below the strip, above the prompt band and any pop-up line
           const cx = vw / 2, cy = (yMin + yMax) / 2, dx = sx - cx, dy = (sy - 30) - cy, mx = Math.max(0, vw / 2 - aw / 2 - 10), my = Math.max(1, (yMax - yMin) / 2), k = Math.min(mx / Math.abs(dx || 1e-6), my / Math.abs(dy || 1e-6));
-          const ax = cx + dx * k, ay = Math.max(yMin, Math.min(yMax, cy + dy * k));
+          const [ax, ay] = clearOfPlayer(cx + dx * k, Math.max(yMin, Math.min(yMax, cy + dy * k)), aw, ah, me ? project(me[0], me[1]) : null, vw, yMin, yMax, dx);   // never on top of the player
           arrow.style.transform = `translate(${Math.round(ax)}px, ${Math.round(ay)}px) translate(-50%, -50%)`; arrow.firstChild.style.transform = `rotate(${Math.round(Math.atan2(sy - 30 - ay, sx - ax) * 180 / Math.PI)}deg)`;
         }
       }

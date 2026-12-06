@@ -14,8 +14,20 @@ export function buildScene(sv, ctx) {
   const root = el('div', 'sp'), pic = el('div', 'sp-pic'), body = el('div', 'sp-body'), slot = el('div', 'sp-actor'), stamp = el('div', 'sp-stamp'), fx = el('div', 'sp-fx');
   if (ctx.origin) root.style.transformOrigin = `${ctx.origin[0]}px ${ctx.origin[1]}px`;
   pic.append(drawBackdrop(sv.backdrop, { name: sv.name, portrait: sv.portrait, night }), slot, fx, stamp);
-  const head = el('div', 'sp-head', `<div class="eyebrow">${sv.of > 1 ? '<span class="dots"></span>' : ''}</div><h2>${esc(sv.name)}</h2>`), content = el('div', 'sp-content');
-  const left = el('div', 'sp-left'); left.append(pic, head); body.append(content); root.append(left, body);
+  const head = el('div', 'sp-head', `<div class="sp-name"><div class="eyebrow">${sv.of > 1 ? '<span class="dots"></span>' : ''}</div><h2>${esc(sv.name)}</h2></div><div class="sp-out"></div>`), content = el('div', 'sp-content');
+  // The way out never scrolls away: "Not now" sits beside the name under the picture, "Next" and "Back to the street" at the foot of
+  // the words. Only the words and choices scroll, and a "More below" tab says so while there is more.
+  const out = head.querySelector('.sp-out'), scroll = el('div', 'sp-scroll'), foot = el('div', 'sp-foot'), more = el('button', 'sp-more', 'More below <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12l6 6 6-6" fill="none"/></svg>');
+  more.type = 'button'; scroll.append(content, more);
+  const cue = () => scroll.classList.toggle('more', content.scrollHeight - content.clientHeight - content.scrollTop > 10);
+  content.addEventListener('scroll', cue, { passive: true });
+  more.addEventListener('click', (e) => { e.stopPropagation(); content.scrollBy({ top: Math.max(80, content.clientHeight * 0.7), behavior: 'smooth' }); });
+  // watch the box and each thing in it (a late font or a wrapped line changes the words' height, not the box's); let go when the panel shuts
+  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(cue) : null;
+  const watch = () => { if (!ro) return; ro.disconnect(); ro.observe(content); for (const c of content.children) ro.observe(c); };
+  if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) document.fonts.ready.then(cue, () => {});
+  const settle = () => { content.scrollTop = 0; watch(); cue(); if (typeof requestAnimationFrame === 'function') requestAnimationFrame(cue); setTimeout(cue, 400); };
+  const left = el('div', 'sp-left'); left.append(pic, head); body.append(scroll, foot); root.append(left, body);
   let actor = null, actorKey, last = null;
   function setActor(key) { if (key === actorKey) return; actorKey = key; actor = actorFor(key, null); slot.className = 'sp-actor ' + actor.cls; slot.replaceChildren(actor.el); }
   function swap(canvas) { if (canvas) slot.replaceChildren(canvas); }
@@ -43,7 +55,7 @@ export function buildScene(sv, ctx) {
     b.addEventListener('click', (e) => { e.stopPropagation(); if (!ctx.armed()) return; pick(i, false); });
     wrap.append(b);
     if (ch.share && !ch.share.disabled) { // her tip: share a dish. Half the price, half the room
-      const s = el('button', 'ch share', `<span class="ch-l">Share it</span><span class="ch-p">${priceChips(ch, { money_baht: (ch.share.price || {}).money_baht, stomach: (ch.share.price || {}).stomach })}</span>`);
+      const s = el('button', 'ch share', `<span class="ch-l">Split it</span><span class="ch-p">${priceChips(ch, { money_baht: (ch.share.price || {}).money_baht, stomach: (ch.share.price || {}).stomach })}</span>`);
       s.addEventListener('click', (e) => { e.stopPropagation(); if (!ctx.armed()) return; pick(i, true); }); wrap.append(s);
     }
     return wrap;
@@ -56,10 +68,10 @@ export function buildScene(sv, ctx) {
     const list = el('div', 'ch-list'); (beat.choices || []).forEach((ch, i) => list.append(choiceRow(ch, i))); content.append(list);
     if (beat.kind === 'closed' && beat.opensAt != null) content.append(el('p', 'sp-opens', `<span class="shut"></span>${esc(ctx.clock(beat.opensAt))}`));
     for (const n of [beat.priceNote, beat.hoursNote]) if (n) content.append(el('p', 'small', esc(n)));
-    const row = el('div', 'btns');
-    if ((beat.choices || []).length) { row.className = 'btns quiet-row'; row.append(ctx.button('Not now', 'quiet', () => ctx.close(last))); }   // a quiet way out, never the biggest thing on the panel
-    else row.append(ctx.button('Continue', 'coral', () => ctx.close(last)));
-    content.append(row); content.scrollTop = 0;
+    out.replaceChildren(); foot.replaceChildren();
+    if ((beat.choices || []).length) out.append(ctx.button('Not now', 'quiet', () => ctx.close(last)));   // a quiet way out, never the biggest thing on the panel, always in the same place
+    else foot.append(ctx.button('Back to the street', 'coral', () => ctx.close(last)));
+    settle();
   }
   function pick(i, share) {
     const r = ctx.choose(i, { share }); if (!r) return;
@@ -67,7 +79,8 @@ export function buildScene(sv, ctx) {
     showResult(r, false);
   }
   function showResult(r, bare) {
-    if (!r) { content.innerHTML = ''; const row = el('div', 'btns'); row.append(ctx.button('Continue', 'coral', () => ctx.close(last))); content.append(row); return; }
+    out.replaceChildren();
+    if (!r) { content.innerHTML = ''; foot.replaceChildren(ctx.button('Back to the street', 'coral', () => ctx.close(last))); settle(); return; }
     const e = r.effects || {}, chips = []; let k = 0; const chip = (cls, html) => chips.push(`<span class="${cls}" style="--i:${k++}">${html}</span>`);
     for (const s of r.quest || []) chip('tick', `✓ ${esc(shortOf(s))}`);
     for (const s of (r.stamped || []).filter((q) => !(r.quest || []).includes(q))) chip('sq', `▣ ${esc(shortOf(s))}`);
@@ -80,9 +93,8 @@ export function buildScene(sv, ctx) {
     content.className = 'sp-content result';
     content.innerHTML = `<p class="punch">${esc(r.text || '')}</p>${chips.length ? `<div class="chips">${chips.join('')}</div>` : ''}${ctx.tipBox(r.tip)}`;
     content.querySelectorAll('[data-ico]').forEach((b) => b.append(iconCanvas(b.dataset.ico, 22)));
-    const row = el('div', 'btns');
-    row.append(r.more && !r.ended ? ctx.button('Next', 'coral', showBeat) : ctx.button('Continue', 'coral', () => ctx.close(r)));
-    content.append(row); content.scrollTop = 0;
+    foot.replaceChildren(r.more && !r.ended ? ctx.button('Next', 'coral', showBeat) : ctx.button('Back to the street', 'coral', () => ctx.close(r)));
+    settle();
     if (bare) return;
     // the picture answers: a stamp lands, the character jumps or flinches, the tuk-tuk goes past
     const bad = (e.halves || 0) < 0 || !!r.ended, good = !bad && ((r.quest || []).length || e.memories > 0 || e.halves > 0 || r.souvenir);
@@ -96,5 +108,5 @@ export function buildScene(sv, ctx) {
   function fling(ico, gentle) { const f = el('div', gentle ? 'float' : 'fling'); f.append(iconCanvas(ico, gentle ? 44 : 54)); fx.append(f); if (!gentle) for (let i = 0; i < 5; i++) { const s = el('i', 'st'); s.style.setProperty('--a', (i * 72 + 20) + 'deg'); s.style.setProperty('--d', (i * 0.07) + 's'); fx.append(s); } setTimeout(() => f.remove(), gentle ? 2400 : 1900); }
   function drops() { for (let i = 0; i < 9; i++) { const d = el('i', 'drop'); d.style.left = (18 + i * 8) + '%'; d.style.setProperty('--d', (i % 4) * 0.08 + 's'); fx.append(d); } }
   showBeat();
-  return { node: root, refresh: showBeat };
+  return { node: root, refresh: showBeat, dispose: () => { if (ro) ro.disconnect(); } };
 }

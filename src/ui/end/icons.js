@@ -52,10 +52,15 @@ export const ICONS = {
   bingo(p) { p.rr(6, 6, 88, 88, 10, C.white); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) p.rr(15 + c * 25, 15 + r * 25, 20, 20, 4, r === 1 && c === 1 ? C.gold : C.coral, 3); },
   tick(p) { p.fat([16, 54, 40, 78, 86, 22], C.taxiGreen, 14); },
   // souvenirs: what a choice left you holding (keys from scenes.json)
-  flip_flop(p) { p.el(50, 50, 24, 42, C.taxiYellow, undefined, 0.25).curve(40, 12, 34, 42, 20, 60, C.coral, 8).curve(40, 12, 60, 40, 74, 50, C.coral, 8).dot(40, 14, 6, C.coral); },
+  flip_flop(p) { // a sole with a toe end, a waist and a heel (it used to be a plain oval and read as an egg), a darker heel print, and a V strap with an ink edge
+    const rot = 0.25, cs = Math.cos(rot), sn = Math.sin(rot), at = (x, y) => [50 + x * cs - y * sn, 50 + x * sn + y * cs], sole = [];
+    for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2, y = -Math.cos(a) * 43, w = (y < 0 ? 25 : 25 - 8 * y / 43) - 3.5 * Math.exp(-(((y - 6) / 13) ** 2)); sole.push(...at(Math.sin(a) * w, y)); }
+    p.poly(sole, C.taxiYellow); p.el(...at(0, 27), 9, 11, '#f0b92e', 0, rot);
+    const post = at(-1, -24), l = at(-21, 6), r = at(20, 4), lm = at(-15, -12), rm = at(14, -13);
+    p.fat([...post, ...lm, ...l], C.coral, 6).fat([...post, ...rm, ...r], C.coral, 6).dot(post[0], post[1], 7, INK).dot(post[0], post[1], 4, C.coral); },
   cat_hair(p) { p.poly([20, 14, 34, 22, 50, 14, 66, 22, 80, 14, 92, 34, 78, 40, 76, 90, 24, 90, 22, 40, 8, 34], C.plate); for (const [x, y, a] of [[36, 46, 0.5], [58, 40, -0.4], [48, 62, 0.9], [64, 70, 0.2], [34, 74, -0.6], [52, 82, 0.4]]) p.ln(x, y, x + Math.cos(a) * 12, y + Math.sin(a) * 12, C.vest, 4); },
   wet_socks(p) { for (const dx of [0, 40]) { p.poly([14 + dx, 8, 40 + dx, 8, 40 + dx, 56, 52 + dx, 74, 44 + dx, 88, 20 + dx, 84, 12 + dx, 64], C.white).ln(14 + dx, 20, 40 + dx, 20, C.coral, 6); } p.el(30, 96, 5, 3, C.ice, 3).el(72, 96, 5, 3, C.ice, 3).el(50, 60, 4, 6, C.ice, 3); },
-  tour_hat(p) { p.el(50, 70, 44, 14, C.taxiYellow).arc(50, 66, 28, Math.PI, 0, C.taxiYellow).ln(22, 66, 78, 66, INK, 7).rr(36, 40, 28, 20, 5, C.white, 4); p.ln(44, 46, 44, 54, INK, 3).ln(40, 50, 48, 50, INK, 3).ln(40, 46, 40, 50, INK, 3).ln(56, 46, 56, 54, INK, 3).ln(52, 48, 56, 46, INK, 3); },
+  tour_hat(p) { p.el(50, 70, 44, 14, C.taxiYellow).arc(50, 66, 28, Math.PI, 0, C.taxiYellow).ln(22, 66, 78, 66, INK, 7).rr(36, 40, 28, 20, 5, C.white, 4); p.ln(45, 44, 45, 57, INK, 3).poly([45, 44, 58, 47.5, 45, 51], C.vest, 3); },
   umbrella(p) { p.arc(50, 50, 42, Math.PI, 0, C.tukBlue).ln(50, 10, 50, 2, INK, 6).curve(8, 50, 22, 38, 36, 50, INK, 5).curve(36, 50, 50, 38, 64, 50, INK, 5).curve(64, 50, 78, 38, 92, 50, INK, 5).ln(50, 50, 50, 84, INK, 6).curve(50, 84, 50, 96, 38, 92, INK, 6); },
   lizard_photo(p) { p.rr(8, 12, 84, 78, 6, C.white).rr(16, 20, 68, 50, 3, C.mint, 4).fat([24, 56, 40, 46, 60, 48, 76, 40], '#7c8a45', 9).dot(74, 38, 3).ln(40, 52, 36, 62, INK, 4).ln(58, 52, 62, 62, INK, 4); },
   soup_trousers(p) { p.poly([26, 10, 74, 10, 84, 92, 58, 92, 50, 46, 42, 92, 16, 92], C.cream).rr(24, 6, 52, 12, 5, C.brown).el(40, 42, 12, 9, C.vest, 4).el(60, 60, 8, 6, C.vest, 4).dot(34, 62, 4, C.vest).dot(50, 30, 3, C.vest); },

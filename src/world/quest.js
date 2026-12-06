@@ -8,6 +8,19 @@ import { lizardCanvas } from '../ui/portraits.js';
 const NEAR = 30;                       // world pixels: close enough to look closer
 const FOOD = { food: 1, cafe: 1, drink: 1, sweet: 1 };
 const SUNNY = 0xff8a1f, SHADY = 0xffffff, INK = 0x1f1a24;
+// Two doors can be a few pixels apart (Lanzhou Noodles and Chop Chop are 5). Standing between them, the one the day is
+// pointing at wins: the next stop first, then any place that would tick an open box. Worth this many pixels of distance.
+// The next stop counts only while it is open and has room (a shut one, or one "when you have room", is just a neighbour).
+export function doorBias(t, hintId, hintWait) { return t.id === hintId && !hintWait ? 2 : t.kind === 'quest' ? 1 : 0; }
+// near: [[target, distance]] already within reach. The nearest wins, unless a door that matters more is no more than
+// TIE px further away. Never more than that: standing right at the lizard must not open the restaurant behind it.
+const TIE = 8;
+export function pickDoor(near, hintId, hintWait = false) {
+  let best = null; for (const q of near) if (!best || q[1] < best[1]) best = q;
+  if (!best) return null; let pick = best;
+  for (const q of near) if (q[1] - best[1] <= TIE && doorBias(q[0], hintId, hintWait) > doorBias(pick[0], hintId, hintWait)) pick = q;
+  return pick[0];
+}
 
 export class Quest {
   constructor(sc) {
@@ -115,13 +128,14 @@ export class Quest {
   update(dt) {
     const sc = this.sc, p = sc.player, st = this.sel && this.byId.get(this.sel); let at = null, bd = NEAR;
     if (st && Math.hypot(st.x - p.x, st.y - p.y) < NEAR) at = st;                // where you were going wins over a neighbour a few pixels away
-    else for (const t of this.targets) { const d = Math.hypot(t.x - p.x, t.y - p.y); if (d < bd) { bd = d; at = t; } }
+    else at = pickDoor(this.targets.map((t) => [t, Math.hypot(t.x - p.x, t.y - p.y)]).filter((q) => q[1] < NEAR), this.hint && this.hint.id, !!(this.hint && this.hint.wait));   // the nearest; of two doors side by side, the next stop or an open quest box
     this.at = at;
     // What Space, Enter or a tap will do, and the prompt says the same: step into the place you are at; or, if you are on your way
     // somewhere else and have stopped (a kerb, a tour group, your own hands), take the next hop.
     const wk = this.walk, stopped = st && wk && !wk.active && !(at && at.id === this.sel);
     this.act = stopped && wk.wait === 'kerb' ? 'resume' : at ? 'open' : stopped ? 'resume' : null;   // standing at a place: look closer (a kerb on the way still asks to cross first)
-    sc.ui.quest.setPrompt(this.act === 'open' ? { label: 'Look closer', sub: at.name } : this.act === 'resume' ? (wk.wait === 'kerb' ? { label: 'Cross the road', sub: 'to ' + st.name, cls: 'cross' } : { label: 'Carry on', sub: 'to ' + st.name, cls: 'walk' }) : null);
+    // a door you can go through (a menu, the corner shop): "Go in"; a street thing, a gate or a shutter: "Look closer"
+    sc.ui.quest.setPrompt(this.act === 'open' ? { label: at.kind !== 'closed' && (at.icon === 'bowl' || at.icon === 'shop') ? 'Go in' : 'Look closer', sub: at.name } : this.act === 'resume' ? (wk.wait === 'kerb' ? { label: 'Cross the road', sub: 'to ' + st.name, cls: 'cross' } : { label: 'Keep walking', sub: 'to ' + st.name, cls: 'walk' }) : null);
     if (at && this.sel === at.id && wk && !wk.active) { this.route = null; }
     this.draw(dt);
   }
@@ -135,7 +149,7 @@ export class Quest {
       else { const shut = tgt.kind === 'closed' && tgt.opensAt != null ? 'opens ' + String(Math.floor(tgt.opensAt / 60)).padStart(2, '0') + ':' + String(tgt.opensAt % 60).padStart(2, '0') : '';
         pointer = { id: tgt.id, gold: tgt.kind === 'quest', shut: !!shut, text: tgt.name, sub: [shut, minTxt, tgt.tag].filter(Boolean).join(' \u00b7 ') }; }
     }
-    sc.ui.quest.frame((x, y) => [(x - cx) * z + hw, (y - cy) * z + hh], hw * 2, hh * 2, pointer, sc.ui.mapOpen() || sc.paused);
+    sc.ui.quest.frame((x, y) => [(x - cx) * z + hw, (y - cy) * z + hh], hw * 2, hh * 2, pointer, sc.ui.mapOpen() || sc.paused, [sc.player.x, sc.player.y]);
   }
   screenOf(x, y) { const sc = this.sc, cam = sc.cameras.main, k = sc.game.scale.zoom || 1, z = cam.zoom * k; return [(x - sc.camPos.x) * z + cam.width * k / 2, (y - sc.camPos.y) * z + cam.height * k / 2]; }
 

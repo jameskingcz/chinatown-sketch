@@ -4,7 +4,7 @@
 import { INK, CORAL, GOLD, hex } from '../world/pix.js';
 import { CLS } from '../world/raster.js';
 import { portrait } from './portraits.js';
-import { createQuestHud } from './questhud.js';
+import { createQuestHud, nearestPin } from './questhud.js';
 import { buildScene } from './scenepanel.js';
 import { iconCanvas } from './end/icons.js';
 
@@ -17,7 +17,7 @@ export function createUI(root, stage, h) { // h = handlers from main.js
   let view = null, street = '', streetT = 0, mute = false, open = null, mapOn = false, indoors = false, toastT = 0;
   const hud = el('div', 'hud'), right = el('div', 'hud-r'), streetC = el('div', 'pill street'), toast = el('div', 'toast'), stickEl = el('div', 'stick', '<i></i>');
   const veil = el('div', 'veil'), mapBox = el('div', 'mapbox'), fade = el('div', 'fade'), stamp = el('div', 'bingo-stamp');
-  const rotate = el('div', 'rotate', 'Turn your phone sideways to play.');
+  const rotate = el('div', 'rotate', '<b>Turn your phone sideways to play.</b><small>If nothing happens, switch off rotation lock.</small>');
   hud.innerHTML = `<div class="pill clock"><i class="sun"></i><b data-k="clock">09:00</b></div>
     <div class="pill"><span>Tummy</span><div class="bars tum" data-k="stomach">${'<i></i>'.repeat(5)}</div></div>
     <div class="pill"><b>\u0e3f <span data-k="money" class="num">0</span></b></div>
@@ -27,7 +27,7 @@ export function createUI(root, stage, h) { // h = handlers from main.js
   root.append(mapBox, hud, right, streetC, toast, stickEl, stamp, veil, fade, rotate);
   const clockOf = (m) => (m == null ? '' : String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.floor(m % 60)).padStart(2, '0'));
   // the quest strip, hearts, markers, edge arrow and the prompt (questhud.js). The strip sits first, top left: it is the point of the day.
-  const qh = createQuestHud(root, { el, esc, clock: clockOf, onGo: (id) => { if (!open) h.goTo(id); }, onPrompt: () => h.interact(), avoid: () => [right, hud] });
+  const qh = createQuestHud(root, { el, esc, clock: clockOf, onGo: (id) => { if (!open) h.goTo(id); }, onPrompt: () => h.interact(), avoid: () => [right, hud], floor: () => (toast.classList.contains('on') ? toast.getBoundingClientRect().top : null) });
   hud.insertBefore(qh.hearts, hud.children[1]);
   const later = [];   // things that wait until nothing covers the street (a stamp on the strip, the quest-done card, the end)
   const flush = () => { while (later.length && !open) later.shift()(); };
@@ -55,18 +55,20 @@ export function createUI(root, stage, h) { // h = handlers from main.js
   }
 
   // ---------- toast ----------
-  function showToast(text) { if (!text) return; toast.textContent = text; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), Math.min(6000, 1800 + text.length * 45)); }
+  // a line that arrives while a card or a close-up is up waits, and is shown in full when the panel shuts
+  function showToast(text) { if (!text) return; if (open && open !== 'title') { after(() => showToast(text)); return; } toast.textContent = text; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), Math.min(6000, 1800 + text.length * 45)); }
 
   // ---------- cards ----------
   let armed = 0;   // a card that opens under a finger must not take that same tap as a button press
-  function show(node, kind) { veil.replaceChildren(node); veil.classList.add('on'); open = kind; armed = performance.now() + 380; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
-  function close() { veil.classList.remove('on', 'scene'); veil.replaceChildren(); open = null; indoors = false; flush(); }
+  const unhook = () => { for (const n of veil.children) if (n._dispose) n._dispose(); };
+  function show(node, kind) { unhook(); veil.replaceChildren(node); veil.classList.add('on'); open = kind; armed = performance.now() + 380; if (kind !== 'title' && toast.classList.contains('on')) { const t = toast.textContent; toast.classList.remove('on'); clearTimeout(toastT); after(() => showToast(t)); } if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+  function close() { unhook(); veil.classList.remove('on', 'scene'); veil.replaceChildren(); open = null; indoors = false; flush(); }
   // ---------- the close-up scene (scenepanel.js) ----------
   function showScene(sv, origin) {
     if (!sv) return; if (mapOn) toggleMap(false);
     const panel = buildScene(sv, { el, esc, link, quoteBox, tipBox, button, origin, clock: clockOf, armed: () => { if (performance.now() < armed) return false; armed = performance.now() + 250; return true; },
       choose: (i, o) => h.sceneChoose(i, o), scene: () => h.sceneNow(), view: () => view, signal: (x) => h.signal(x), close: (r) => { close(); h.sceneClosed(r); } });
-    show(panel.node, 'scene'); veil.classList.add('scene');
+    panel.node._dispose = panel.dispose; show(panel.node, 'scene'); veil.classList.add('scene');
   }
   // A square was stamped. A quest box lands on the strip once the street is in view again; a side order gets the old bingo stamp.
   function stamped(hp) {
@@ -81,11 +83,12 @@ export function createUI(root, stage, h) { // h = handlers from main.js
   }
   // A short funny beat before a lost day's postcard: a flip-flop spinning off, stars, a splash. Never gory.
   function loseBeat(why, text, done) {
-    after(() => { const b = el('div', 'losebeat ' + why), ico = why === 'tuk_tuk' ? 'flip_flop' : why === 'lizard' ? 'wet_socks' : null;
+    after(() => { if (typeof text === 'function') text = text();   // the ending line, asked for only now (nothing is open any more)
+      const b = el('div', 'losebeat ' + why), ico = why === 'tuk_tuk' ? 'flip_flop' : why === 'lizard' ? 'wet_socks' : null;
       if (ico) { const f = el('div', 'lb-ico'); f.append(iconCanvas(ico, 110)); b.append(f); }
       for (let i = 0; i < 7; i++) { const st = el('i', why === 'lizard' ? 'lb-drop' : 'lb-star'); st.style.setProperty('--a', (i * 51) + 'deg'); st.style.setProperty('--d', (i * 0.09) + 's'); b.append(st); }
       if (text) b.append(el('p', '', esc(text)));
-      root.append(b); h.signal({ type: 'sfx', sfx: why === 'lizard' ? 'splash' : 'uhoh' }); setTimeout(() => { b.classList.add('out'); setTimeout(() => { b.remove(); done(); }, 350); }, ico ? 2300 : 1500); });
+      root.append(b); h.signal({ type: 'sfx', sfx: why === 'lizard' ? 'splash' : 'uhoh' }); setTimeout(() => { b.classList.add('out'); setTimeout(() => { b.remove(); done(); }, 350); }, ico ? 3300 : text ? 2400 : 1500); });   // long enough to read the line and see the sticker at rest
   }
   const TONE = { good_surprise: 'A good surprise', choice: 'Your call', hazard: 'Watch out' };
   const fxRow = (e) => {
@@ -106,6 +109,7 @@ export function createUI(root, stage, h) { // h = handlers from main.js
 
   function showCard(card, look) { // an event card from the deck: choices first, then the punchline and the tip
     if (!card) return; if (open === 'scene') { after(() => showCard(card, look)); return; }   // never on top of a close-up: it waits until the panel shuts
+    if (mapOn) toggleMap(false);   // a card never sits on top of an open map (the map stayed up underneath and the walk waited for it)
     h.signal({ type: 'mood', music: card.mood, card: true });
     const { c, body } = frame(card.portrait, look, `<div class="eyebrow">${esc(TONE[card.tone] || '')}</div><h2>${esc(card.title)}</h2><p>${esc(card.text)}</p>`);
     const row = el('div', 'btns');
@@ -150,7 +154,7 @@ export function createUI(root, stage, h) { // h = handlers from main.js
     const c = el('div', 'card title'), lg = el('div', 'logo', '<small>One day in</small>Chinatown<em>\u0e16\u0e19\u0e19\u0e40\u0e22\u0e32\u0e27\u0e23\u0e32\u0e0a</em>');   // the Thai line is "Yaowarat Road", from the checked list
     const body = el('div', 'body', `<div><span class="stamp">SKETCH</span></div>
       <p>This is a sketch, not a finished game: a first rough playable, drawn in code, to see whether the idea is fun. Everything in it can change.</p>
-      <p class="small">Tap a gold marker to walk there. Or walk yourself: arrow keys or WASD, or drag anywhere on a phone.</p>`);
+      <p class="small">Three things to eat before half past six. Tap a gold marker and you walk there. Or steer yourself: arrow keys, or drag on a phone.</p>`);
     body.style.alignItems = 'center';
     const row = el('div', 'btns'); row.style.width = '100%'; row.append(button('Start the day', 'coral', () => { close(); onStart(); })); body.append(row);
     body.append(el('div', 'credit', 'Map data © OpenStreetMap contributors. Places and tips from Thailand with Tereza.'));
@@ -196,10 +200,12 @@ export function createUI(root, stage, h) { // h = handlers from main.js
   function syncPins() {
     const w = h.world(), sig = h.targets().map((t) => t.id + t.kind + (t.quest ? 'q' : '')).join(); if (sig === pinSig) return; pinSig = sig;
     mapPins.replaceChildren();
-    const add = (cls, html, x, y, name, fn) => { const b = el('button', 'pin ' + cls, html); b.style.left = (x / w.W * 100) + '%'; b.style.top = (y / w.H * 100) + '%'; b.setAttribute('aria-label', name); b.addEventListener('click', (e) => { e.stopPropagation(); fn(); }); mapPins.append(b); };
+    const add = (cls, html, x, y, name, fn) => { const b = el('button', 'pin ' + cls, html); b.style.left = (x / w.W * 100) + '%'; b.style.top = (y / w.H * 100) + '%'; b.setAttribute('aria-label', name); b._go = fn; b.addEventListener('click', (e) => { e.stopPropagation(); (e.detail ? tapPin(e.clientX, e.clientY) || b : b)._go(); }); mapPins.append(b); };   // a key press (detail 0) is the focused pin's
     for (const p of h.places()) if (p.kind === 'mrt' || p.kind === 'pier') add('pin-t', p.kind === 'mrt' ? 'M' : '\u2693', p.door[0], p.door[1], p.name, () => pick(p));
     for (const t of h.targets()) { if (t.icon === 'shop') continue; add(t.kind === 'quest' ? 'pin-q' : t.kind === 'closed' ? 'pin-c' + (t.quest ? ' q' : '') : 'pin-s', t.kind === 'closed' ? `<small>${esc(clockOf(t.opensAt))}</small>` : '', t.x, t.y, t.name, () => { toggleMap(false); h.goTo(t.id); }); }   // choosing a place puts the map away and sets you walking
   }
+  // a finger on the map goes to the pin whose centre is nearest it (rings overlap neighbours' dots; see nearestPin)
+  function tapPin(x, y) { const ps = [...mapPins.children].map((b) => { const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, b }; }); const hit = nearestPin(ps, x, y, 30); return hit ? hit.b : null; }
   function pick(p) {
     const me = h.player(), places = h.places(), near = (k) => places.find((q) => q.kind === k && Math.hypot(q.door[0] - me.x, q.door[1] - me.y) < 70);
     mapCap.replaceChildren(el('b', '', esc(p.name) + (p.approx ? ' (somewhere near here)' : '')), button('Close map', 'line', () => toggleMap(false)));
@@ -229,7 +235,7 @@ export function createUI(root, stage, h) { // h = handlers from main.js
     if (open && open !== 'title' && force !== false) return;
     mapOn = force === undefined ? !mapOn : force; mapFrom = from || null; if (mapOn) mapPan = null;
     if (mapOn && !mapInner) buildMapDom();
-    if (mapOn) { mapCap.replaceChildren(el('span', '', from ? esc(from.name) + '. Tap another ' + (from.kind === 'mrt' ? 'station' : 'pier') + ' to travel.' : 'You are the coral dot. Tap a place to walk there. Drag to see more.')); }
+    if (mapOn) { mapCap.replaceChildren(el('span', '', from ? esc(from.name) + '. Tap another ' + (from.kind === 'mrt' ? 'station' : 'pier') + ' to travel.' : 'You are the coral dot. Tap a place to walk there. Drag the map to see more.')); }
     if (mapOn) mapCap.append(button('Close map', 'line', () => toggleMap(false)));
     mapBox.classList.toggle('on', mapOn); clearInterval(mapTimer); if (mapOn) { drawMap(); mapTimer = setInterval(drawMap, 120); } if (view) setView(view, {});
   }
@@ -269,7 +275,7 @@ export function createUI(root, stage, h) { // h = handlers from main.js
       if (code === 'KeyM' && open !== 'title') { toggleMap(); return true; }
       if (code === 'Escape' && mapOn) { toggleMap(false); return true; }
       if (!open) return false;
-      const bs = [...veil.querySelectorAll('button:not([disabled])')];
+      const bs = [...veil.querySelectorAll('button:not([disabled]):not(.sp-more)')];   // "More below" only scrolls: never a numbered button
       const mains = open === 'scene' ? [...veil.querySelectorAll('.ch-row > .ch:first-child')] : [];   // the badges number only the main choice of each row
       if (/^(Digit|Numpad)[1-9]$/.test(code) && mains.length) { const b = mains[+code.slice(-1) - 1]; if (b && !b.disabled) b.click(); }
       else if (/^(Digit|Numpad)[1-9]$/.test(code) && bs[+code.slice(-1) - 1]) bs[+code.slice(-1) - 1].click();

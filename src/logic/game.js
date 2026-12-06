@@ -42,7 +42,10 @@ export function createGame(rawContent, opts = {}) {
   const date = daily ? (opts.date || todayInBangkok()) : null;
   const seed = daily ? dailySeed(date) : String(opts.seed);
   const root = makeRng(seed);
-  const rng = { deck: root.fork('deck'), roll: root.fork('roll'), text: root.fork('text') };
+  // opts.luck ("Try the day again"): the same day (weekday, weather, bingo card, socks, the lizard's spot all come from the seed)
+  // with new dice (card order and rolls, the kerb, risky choices). Left out, the seed alone fixes everything, as before.
+  const dice = opts.luck === undefined || opts.luck === null ? root : makeRng(seed + '#luck:' + opts.luck);
+  const rng = { deck: dice.fork('deck'), roll: dice.fork('roll'), text: dice.fork('text') };
   const day = daily ? dayOfDate(date) : drawDay(root.fork('day'));   // daily: the real weekday; free run: drawn from the seed
   const plan = drawWeather(root.fork('weather'));
   // opts.cards: only these card ids may fire (for tests, and for showing one card off). Not for real runs.
@@ -55,10 +58,11 @@ export function createGame(rawContent, opts = {}) {
   const shortOf = Object.fromEntries([...C.S.quest.objectives, ...(C.S.quest.swapIn || [])].map((o) => [o.square, o.short]));
   const lizardScene = C.S.disasters.lizard.scene; const kerbScene = C.S.disasters.tuk_tuk.scene;
 
+  const shared = dice === root;   // a daily run played again with new luck is no longer the one everybody plays: its result carries no date
   const s = {
     seed, date, day, plan, phase: 'playing', minute: START, realSeconds: 0,
     energy: C.start.energy, money: C.start.cash_baht, stomach: 0, memories: 0, flags,
-    bingo: makeCard(root.fork('bingo'), C, day.index, [...questIds]), deck: newDeck(root.fork('target')),
+    bingo: makeCard(root.fork('bingo'), C, day.index, [...questIds]), deck: newDeck(dice.fork('target')),
     card: null, choices: {}, log: [], eaten: [], snacks: [], eatenAt: {}, visited: new Set(), looked: new Set(),
     delayed: [], blockedUntil: 0, halvedUntil: 0, drinks: 0, airConUsed: 0, airConAway: 0, zombieTimer: 0,
     slowUntil: 0, slowFactor: 1, bumps: {}, specials: new Set(), lastBump: {}, zone: null, carryingFood: false,
@@ -76,8 +80,8 @@ export function createGame(rawContent, opts = {}) {
     lizard: root.fork('lizard').chance(D.LIZARD_CHANCE) ? root.fork('lizard-spot').pick(C.S.disasters.lizard.spots) : null,
   });
   for (const q of s.bingo.squares) { q.quest = questIds.has(q.id); q.short = shortOf[q.id] && q.quest ? shortOf[q.id] : q.label; }
-  rng.kerb = root.fork('kerb');
-  rng.risk = root.fork('risk');   // patch, 5 Dec night: risky scene choices roll on their own stream, so nothing else shifts
+  rng.kerb = dice.fork('kerb');
+  rng.risk = dice.fork('risk');   // patch, 5 Dec night: risky scene choices roll on their own stream, so nothing else shifts
   if (s.arriveAt.startsWith('mrt-')) s.stats.usedMrt = 1;
   if (s.arriveAt.startsWith('pier-')) s.stats.usedBoat = 1;
   s.zone = C.place[s.arriveAt] ? C.place[s.arriveAt].zone : null;
@@ -866,14 +870,14 @@ export function createGame(rawContent, opts = {}) {
     });
     const title = C.extras.title;
     s.summary = {
-      title, date: s.date, stars, memories: sum.tally.memories, breakdown: sum.tally.breakdown,
+      title, date: shared ? s.date : null, stars, memories: sum.tally.memories, breakdown: sum.tally.breakdown,
       day: s.day, cardsFired: s.deck.fired.length,
       bingo: { squares, lines: countLines(s.bingo), full: isFull(s.bingo), card },
       tourist,
       postcard: { ...buildPostcard(C, s, sum), outcome, headline: ending.headline, souvenirs: s.souvenirs.map((x) => ({ ...x })) },
       cheatSheet: buildCheatSheet(C, sum),
       checked: C.checked,
-      shareText: shareText({ title, date: s.date, stars, memories: sum.tally.memories, card, tourist, outcome: ending.share }),
+      shareText: shareText({ title, date: shared ? s.date : null, stars, memories: sum.tally.memories, card, tourist, outcome: ending.share }),
       outcome, questDone: s.won, headline: ending.headline, souvenirs: s.souvenirs.map((x) => ({ ...x })),
       quest: { name: quest.name, objectives: quest.objectives.map((o) => ({ square: o.square, short: o.short, done: !!s.bingo.squares.find((q) => q.id === o.square).filled })) },
       share: `Bangkok day ${label}: ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)} ${sum.tally.memories} memories, ${squares} bingo squares${s.stats.naps ? `, ${s.stats.naps} sit-down${s.stats.naps > 1 ? 's' : ''}` : ''}`,

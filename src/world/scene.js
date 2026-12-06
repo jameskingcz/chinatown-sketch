@@ -222,7 +222,7 @@ export class WorldScene extends Phaser.Scene {
   endDay() { // the day is over (18:30, the postcard sent early, or lost): wait for any panel to close, then the end screen
     if (this.ending) return; this.ending = true; const lost = this.lost;
     const go = () => { this.paused = true; this.ui.end(api.finish()); };
-    if (lost) this.ui.loseBeat(lost.why, lost.why === 'hearts' ? lost.text : '', go); else this.ui.after(go);
+    if (lost) this.ui.loseBeat(lost.why, () => api.finish().headline || (lost.why === 'hearts' ? lost.text : ''), go); else this.ui.after(go);   // the ending line with the sticker (finish() gives the same summary when asked twice)
   }
   popFx(e, x, y) { // score pop-ups: what a moment gave or cost, floating up from the player
     if (!e) return; const p = this.player; x = x === undefined ? p.x : x; y = y === undefined ? p.y - 30 : y; let k = 0;

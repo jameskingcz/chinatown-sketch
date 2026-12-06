@@ -7,6 +7,10 @@ import { hash2 } from './pix.js';
 import { INK, PAL, GOLD, CORAL, shadeHex } from './vec.js';
 
 export const CHUNK = 256;
+// Should this queued chunk get its shadow painted? Not if it has been dropped. A chunk dropped and made again (walk away and
+// back, or a ride there and back, before the queue empties) has the same key but is a new object: the old one's texture is
+// gone, and painting it threw "reading 'createImageData' of null". So the test is identity, not the key.
+export function needsShade(live, ch, sunKey) { return !!ch && live.get(ch.key) === ch && ch.sunKey !== sunKey && !!(ch.stex && ch.stex.context); }
 import { BAY, RISE, FRONT, SIDE, frontsNear } from './fronts.js';
 export { BAY };
 const R = 2;                                                // texture pixels per world pixel for the ground
@@ -175,7 +179,8 @@ export class Chunks {
   drop(ch) {
     if (this.onRemove) this.onRemove(ch);
     ch.image.destroy(); ch.shade.destroy(); this.scene.textures.remove(ch.key); this.scene.textures.remove('s' + ch.key);
-    this.live.delete(ch.key);
+    this.live.delete(ch.key); ch.stex = null;
+    const q = this.shadeQueue.indexOf(ch); if (q >= 0) this.shadeQueue.splice(q, 1);
   }
 
   setSun(sun, key) { this.sun = sun; if (key !== this.sunKey) { this.sunKey = key; this.shadeQueue = [...this.live.values()]; } }
@@ -193,7 +198,7 @@ export class Chunks {
     for (const ch of [...this.live.values()]) if (ch.cx < fx0 || ch.cx > fx1 || ch.cy < fy0 || ch.cy > fy1) this.drop(ch);
     let n = all ? 99 : (made ? 0 : 1);
     while (n-- > 0 && this.shadeQueue.length && this.sun) {
-      const ch = this.shadeQueue.shift(); if (!this.live.has(ch.key) || ch.sunKey === this.sunKey) continue;
+      const ch = this.shadeQueue.shift(); if (!needsShade(this.live, ch, this.sunKey)) continue;
       const img = ch.stex.context.createImageData(CHUNK, CHUNK);
       this.paintShade(ch.cx, ch.cy, img, this.sun); ch.stex.context.putImageData(img, 0, 0); ch.stex.refresh(); ch.sunKey = this.sunKey;
     }

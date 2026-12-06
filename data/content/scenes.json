@@ -45,7 +45,7 @@
   "flag": "You do not have that with you.",
   "kerbWait": "You wait at the kerb, like someone who lives here.",
   "seen": "Done that today. It was better the first time.",
-  "umbrella": "Rain. You open the umbrella from the 7-Eleven and stay dry."
+  "umbrella": "Rain. Up goes the 7-Eleven umbrella. You stroll on, dry and unbearable."
  },
  "heat": {
   "sitLines": [
@@ -154,8 +154,13 @@
        "souvenir": "soup_trousers",
        "memo": "Chased the last wonton with chopsticks. It escaped into own lap.",
        "funny": 8,
+       "lucky": {
+        "text": "Third attempt, and it holds. You raise the wonton like a trophy and eat it slowly, for the benefit of the next table. Nobody claps. You hear clapping anyway.",
+        "memo": "Caught the last wonton with chopsticks, third go. Will be mentioning it for years.",
+        "funny": 6
+       },
        "tip": {
-        "text": "Soup comes with a spoon for a reason. Use it, and keep the chopsticks for the noodles.",
+        "text": "The spoon is not there for decoration. Use it for the soup and keep the chopsticks for the noodles.",
         "by": "ours"
        },
        "price": {
@@ -220,6 +225,11 @@
        "risk": true,
        "memo": "Got brain freeze from a mangosteen granita and made a noise like a kettle.",
        "funny": 8,
+       "lucky": {
+        "text": "Gone in four gulps. You shut your eyes and wait for the brain freeze. Nothing comes. You open them, unpunished, to find the next customer watching you brace.",
+        "memo": "Ate a whole granita in four gulps and nothing happened. Still suspicious.",
+        "funny": 5
+       },
        "tip": {
         "text": "Cold things work better slowly. So does Bangkok.",
         "by": "ours"
@@ -288,6 +298,11 @@
        "risk": true,
        "memo": "Sat in full sun for the river view. Came away done on one side, like a fish.",
        "funny": 7,
+       "lucky": {
+        "text": "Forty photos of boats and not a mark on you. You check both arms twice. Today the sun is making an example of somebody else.",
+        "memo": "Sat in full sun for forty boat photos and did not burn. Nobody believes this.",
+        "funny": 5
+       },
        "tip": {
         "text": "You can get badly sunburned even when it’s cloudy.",
         "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/",
@@ -376,6 +391,11 @@
        "souvenir": "blurry_neon",
        "memo": "Stepped into Yaowarat Road to photograph the neon. Photographed an elbow.",
        "funny": 8,
+       "lucky": {
+        "text": "One step off the kerb and, for three seconds, nothing comes. You get the photo, all neon and no elbow. A motorbike horn then asks what you think you are doing.",
+        "memo": "Stood in Yaowarat Road for the neon photo and got it. Not trying that twice.",
+        "funny": 6
+       },
        "tip": {
         "text": "Wear comfortable shoes: pavements are narrow and uneven, and in the evening the stalls spill into the road, so watch out for motorbikes.",
         "url": "https://thailandwithtereza.com/bangkok-chinatown-guide/",
@@ -425,6 +445,11 @@
        "memo": "Argued with a dress-code sign in full sun. The sign won.",
        "funny": 8,
        "next": "end",
+       "lucky": {
+        "text": "You draw breath to agree. A tour group in yellow hats floods between you. When it clears he is explaining shirts to all eleven. Nobody heard whose side you were on.",
+        "memo": "Nearly took the vest man's side at the temple gate. Saved by a tour group.",
+        "funny": 6
+       },
        "tip": {
         "text": "Shoulders and knees covered at temples, however hot it is. The rule does not melt. You do.",
         "by": "ours"
@@ -489,7 +514,7 @@
        "result": "Ninety seconds of studying the drinks fridge with great seriousness. The fridge is not fooled. Nor is the person at the till.",
        "heal": "aircon",
        "tip": {
-        "text": "A minute in the cold resets you better than pushing on. Buy a water now and then, to be polite.",
+        "text": "A minute of free cold beats pushing on in the heat. Buy a water now and then, so it stays free.",
         "by": "ours"
        },
        "price": {
@@ -538,7 +563,7 @@
        "label": "One respectful stroke",
        "result": "One stroke is accepted. The tail says a second would be a mistake. Your audience is over.",
        "tip": {
-        "text": "Let a street cat come to you, never the other way round. And wash your hands before lunch.",
+        "text": "The cat decides, not you: let it come to you. Then wash your hands before lunch.",
         "by": "ours"
        },
        "price": {
@@ -570,8 +595,14 @@
        "souvenir": "cat_hair",
        "memo": "Picked up a sleeping cat for a selfie. The cat had other plans.",
        "funny": 8,
+       "lucky": {
+        "text": "For one second you are holding a cat. It opens one eye, reviews your whole life and goes back to sleep. You get the selfie. You will never be this lucky again.",
+        "souvenir": "cat_hair",
+        "memo": "Picked up a sleeping cat for a selfie and lived. The cat has not forgiven it.",
+        "funny": 6
+       },
        "tip": {
-        "text": "Never pick up a street animal. If one breaks the skin, wash it well and have it looked at the same day.",
+        "text": "Street cats are for looking at. Never pick one up, and if one breaks the skin, wash it well and have it looked at the same day.",
         "by": "ours"
        },
        "price": {
@@ -600,9 +631,9 @@
       "choices": [
        {
         "label": "Wait",
-        "result": "It goes by in a blur of fairy lights and bass. The driver waves. His passenger films you waiting. You cross like a grown-up.",
+        "result": "It goes by in a blur of fairy lights and bass. The driver waves. His passenger films you. You are now in a stranger's holiday video, doing nothing, quite well.",
         "tip": {
-         "text": "Traffic drives on the left in Thailand. Look right first, then left, then right again.",
+         "text": "Traffic drives on the left here, so it comes from the side you are not watching. Look right first, then left, then right again.",
          "by": "ours"
         },
         "price": {
@@ -660,7 +691,7 @@
         "result": "You tiptoe away from a dinosaur. It never knew you existed. It will be a metre longer every time you tell this.",
         "next": "end",
         "tip": {
-         "text": "Water monitors live all along Bangkok's canals and river. Left alone, they are harmless and ignore people.",
+         "text": "Water monitors live all along Bangkok's canals and river, and have no interest in you. Left alone, they are harmless.",
          "by": "ours"
         },
         "price": {
@@ -672,7 +703,7 @@
        },
        {
         "label": "A photo, from well back",
-        "result": "Full zoom, one slow flick of the tongue, one perfect frame. The best wildlife photo of your life, taken in the middle of a capital city.",
+        "result": "Full zoom. One slow flick of the tongue, like a model who has done this before. The best wildlife photo of your life, and you had only come for the breeze.",
         "souvenir": "lizard_photo",
         "memo": "Photographed a monitor lizard from a sensible distance. Felt like a documentary.",
         "funny": 5,
@@ -735,7 +766,7 @@
         "memo": "Went back for a second selfie with a monitor lizard. Finished the day in the river.",
         "funny": 10,
         "tip": {
-         "text": "Water monitors are harmless if left alone. Crowd one and it uses its tail. Keep your distance and never touch.",
+         "text": "It did warn you. Left alone, water monitors are harmless. Crowd one and it uses its tail, so keep your distance and never touch.",
          "by": "ours"
         },
         "effects": {

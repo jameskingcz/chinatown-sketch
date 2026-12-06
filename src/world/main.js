@@ -26,6 +26,7 @@ let scene = null;
 const logic = await import('../logic/index.js');
 const content = await logic.loadContent((name) => fetch(`data/content/${name}.json`).then((r) => r.json()));
 const gameOpts = q.get('seed') ? { seed: q.get('seed') } : { date: logic.todayInBangkok ? logic.todayInBangkok() : new Date().toISOString().slice(0, 10) };   // no seed = the daily run, by the Bangkok calendar
+if (q.get('luck')) gameOpts.luck = q.get('luck');   // "Try the day again": the same day, new dice
 if (q.get('cards') !== null) gameOpts.cards = q.get('cards').split(',').filter(Boolean);                        // testing: restrict the deck
 gameOpts.arriveAt = q.get('arrive') || 'mrt-wat-mangkon';   // the quest opens at MRT Wat Mangkon: Jam Jam is a few steps away and open
 if (q.get('loseday') === '0') gameOpts.loseDay = false;
@@ -62,10 +63,10 @@ const handlers = {
   teleportTo: (id) => { const pl = scene.props.places.find((p) => p.id === id); if (pl) scene.teleport(pl.door[0], pl.door[1] + 4); },
   async end(result) {
     if (ended) return; ended = true; if (scene) scene.paused = true;
-    const fresh = () => { const u = new URL(location.href); u.searchParams.set('seed', Math.random().toString(36).slice(2, 8)); u.searchParams.delete('cards'); location.href = u.href; };
-    const again = () => { location.reload(); };   // the same day again: same date or seed
-    const daily = () => { const u = new URL(location.href); u.searchParams.delete('seed'); u.searchParams.delete('cards'); location.href = u.href; };
-    try { const m = await import('../ui/end/end.js'); m.showEnd({ root: document.getElementById('ui'), result, view: api.view(), captures: scene ? scene.snaps : [], onRetry: again, onReplay: fresh, onDaily: q.get('seed') ? daily : null, music }); }
+    const fresh = () => { const u = new URL(location.href); u.searchParams.set('seed', Math.random().toString(36).slice(2, 8)); u.searchParams.delete('luck'); u.searchParams.delete('cards'); location.href = u.href; };
+    const again = () => { const u = new URL(location.href); u.searchParams.set('luck', Math.random().toString(36).slice(2, 7)); u.searchParams.delete('cards'); location.href = u.href; };   // the same day again (same date or seed: weekday, weather, opening hours), with new luck
+    const daily = () => { const u = new URL(location.href); u.searchParams.delete('seed'); u.searchParams.delete('luck'); u.searchParams.delete('cards'); location.href = u.href; };
+    try { const m = await import('../ui/end/end.js'); m.showEnd({ root: document.getElementById('ui'), result, view: api.view(), captures: scene ? scene.snaps : [], onRetry: again, onReplay: fresh, onDaily: q.get('seed') || q.get('luck') ? daily : null, music }); }
     catch (err) { console.warn('end screen did not load:', err); ui.showPlainEnd(result); }
   },
 };

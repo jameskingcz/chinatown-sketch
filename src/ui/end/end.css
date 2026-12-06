@@ -122,3 +122,18 @@
 .end-quest i { width: 16px; height: 16px; border: 2.5px solid var(--ink); border-radius: 5px; background: #fff6e4; box-sizing: border-box; position: relative; }
 .end-quest .on i { background: #f6c443; } .end-quest .on i::after { content: ''; position: absolute; left: 3px; top: -4px; width: 5px; height: 11px; border: solid var(--coral); border-width: 0 3px 3px 0; transform: rotate(40deg); }
 .end-retry { align-self: flex-start; }
+
+/* ---------- version 5 fix pass (6 Dec): the way on is always in reach ---------- */
+/* "Try the day again", "Play again" (and "Today's challenge") ride along the bottom edge of the end screen the whole way down,
+   and come to rest in their old place at the end of the page. No six screens of scrolling to find them on a phone. */
+.end-again { position: -webkit-sticky; position: sticky; bottom: 0; z-index: 3; background: #fff; flex-wrap: nowrap; padding: 10px 0 max(10px, env(safe-area-inset-bottom)); box-shadow: 0 -12px 14px -10px rgba(26, 26, 26, .22); }
+.end-again .end-btn { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 6px 10px; }
+.end { padding-bottom: 0; } .end-credit { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+@media (max-height: 480px) {
+  .end-again { margin-top: 18px; padding: 7px 0 max(7px, env(safe-area-inset-bottom)); gap: 8px; }
+  .end-again .end-btn { min-height: 46px; padding: 4px 8px; font-size: 13px; letter-spacing: .06em; line-height: 1.2; }
+  .end-again .end-btn small { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* the postcard buttons come straight after the headline and the three boxes, before the stars */
+  .end-hero-main > .end-actions, .end-hero-main > .end-small { order: 1; } .end-hero-main > .end-stars, .end-hero-main > .end-tourist { order: 2; }
+  .end-headline { font-size: clamp(24px, 4.4vw, 38px) !important; }
+}

@@ -35,7 +35,7 @@ export function showEnd({ root, result, view = null, captures = [], onReplay = n
   // how the day ended, in the content's own words (the quest loop): won, out of time, out of hearts, the tuk-tuk, the lizard
   if (result.headline) { const hl = el('h1', 'end-headline ' + (result.outcome || ''), result.headline); left.append(hl); }
   if (result.quest && result.quest.objectives) { const qb = el('div', 'end-quest'); qb.append(el('b', null, result.quest.name)); for (const o of result.quest.objectives) { const sp = el('span', o.done ? 'on' : ''); sp.append(el('i'), document.createTextNode(o.short)); qb.append(sp); } left.append(qb); }
-  if (onRetry && result.outcome && result.outcome !== 'won') { const tb = el('button', 'end-btn coral end-retry', 'Try the day again'); tb.type = 'button'; tb.addEventListener('click', () => { api.close(); onRetry(); }); left.append(tb); }
+  // (the retry button that sat here on a lost day has gone: "Try the day again" now rides the bottom edge of every end screen, see .end-again)
   const starRow = el('div', 'end-stars'); starRow.setAttribute('aria-label', `${result.stars} of 3 stars`);
   for (let i = 0; i < 3; i++) {
     const got = i < result.stars; const st = el('span', 'end-star' + (got ? ' got' : ''));
