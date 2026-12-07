@@ -9,7 +9,7 @@
 .end { --ink: #1a1a1a; --coral: #e85c4d; --red: #d6402f; --line: #e7ddd4; --muted: #6b6660; --soft: #4a4643; --panel: #faf7f4;
   position: absolute; inset: 0; z-index: 50; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; pointer-events: auto;
   background: #fff; color: var(--ink); font-family: 'Jost', system-ui, sans-serif; font-size: 17px; line-height: 1.45; user-select: text; -webkit-user-select: text;
-  padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); box-sizing: border-box; }
+  padding: max(14px, var(--sat)) max(16px, var(--sar)) max(24px, var(--sab)) max(16px, var(--sal)); box-sizing: border-box; }
 .end * { box-sizing: border-box; }
 .end-page { max-width: 1040px; margin: 0 auto; }
 .end canvas.ico, .end-postcard { display: block; }
@@ -95,7 +95,7 @@
 
 /* a phone held sideways (844 by 390 and its cousins): everything smaller, the day panels side by side but tighter */
 @media (max-height: 480px) {
-  .end { font-size: 15px; padding-top: max(10px, env(safe-area-inset-top)); }
+  .end { font-size: 15px; padding-top: max(10px, var(--sat)); }
   .end-card-preview { width: 150px; }
   .end-btn { min-height: 44px; padding: 8px 14px; font-size: 13.5px; }
   .end-small { font-size: 12px; }
@@ -126,11 +126,11 @@
 /* ---------- version 5 fix pass (6 Dec): the way on is always in reach ---------- */
 /* "Try the day again", "Play again" (and "Today's challenge") ride along the bottom edge of the end screen the whole way down,
    and come to rest in their old place at the end of the page. No six screens of scrolling to find them on a phone. */
-.end-again { position: -webkit-sticky; position: sticky; bottom: 0; z-index: 3; background: #fff; flex-wrap: nowrap; padding: 10px 0 max(10px, env(safe-area-inset-bottom)); box-shadow: 0 -12px 14px -10px rgba(26, 26, 26, .22); }
+.end-again { position: -webkit-sticky; position: sticky; bottom: 0; z-index: 3; background: #fff; flex-wrap: nowrap; padding: 10px 0 max(10px, var(--sab)); box-shadow: 0 -12px 14px -10px rgba(26, 26, 26, .22); }
 .end-again .end-btn { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 6px 10px; }
-.end { padding-bottom: 0; } .end-credit { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+.end { padding-bottom: 0; } .end-credit { padding-bottom: max(24px, var(--sab)); }
 @media (max-height: 480px) {
-  .end-again { margin-top: 18px; padding: 7px 0 max(7px, env(safe-area-inset-bottom)); gap: 8px; }
+  .end-again { margin-top: 18px; padding: 7px 0 max(7px, var(--sab)); gap: 8px; }
   .end-again .end-btn { min-height: 46px; padding: 4px 8px; font-size: 13px; letter-spacing: .06em; line-height: 1.2; }
   .end-again .end-btn small { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* the postcard buttons come straight after the headline and the three boxes, before the stars */

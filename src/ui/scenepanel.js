@@ -3,6 +3,7 @@
 // Shapes follow src/logic/API.md ("Quest loop"): SceneView, Beat, Choice, SceneResult. All words come from the rules.
 import { drawBackdrop, actorFor, youFace } from './backdrops.js';
 import { iconCanvas } from './end/icons.js';
+import { priceOfPurse } from './strip.js';
 
 const WARN = '<svg viewBox="0 0 20 18" class="warn" role="img" aria-label="Risky"><path d="M10 1.500 19 16.500H1z"/><path d="M10 6.500v5M10 13.800v.6" class="w2"/></svg>';
 const signed = (n) => (n > 0 ? '+' : '\u2212') + Math.abs(n);
@@ -41,7 +42,7 @@ export function buildScene(sv, ctx) {
   function priceChips(ch, p) {
     const out = [];
     if (p.time_min) out.push(`<i>${p.time_min} min</i>`);
-    if (p.money_baht) out.push(`<i class="baht">${ch.priceIsReal ? '✓ ' : ''}฿${p.money_baht}${ch.priceIsReal ? '' : '<u>game money</u>'}</i>`);
+    if (p.money_baht) out.push(`<i class="baht">${ch.priceIsReal ? '✓ ' : ''}${esc(priceOfPurse(p.money_baht, (ctx.view() || {}).money))}</i>`);   // the price beside the purse ("฿80 of ฿1,420"): money is limited, and this is how much is left. The tick: a price from Tereza's guide (explained once in the notebook block)
     if (p.stomach) out.push(`<i class="tum"><b style="--f:${Math.min(100, Math.round(p.stomach))}%"></b>fills ${Math.round(p.stomach)}% of tummy</i>`);   // room used, not a reward (stranger test; FLAGGED.md)
     return out.join('');
   }
@@ -67,10 +68,11 @@ export function buildScene(sv, ctx) {
   }
   // Tereza's notebook: her quote and a link to her article, under the choices on every beat of a place's scene. A photo box is drawn
   // only if the build supplies a bundled photo (none does). The link passes the same strict test as the end screen (her site only).
-  function notebook() {
-    const n = (ctx.scene() || sv).notebook; if (!n || !n.quote) return null;
+  const TICK = '\u2713 price from Tereza\u2019s guide';
+  function notebook(ticked) {
+    const n = (ctx.scene() || sv).notebook; if (!n || !n.quote) return ticked ? el('p', 'small nb-tick', esc(TICK)) : null;
     const box = el('div', 'nb'), url = ctx.safeLink ? ctx.safeLink(n.url) : null, photo = typeof n.photo === 'string' && !/^[a-z][a-z0-9+.-]*:|^\/\//i.test(n.photo) ? n.photo : null;
-    box.innerHTML = `<b class="nb-t">${esc(n.title || '')}</b>${photo ? `<img class="nb-photo" alt="" src="${esc(photo)}">` : ''}<blockquote>\u201c${esc(n.quote)}\u201d</blockquote>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(n.link || '')}</a>` : ''}`;
+    box.innerHTML = `<b class="nb-t">${esc(n.title || '')}</b>${photo ? `<img class="nb-photo" alt="" src="${esc(photo)}">` : ''}<blockquote>\u201c${esc(n.quote)}\u201d</blockquote>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(n.link || '')}</a>` : ''}${ticked ? `<small class="nb-tick">${esc(TICK)}</small>` : ''}`;
     return box;
   }
   // A risky or day-ending choice ("Dash for it", "Push on") takes no tap until 1.2 s after its beat appeared: a finger that set off
@@ -85,9 +87,9 @@ export function buildScene(sv, ctx) {
     const risky = (beat.choices || []).some((c) => c.risk), tl = ctx.teach ? ((beat.kind === 'menu' && ctx.teach('bowl')) || (risky && ctx.teach('risky'))) : null;   // taught once, when it first matters
     if (tl) content.append(el('p', 'sp-teach', esc(tl)));
     const list = el('div', 'ch-list'); (beat.choices || []).forEach((ch, i) => list.append(choiceRow(ch, i))); content.append(list);
-    const nb = notebook(); if (nb) content.append(nb);
+    const nb = notebook((beat.choices || []).some((c) => c.priceIsReal && c.price && c.price.money_baht)); if (nb) content.append(nb);
     if (beat.kind === 'closed' && beat.opensAt != null) content.append(el('p', 'sp-opens', `<span class="shut"></span>${esc(ctx.clock(beat.opensAt))}`));
-    for (const n of [beat.priceNote, beat.hoursNote]) if (n) content.append(el('p', 'small', esc(n)));
+    for (const n of [beat.hoursNote]) if (n) content.append(el('p', 'small', esc(n)));
     out.replaceChildren(); foot.replaceChildren();
     if ((beat.choices || []).length) out.append(ctx.button('Not now', 'quiet', () => ctx.close(last)));   // a quiet way out, never the biggest thing on the panel, always in the same place
     else foot.append(ctx.button('Back to the street', 'coral', () => ctx.close(last)));

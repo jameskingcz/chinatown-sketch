@@ -19,3 +19,23 @@ const DETOUR_SHORT = { 'urai-braised-goose': 'braised goose' };
 export function detourLabel(d) { if (!d) return ''; const n = DETOUR_SHORT[d.placeId] || d.name || ''; return d.soldOutAt != null ? `${n}, until ${clk(d.soldOutAt)}` : n; }
 // What the score pill shows when the number moves: "+5 · hot bowl". change: a whole number; why: a few words or ''.
 export function scoreFloat(change, why) { if (!change) return ''; return (change > 0 ? '+' : '−') + Math.abs(change) + (why ? ' · ' + why : ''); }
+// Version 7. The mission chip's one line: the next stop in the rules' own short words ("Slurp something"); when all three are
+// ticked, the walk's own title. m: what stripModel returned.
+export function chipText(m) { if (!m) return ''; const next = m.rows.find((r) => r.next); return next ? next.text : m.title; }
+// The purse: baht left, with a comma for thousands ("\u0e3f1,420"). null when the rules give no money.
+export function baht(n) { return '\u0e3f' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+export function purseText(money) { return typeof money === 'number' && isFinite(money) ? baht(money) : ''; }
+// A price beside the purse inside a scene: "\u0e3f80 of \u0e3f1,420". price: what the choice costs; money: what is in the purse.
+export function priceOfPurse(price, money) { return typeof money === 'number' && isFinite(money) ? `${baht(price)} of ${baht(money)}` : baht(price); }
+// Flavour lines ("Sun on your neck..."): at most once each per day, never while a prompt is up or another line is showing, and
+// never two within FLAVOUR_GAP_MS. said: a Set of lines already shown; lastAt: when the last one showed (ms).
+export const FLAVOUR_GAP_MS = 8000;
+export function flavourOk(text, { said, lastAt, now, prompt, busy }) { return !!text && !said.has(text) && !prompt && !busy && now - lastAt >= FLAVOUR_GAP_MS; }
+// A place's tag (a DOM marker or the world's own name label) never draws under the top row, where half its words would show
+// between the chip and the numbers: hidden while its top reaches up to the row's bottom edge. tagTop, rowBottom: CSS pixels;
+// rowBottom 0 (not measured yet) hides nothing.
+export function underRow(tagTop, rowBottom, air = 2) { return rowBottom > 0 && tagTop < rowBottom + air; }
+// The itinerary opens by itself once and shuts by itself after a while; never while a finger is on it, nor just after a touch
+// (the tap that was meant for a row would land on the street instead). touchedAt: when it was last touched (ms).
+export const ITIN_GRACE_MS = 1500;
+export function itinMayShut({ now, touchedAt, down }) { return !down && now - touchedAt >= ITIN_GRACE_MS; }

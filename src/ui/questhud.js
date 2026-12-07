@@ -1,5 +1,5 @@
-// The goal on screen: the itinerary strip (the three stops in order, the optional detour), a marker over every place with a scene,
-// the arrow at the screen edge, and the one big prompt at your feet. Plain DOM over the game. No rules in here.
+// The goal on screen (version 7, phone first): the mission chip and the itinerary it opens, a marker over every place with a
+// scene, the one pointer at the screen edge, and the prompt under the right thumb. Plain DOM over the game. No rules in here.
 const PINS = {
   bowl: '<svg viewBox="0 0 24 24"><path d="M3 12h18c0 5-4 8.500-9 8.500S3 17 3 12z" fill="#fff"/><path d="M8.500 9c0-2 1.800-2 1.800-4.200M13.600 9c0-2 1.800-2 1.800-4.200" fill="none"/></svg>',
   look: '<svg viewBox="0 0 24 24"><path d="M12 3l2.300 6.700L21 12l-6.700 2.300L12 21l-2.300-6.700L3 12l6.700-2.300z" fill="#fff"/></svg>',
@@ -7,7 +7,7 @@ const PINS = {
   shop: '<svg viewBox="0 0 24 24"><path d="M3.500 9.500h17L19 4.500H5z" fill="#fff"/><path d="M5 9.500V20h14V9.500M10 20v-6h4v6" fill="none"/></svg>',
   lizard: '<svg viewBox="0 0 24 24"><path d="M3 15c2-4 5-1 8-3 2-1.500 4-3 8-2.500 2 .3 2 2.500 0 2.800-3 .4-4 2.200-7 3.200-3 1-5-1.500-9-.5z" fill="#9fb35a"/><path d="M9 12.500l-2-3M14 14.500l1 3" fill="none"/></svg>',
 };
-import { stripModel } from './strip.js';
+import { stripModel, chipText, purseText, underRow, itinMayShut, ITIN_GRACE_MS } from './strip.js';
 
 // Where the edge arrow may sit, top to bottom (centre y): under the strip and buttons, above the prompt band, and above a
 // pop-up line if one is showing (floorTop: its top edge, or null). Never inside out.
@@ -42,32 +42,65 @@ export function nearestPin(pins, x, y, reach = 30) {
   for (const p of pins) { const d = Math.hypot(p.x - x, p.y - y); if (d <= bd) { bd = d; best = p; } }
   return best;
 }
-export function createQuestHud(root, { el, esc, clock, onGo, onPrompt, onAlt, onBack, onTry, avoid, floor, yieldTo }) {
-  const strip = el('div', 'quest'), back = el('button', 'backbtn', 'Back to the route'), layer = el('div', 'markers'), arrow = el('button', 'edge'), prompt = el('button', 'prompt'), alt = el('button', 'prompt-alt');
-  arrow.type = 'button'; prompt.type = 'button'; alt.type = 'button'; arrow.style.display = 'none';
-  back.type = 'button'; root.append(layer, arrow, prompt, alt, strip, back);
+// Where the one pointer sits (version 7): on the edge of the play area, in the direction of the way on, seen from the walker.
+// area: { l, t, r, b } the play area (under the top row, above the prompt and the message band, inside the insets);
+// from: [x, y] the walker's middle; aim: [x, y] where the way on is (may be far off screen); aw, ah: the pointer's size;
+// keep: boxes it must not touch (the prompt's buttons), me: the walker's box. Returns [x, y] of the pointer's centre.
+export function pointerPlace(area, from, aim, aw, ah, keep = [], me = null) {
+  const minX = area.l + aw / 2, maxX = Math.max(minX, area.r - aw / 2), minY = area.t + ah / 2, maxY = Math.max(minY, area.b - ah / 2);
+  const dx = aim[0] - from[0], dy = aim[1] - from[1]; let k = Infinity;
+  if (dx > 0) k = Math.min(k, (maxX - from[0]) / dx); if (dx < 0) k = Math.min(k, (minX - from[0]) / dx);
+  if (dy > 0) k = Math.min(k, (maxY - from[1]) / dy); if (dy < 0) k = Math.min(k, (minY - from[1]) / dy);
+  if (!isFinite(k) || k < 0) k = 0;
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v)); let ax = cl(from[0] + dx * k, minX, maxX), ay = cl(from[1] + dy * k, minY, maxY);
+  // candidates, nearest the edge point first: the first one that touches neither the walker nor a button wins
+  const all = [...keep, ...(me ? [me] : [])], hit = (x, y) => all.some((r) => x + aw / 2 > r.l - 6 && x - aw / 2 < r.r + 6 && y + ah / 2 > r.t - 6 && y - ah / 2 < r.b + 6);
+  if (!hit(ax, ay)) return [ax, ay];
+  const c = [];
+  for (const r of all) { c.push([ax, r.t - 6 - ah / 2], [r.l - 6 - aw / 2, ay], [r.r + 6 + aw / 2, ay], [ax, r.b + 6 + ah / 2]); }
+  for (const r of all) for (const q of all) c.push([q.l - 6 - aw / 2, r.t - 6 - ah / 2], [q.r + 6 + aw / 2, r.t - 6 - ah / 2]);
+  c.push([minX, ay], [maxX, ay], [minX, minY], [maxX, minY], [minX, maxY]);
+  let best = null, bd = Infinity;
+  for (const [x, y] of c) { if (x < minX - 0.01 || x > maxX + 0.01 || y < minY - 0.01 || y > maxY + 0.01 || hit(x, y)) continue; const d = Math.hypot(x - ax, y - ay); if (d < bd) { bd = d; best = [x, y]; } }
+  if (best) [ax, ay] = best;
+  return [ax, ay];
+}
+
+export function createQuestHud(root, { el, esc, clock, onGo, onPrompt, onAlt, onTry, onPromptChange, topRow, money }) {
+  const chip = el('button', 'chip'), itin = el('div', 'itin'), layer = el('div', 'markers'), arrow = el('button', 'ptr'), prompt = el('button', 'act'), alt = el('button', 'act-alt');
+  for (const b of [chip, arrow, prompt, alt]) b.type = 'button';
+  arrow.style.display = 'none'; chip.setAttribute('aria-expanded', 'false'); itin.setAttribute('role', 'dialog');
+  root.append(layer, arrow, prompt, alt, itin);
   // The settle rule (v6 review must-fix 1): a prompt takes no tap until it has finished appearing and about 400 ms have passed,
-  // counted again whenever its words change. Dash is never where Cross sits (ui.css) and waits the same.
+  // counted again whenever its words change. Dash is never where Cross sits (ui.css: above it) and waits the same.
   const SETTLE = 400; let promptAt = 0, altAt = 0;
   alt.addEventListener('click', (e) => { e.stopPropagation(); alt.blur(); if (performance.now() < altAt) { if (onTry) onTry(); return; } if (onAlt) onAlt(); });
-  back.addEventListener('click', (e) => { e.stopPropagation(); back.blur(); if (onBack) onBack(); });
-  // a tap on a stop in the strip walks one leg towards it (the same as its marker); the detour line is its own tap
-  strip.addEventListener('click', (e) => { const li = e.target.closest('[data-go]'); if (!li) return; e.stopPropagation(); onGo(li.dataset.go); });
   arrow.addEventListener('click', (e) => { e.stopPropagation(); arrow.blur(); if (arrow.dataset.id) onGo(arrow.dataset.id); });
   prompt.addEventListener('click', (e) => { e.stopPropagation(); prompt.blur(); if (performance.now() < promptAt) { if (onTry) onTry(); return; } onPrompt(); });
 
-  // ---- the strip: what stripModel (strip.js) says ----
-  let sKey = '', due = [];
+  // ---- the mission chip and the itinerary it opens (what stripModel, strip.js, says) ----
+  // One line, top left: "0/3 · Slurp something". A tap opens the itinerary (the stops with their ticks, the optional goose and
+  // whether it can still be had, the purse); a second tap, or a tap anywhere else, closes it. A tap on a stop walks the next leg.
+  let sKey = '', itinOn = false, shutAt = -1e9, autoT = 0, itinTouchAt = -1e9, itinDown = false;
+  const openItin = (auto) => { clearTimeout(autoT); if (!itinOn) { itinOn = true; itin.classList.add('on'); chip.classList.add('open'); chip.setAttribute('aria-expanded', 'true'); } if (auto) autoT = setTimeout(autoShut, auto); };
+  // shutting by itself waits while a finger is on the itinerary or has just been (cold review: the row tap must not land on the street)
+  function autoShut() { if (!itinOn) return; if (itinMayShut({ now: performance.now(), touchedAt: itinTouchAt, down: itinDown })) closeItin(); else autoT = setTimeout(autoShut, ITIN_GRACE_MS); }
+  itin.addEventListener('pointerdown', () => { itinDown = true; itinTouchAt = performance.now(); });
+  for (const t of ['pointerup', 'pointercancel', 'pointerleave']) itin.addEventListener(t, () => { itinDown = false; itinTouchAt = performance.now(); });
+  function closeItin() { clearTimeout(autoT); if (!itinOn) return; itinOn = false; shutAt = performance.now(); itin.classList.remove('on'); chip.classList.remove('open'); chip.setAttribute('aria-expanded', 'false'); }
+  chip.addEventListener('click', (e) => { e.stopPropagation(); chip.blur(); if (onTry) onTry(); if (itinOn) closeItin(); else openItin(); });
+  if (typeof document !== 'undefined') document.addEventListener('pointerdown', (e) => { if (itinOn && !(e.target.closest && e.target.closest('.itin, .chip'))) closeItin(); }, true);
+  itin.addEventListener('click', (e) => { e.stopPropagation(); const li = e.target.closest('[data-go]'); if (!li) return; closeItin(); onGo(li.dataset.go); });
   function setView(v) {
     const m = stripModel(v); if (!m) return;
-    const key = JSON.stringify(m);
+    const purse = purseText(money ? money() : v.money), key = JSON.stringify(m) + purse;
     if (key === sKey) return; sKey = key;
-    strip.innerHTML = `<b class="q-name"><span>${esc(m.title)}</span><em class="q-of">${m.done}/${m.of}</em></b><ol>${m.rows.map((r) => `<li data-sq="${r.n}" data-go="${esc(r.id)}" class="${r.done ? 'done' : ''}${r.next ? ' next' : ''}"><i class="box">${r.done ? '' : r.n}</i><span>${esc(r.text)}</span>${r.from ? `<em>${esc(r.from)}</em>` : ''}</li>`).join('')}</ol>${m.detour ? `<button type="button" class="q-det${m.detour.gone ? ' gone' : ''}" data-go="${esc(m.detour.id)}"><b>Optional</b> ${esc(m.detour.note)}${m.detour.word ? ` <i>${esc(m.detour.word)}</i>` : ''}</button>` : ''}${m.note ? `<small class="q-note">${esc(m.note)}</small>` : ''}`;
-    strip.classList.toggle('won', m.won);
+    chip.innerHTML = `<b>${m.done}/${m.of}</b><span>${esc(chipText(m))}</span><i class="chev" aria-hidden="true"></i>`;
+    chip.classList.toggle('won', m.won);
+    itin.innerHTML = `<b class="it-name">${esc(m.title)}</b><ol>${m.rows.map((r) => `<li data-sq="${r.n}" data-go="${esc(r.id)}" class="${r.done ? 'done' : ''}${r.next ? ' next' : ''}"><i class="box">${r.done ? '' : r.n}</i><span>${esc(r.text)}</span>${r.from ? `<em>${esc(r.from)}</em>` : ''}</li>`).join('')}</ol>${m.detour ? `<button type="button" class="it-det${m.detour.gone ? ' gone' : ''}" data-go="${esc(m.detour.id)}"><b>Optional</b> ${esc(m.detour.note)}${m.detour.word ? ` <i>${esc(m.detour.word)}</i>` : ''}</button>` : ''}<p class="it-purse">${purse ? `<span>Purse</span> <b>${esc(purse)}</b> left` : ''}${m.late ? '<em class="late on">Supper at risk</em>' : ''}</p>${m.note ? `<small class="it-note">${esc(m.note)}</small>` : ''}`;
   }
-  // A box has been ticked: the stamp lands on the strip (called when nothing is covering it).
-  function stampBox() { const all = strip.querySelectorAll('li.done'), li = all[all.length - 1]; if (!li) return; li.classList.remove('thud'); void li.offsetWidth; li.classList.add('thud'); strip.classList.remove('bump'); void strip.offsetWidth; strip.classList.add('bump'); }
-  function setBack(on) { if (back.classList.contains('on') !== !!on) back.classList.toggle('on', !!on); }
+  // A box has been ticked: the chip jumps (called when nothing is covering it).
+  function stampBox() { chip.classList.remove('bump'); void chip.offsetWidth; chip.classList.add('bump'); }
 
   // ---- markers: one DOM button per target, moved every frame ----
   const mk = new Map(); let list = [];
@@ -78,56 +111,65 @@ export function createQuestHud(root, { el, esc, clock, onGo, onPrompt, onAlt, on
       if (t.hidden) continue; seen.add(t.id); let m = mk.get(t.id);
       if (!m) { m = { el: el('button', 'mk'), sig: '' }; m.el.type = 'button'; m.el.dataset.id = t.id; m.el.setAttribute('aria-label', t.name); m.el.addEventListener('click', (e) => { e.stopPropagation(); m.el.blur(); onGo(t.id); }); layer.append(m.el); mk.set(t.id, m); }
       const gold = t.kind === 'quest', closed = t.kind === 'closed', isSel = sel === t.id, isHint = !!hint && hint.id === t.id;
-      const tag = isSel ? `${esc(t.name)}${t.minutes ? ` <b>${Math.max(1, Math.round(t.minutes))} min</b>` : ''}` : isHint ? `Next: ${esc(hint.short)}${hint.word ? ` <b>\u00b7 ${esc(hint.word)}</b>` : ''}` : t.detour ? `Optional${t.word ? ` <b>\u00b7 ${esc(t.word)}</b>` : ''}` : t.stop ? `${t.stop} \u00b7 ${esc(t.tag || t.name)}` : gold ? esc(t.tag || '') : closed && t.opensAt == null ? '' : closed ? esc(clock(t.opensAt)) + (t.quest && t.tag ? ` \u00b7 ${esc(t.tag)}` : '') : '';
+      // one sign per place, small: the stop's number and what it is; no second gold "Next" sign (version 7: the pointer is the pointer)
+      const tag = t.stop ? `${t.stop} · ${esc(isHint ? hint.short : t.tag || t.name)}${isHint && hint.wait && hint.word ? ` <b>· ${esc(hint.word)}</b>` : ''}` : t.detour ? `Optional${t.word ? ` <b>· ${esc(t.word)}</b>` : ''}` : isSel ? esc(t.name) : gold ? esc(t.tag || '') : closed && t.opensAt == null ? '' : closed ? esc(clock(t.opensAt)) + (t.quest && t.tag ? ` · ${esc(t.tag)}` : '') : '';
       const sig = [t.kind, t.quest, t.icon, tag, isSel, isHint].join('|');
-      if (sig !== m.sig) { m.sig = sig; m.el.className = 'mk mk-' + t.kind + (t.quest ? ' q' : '') + (isSel ? ' sel' : '') + (isHint ? ' hint' : '') + (isHint && hint.wait ? ' wait' : '') + (t.icon === 'shop' ? ' shop' : '') + (t.icon === 'lizard' ? ' liz' : '') + (t.detour ? ' det' : '') + (t.stop ? ' stop' : '');
+      if (sig !== m.sig) { m.sig = sig; m.hh = 0; m.el.className = 'mk mk-' + t.kind + (t.quest ? ' q' : '') + (isSel ? ' sel' : '') + (isHint ? ' hint' : '') + (isHint && hint.wait ? ' wait' : '') + (t.icon === 'shop' ? ' shop' : '') + (t.icon === 'lizard' ? ' liz' : '') + (t.detour ? ' det' : '') + (t.stop ? ' stop' : '');
         m.el.innerHTML = `<span class="mk-in">${tag ? `<span class="mk-tag">${tag}</span>` : ''}<span class="mk-pin">${PINS[closed ? 'shut' : t.icon] || PINS.look}</span></span>`; }
     }
     for (const [id, m] of mk) if (!seen.has(id)) { m.el.remove(); mk.delete(id); }
   }
-  // project(x, y) -> [sx, sy] in CSS pixels. pointer: the target the edge arrow should lead to (or null).
-  // A marker counts as on screen only if its pin and tag (about 75 px above its foot) are clear of the strip and the
-  // buttons, which sit over it; otherwise the arrow points to it.
-  let rects = [], rectT = 0;
-  function blockers() { const now = performance.now(); if (now - rectT > 500) { rectT = now; rects = [strip, ...(avoid ? avoid() : [])].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); } return rects; }
+  // project(x, y) -> [sx, sy] in CSS pixels. pointer: { id, text, sub, back, aim: [x, y] world } the way on, or null.
+  // The pointer shows whenever the place it leads to is not plainly in view (its pin and tag clear of the top row, the open
+  // itinerary and the prompt); off the route it always shows, and leads back to the line. me: the walker's box on screen.
+  let rects = { top: null, keep: [], foot: 60 }, rectT = 0, last = null, wasShown = false;
+  const box = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 ? { l: r.left, t: r.top, r: r.right, b: r.bottom } : null; };
+  function measure(vh) { const now = performance.now(); if (now - rectT > 250) { rectT = now; const t = topRow ? box(topRow()) : null, pb = prompt.classList.contains('on') ? box(prompt) : null, ab = alt.classList.contains('on') ? box(alt) : null;
+    rects = { top: t || { l: 8, t: 0, r: innerWidth - 8, b: 40 }, keep: [pb, ab, itinOn ? box(itin) : null].filter(Boolean), foot: vh - (parseFloat(getComputedStyle(prompt).bottom) || 60) + 2 }; } return rects; }
   function frame(project, vw, vh, pointer, hide, me) {
     layer.style.display = hide ? 'none' : '';
-    let shown = false;
+    let shown = false; const R = measure(vh);
     if (!hide) for (const t of list) {
       const m = mk.get(t.id); if (!m) continue; const [sx, sy] = project(t.x, t.y - (t.h || 26));
       const on = sx > -60 && sx < vw + 60 && sy > -10 && sy < vh + 70;
       if (on !== m.on) { m.on = on; m.el.style.display = on ? '' : 'none'; }
-      if (on) m.el.style.transform = `translate(${Math.round(sx)}px, ${Math.round(sy)}px)`;
-      if (pointer && t.id === pointer.id) {
-        const top = sy - 75, rs = blockers(), under = rs.some((r) => sx + 20 > r.left && sx - 20 < r.right && sy > r.top && top < r.bottom);
-        const visible = sx > 30 && sx < vw - 30 && top > 0 && sy < vh - 10 && !under;
-        if (!visible) { shown = true;
-          const sig = pointer.id + '|' + pointer.text + '|' + pointer.sub + '|' + pointer.gold + pointer.shut;
-          if (arrow.dataset.sig !== sig) { arrow.dataset.sig = sig; arrow.dataset.id = pointer.id; arrow.className = 'edge' + (pointer.gold ? ' gold' : '') + (pointer.shut ? ' edge-shut' : ''); arrow.setAttribute('aria-label', pointer.text + '. ' + pointer.sub); arrow.innerHTML = `<i class="ar"><svg viewBox="0 0 24 24"><path d="M4 12h12M11 5l7 7-7 7" fill="none"/></svg></i>${pointer.shut ? '<i class="shut"></i>' : ''}<span><b>${esc(pointer.text)}</b><small>${esc(pointer.sub || '')}</small></span>`; }
-          const aw = arrow.offsetWidth || 260, ah = arrow.offsetHeight || 48, hudBottom = Math.max(0, ...rs.map((r) => r.bottom));
-          const [yMin, yMax] = arrowBand(vh, ah, hudBottom, floor ? floor() : null);   // below the strip, above the prompt band and any pop-up line
-          const cx = vw / 2, cy = (yMin + yMax) / 2, dx = sx - cx, dy = (sy - 30) - cy, mx = Math.max(0, vw / 2 - aw / 2 - 10), my = Math.max(1, (yMax - yMin) / 2), k = Math.min(mx / Math.abs(dx || 1e-6), my / Math.abs(dy || 1e-6));
-          const [ax, ay] = clearOfPlayer(cx + dx * k, Math.max(yMin, Math.min(yMax, cy + dy * k)), aw, ah, me ? project(me[0], me[1]) : null, vw, yMin, yMax, dx);   // never on top of the player
-          arrow.style.transform = `translate(${Math.round(ax)}px, ${Math.round(ay)}px) translate(-50%, -50%)`; arrow.firstChild.style.transform = `rotate(${Math.round(Math.atan2(sy - 30 - ay, sx - ax) * 180 / Math.PI)}deg)`;
-        }
+      if (on) { m.el.style.transform = `translate(${Math.round(sx)}px, ${Math.round(sy)}px)`;
+        // never under the top row (cold review): the tag hides while it would reach up to the row, the whole marker while its pin would
+        if (!m.hh && m.el.firstChild) { m.hh = m.el.firstChild.offsetHeight; const pin = m.el.querySelector('.mk-pin'); m.ph = pin ? pin.offsetHeight + 7 : 37; }
+        const ut = underRow(sy - m.hh + 4, R.top.b), up = underRow(sy - m.ph, R.top.b);
+        if (ut !== !!m.ut) { m.ut = ut; m.el.classList.toggle('under', ut); } if (up !== !!m.up) { m.up = up; m.el.classList.toggle('under-all', up); } }
+      if (pointer && !pointer.back && t.id === pointer.id) {
+        const top = sy - 60, under = top < R.top.b || R.keep.some((r) => sx + 20 > r.l && sx - 20 < r.r && sy > r.t && top < r.b);
+        const m2 = wasShown ? 20 : 0;   // a little stickiness: at the edge of the view the pointer and the sign's tag do not swap places every frame
+        if (!(sx > R.top.l + 20 + m2 && sx < R.top.r - 20 - m2 && sy < vh - 24 - m2 && !under)) shown = true;   // its sign is in view: the sign is enough, no pointer beside it
       }
     }
-    const disp = shown ? '' : 'none'; if (arrow.style.display !== disp) arrow.style.display = disp;
-    // a marker's tag is how you find your way; the street name is only news. Where they meet, the street name steps aside
-    const y = yieldTo ? yieldTo() : null, now = performance.now();
-    if (y && now - (frame.yt || 0) > 40) { frame.yt = now; let hit = false;
-      if (y.classList.contains('on') && !hide) { const r = y.getBoundingClientRect(); for (const m of mk.values()) { if (!m.on) continue; for (const tg of m.el.querySelectorAll('.mk-tag, .mk-pin')) { const q = tg.getBoundingClientRect(); if (q.width && q.right > r.left - 4 && q.left < r.right + 4 && q.bottom > r.top - 4 && q.top < r.bottom + 4) hit = true; } if (hit) break; } }
-      y.classList.toggle('tucked', hit); }
+    if (pointer && pointer.back && !hide) shown = true;
+    wasShown = shown && !!pointer && !pointer.back;
+    for (const [id, m] of mk) { const q = shown && !!pointer && !pointer.back && id === pointer.id; if (q !== !!m.quiet) { m.quiet = q; m.el.classList.toggle('quiet', q); m.hh = 0; } }   // while the pointer names the place, the place's own tag keeps quiet: one label, not two
+    if (shown) {
+      const sig = pointer.id + '|' + pointer.text + '|' + pointer.sub + '|' + !!pointer.back;
+      if (arrow.dataset.sig !== sig) { arrow.dataset.sig = sig; arrow.dataset.id = pointer.id; arrow.className = 'ptr' + (pointer.back ? ' back' : ''); arrow.setAttribute('aria-label', pointer.text + (pointer.sub ? '. ' + pointer.sub : '')); arrow.innerHTML = `<i class="ar"><svg viewBox="0 0 24 24"><path d="M4 12h12M11 5l7 7-7 7" fill="none"/></svg></i><span><b>${esc(pointer.text)}</b>${pointer.sub ? ` · ${esc(pointer.sub)}` : ''}</span>`; last = null; }
+      if (arrow.style.display === 'none') { arrow.style.display = ''; last = null; }
+      const aw = arrow.offsetWidth || 160, ah = arrow.offsetHeight || 34, aim = project(pointer.aim[0], pointer.aim[1]);
+      const from = me ? [me.x, (me.t + me.b) / 2] : [vw / 2, vh / 2];
+      let [ax, ay] = pointerPlace({ l: R.top.l, t: R.top.b + 6, r: R.top.r, b: R.foot - 6 }, from, aim, aw, ah, R.keep, me);
+      if (last && Math.hypot(ax - last[0], ay - last[1]) < 90) { ax = last[0] + (ax - last[0]) * 0.25; ay = last[1] + (ay - last[1]) * 0.25; }   // eased: it does not twitch as the walker turns
+      const touches = (r) => ax + aw / 2 > r.l - 4 && ax - aw / 2 < r.r + 4 && ay + ah / 2 > r.t - 4 && ay - ah / 2 < r.b + 4;
+      if ((me && touches(me)) || R.keep.some(touches)) [ax, ay] = pointerPlace({ l: R.top.l, t: R.top.b + 6, r: R.top.r, b: R.foot - 6 }, from, aim, aw, ah, R.keep, me);   // easing never carries it over the walker or the prompt
+      last = [ax, ay];
+      arrow.style.transform = `translate(${Math.round(ax)}px, ${Math.round(ay)}px) translate(-50%, -50%)`; arrow.firstChild.style.transform = `rotate(${Math.round(Math.atan2(aim[1] - from[1], aim[0] - from[0]) * 180 / Math.PI)}deg)`;   // the way to walk from where you stand (not from where the pointer sits)
+    } else if (arrow.style.display !== 'none') arrow.style.display = 'none';
   }
-  // The one prompt: "Look closer" at a place, or the next step of a walk. null hides it.
-  let pKey = '';
-  // p.alt: a second button beside it (the kerb's risky Dash while traffic is coming): the two sit side by side, the safe one first.
-  let pLabel = '', aLabel = '';
-  function setPrompt(p) { const a = p && p.alt, key = p ? p.label + '|' + (p.sub || '') + '|' + (p.cls || '') + '|' + (a ? a.label + a.sub : '') : ''; if (key === pKey) return; pKey = key;
+  // The one prompt, under the right thumb: "Go in" at a place, or the next step of a walk. null hides it.
+  // p.alt: a second button (the kerb's risky Dash while traffic is coming): it sits above the safe one, never in its place.
+  let pKey = '', pLabel = '', aLabel = '';
+  function setPrompt(p) { const a = p && p.alt, key = p ? p.label + '|' + (p.sub || '') + '|' + (p.cls || '') + '|' + (a ? a.label + a.sub : '') : ''; if (key === pKey) return; const was = !!pKey; pKey = key; rectT = 0;
     const now = performance.now(), pl = p ? p.label : '', al = a ? a.label : '';
     if (pl && pl !== pLabel) promptAt = now + 150 + SETTLE; if (al && al !== aLabel) altAt = now + 100 + SETTLE; pLabel = pl; aLabel = al;   // 150 ms: the prompt's own slide in
-    prompt.className = 'prompt' + (p ? ' on ' + (p.cls || '') + (a ? ' pair' : '') : ''); if (p) prompt.innerHTML = `<b>${esc(p.label)}</b>${p.sub ? `<small>${esc(p.sub)}</small>` : ''}<kbd>Space</kbd>`;
-    alt.className = 'prompt-alt' + (a ? ' on ' + (a.cls || '') : ''); if (a) alt.innerHTML = `<b>${esc(a.label)}</b>${a.sub ? `<small>${esc(a.sub)}</small>` : ''}`; }
+    prompt.className = 'act' + (p ? ' on ' + (p.cls || '') + (a ? ' pair' : '') : ''); if (p) prompt.innerHTML = `<b>${esc(p.label)}</b>${p.sub ? `<small>${esc(p.sub)}</small>` : ''}<kbd>Space</kbd>`;
+    alt.className = 'act-alt' + (a ? ' on ' + (a.cls || '') : ''); if (a) alt.innerHTML = `<b>${esc(a.label)}</b>${a.sub ? `<small>${esc(a.sub)}</small>` : ''}`;
+    if (onPromptChange && was !== !!pKey) onPromptChange(!!pKey); }
 
-  return { setView, stampBox, setBack, setTargets, frame, setPrompt, strip, back, alt, queue: due };
+  return { setView, stampBox, setTargets, frame, setPrompt, chip, itin, alt, openItin, closeItin, itinOpen: () => itinOn, justShut: () => performance.now() - shutAt < 450, promptOn: () => !!pKey };
 }

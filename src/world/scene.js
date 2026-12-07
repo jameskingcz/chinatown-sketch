@@ -159,14 +159,24 @@ export class WorldScene extends Phaser.Scene {
     p.arrow.setPosition(X, Y - 29 + Math.round(Math.sin(this.time.now / 160) * 1.5));
   }
 
+  // Version 7: the camera stays at street level on the walker, who stands a little behind the middle of the screen so more
+  // pavement shows ahead in the direction of travel (an eighth of the half-width; less up and down, where a phone has little room). The lead eases in, so a corner does not jerk.
   follow(k, snap) {
     const cam = this.cameras.main, p = this.player, inp = this.lastInput || { x: 0, y: 0 };
-    const f = this.focus, tx = f ? f.x : p.x + inp.x * 18, ty = f ? f.y : p.y - 8 + inp.y * 12;   // a close-up scene (or the opening look at the first marker) holds the camera
+    const vw = cam.width / cam.zoom / 2, vh = cam.height / cam.zoom / 2, W = this.world.W, H = this.world.H;
+    const L = this.lead || (this.lead = { x: 0, y: 0 }), il = Math.hypot(inp.x, inp.y), e = snap ? 1 : Math.min(1, k * 0.35);
+    if (il > 0.05) { L.x += (inp.x / il * vw * 0.12 - L.x) * e; L.y += (inp.y / il * vh * 0.08 - L.y) * e; }   // standing still keeps the last look ahead
+    const f = this.focus, tx = f ? f.x : p.x + L.x, ty = f ? f.y : p.y - 16 + L.y;   // the walker stands a little below the middle: the top row is taller than the message band is often there   // a close-up scene (or the opening look at the first marker) holds the camera
     if (f && f.snap && !f.done) { f.done = true; snap = true; }
     this.camPos.x += (tx - this.camPos.x) * (snap ? 1 : k); this.camPos.y += (ty - this.camPos.y) * (snap ? 1 : k);
-    const vw = cam.width / cam.zoom / 2, vh = cam.height / cam.zoom / 2, W = this.world.W, H = this.world.H;
     this.camPos.x = Math.max(vw, Math.min(W - vw, this.camPos.x)); this.camPos.y = Math.max(vh, Math.min(H - vh, this.camPos.y));
     cam.centerOn(this.camPos.x, this.camPos.y);
+  }
+  // Where the walker is on screen, in CSS pixels: { l, t, r, b } (the body and the little arrow over the head). The screen keeps
+  // every message, chip and prompt clear of this box (questhud.js), and the scripted player measures it.
+  playerBox() {
+    const cam = this.cameras.main, k = this.game.scale.zoom || 1, z = cam.zoom * k, p = this.player, sx = (p.x - this.camPos.x) * z + cam.width * k / 2, sy = (p.y - this.camPos.y) * z + cam.height * k / 2;
+    return { l: sx - 11 * z, t: sy - 36 * z, r: sx + 11 * z, b: sy + 2 * z, x: sx, y: sy, z };   // the sprite is 22 by 30 world pixels, feet at the bottom; the arrow floats 6 above
   }
 
   interact() {
@@ -226,7 +236,7 @@ export class WorldScene extends Phaser.Scene {
     else if (h.type === 'stamp') this.ui.stamped(h);                                   // the strip (or, for a side order, the old bingo stamp)
     else if (h.type === 'win') this.ui.showWin(h, () => this.endDay());                // send the postcard now, or keep eating
     else if (h.type === 'health') { this.whyKey = h.why; this.ui.health(h); if (h.change < 0) this.ui.teach('health'); if (h.why === 'knock' && h.change < 0) { this.cameras.main.shake(160, 0.007); this.ui.signal({ type: 'sfx', sfx: 'bump' }); this.burst('star', this.player.x, this.player.y - 20, 4, 40); } else if (h.change >= 5) this.burst('heart', this.player.x, this.player.y - 20, 3, 30); }
-    else if (h.type === 'score') this.ui.scored(h.change, this.whyKey);                // the number moves: the change floats up beside it
+    else if (h.type === 'score') this.ui.scored(h.change, this.whyKey || (h.change < 0 ? this.drainWhy : 'shade'));   // the number moves: the change floats beside it with its reason. A point lost with no news of its own is the bar's share of the score: the sun, or thirst (version 7)
     else if (h.type === 'warning') { if (!(this.hitLineAt && this.time.now - this.hitLineAt < 6000)) this.ui.toast(h.text, null, true); this.ui.signal({ type: 'sfx', sfx: h.sfx || 'beep' }); this.quest.horn(); }   // a horn just after a hit beeps but keeps the hit's line up   // the horn's line: always before a hit can count. After a dash the walker stops in the road: back, or on?
     else if (h.type === 'hit') { this.whyKey = 'hit'; this.vehicleHit(h); }
     else if (h.type === 'five' || h.type === 'late') { this.whyKey = h.type; this.ui.toast(h.text); this.ui.signal({ type: 'sfx', sfx: h.type === 'five' ? 'star' : 'uhoh' }); }
@@ -279,7 +289,7 @@ export class WorldScene extends Phaser.Scene {
       waiting: !!this.quest.act, kerbHeld: !!(this.quest.walk && this.quest.walk.wait === 'gap'), walkingAcross: !!(this.quest.walk && this.quest.walk.active && this.quest.walk.crossing),   // Wait pressed and the game is holding you at the kerb: never a cost (v6 review)
         // a prompt is waiting for you (Cross, Wait, Walk on, Go in): standing there does not drain, for a while (the rules' PROMPT_HOLD_SECONDS)
       atMainRoadKerb: this.kerbTest ? (this.kerbFlip = !this.kerbFlip) : this.quest.router.atMainKerb(p.x, p.y) };   // at the kerb of a main road, about to cross: the rules react to arriving (kerbTest: a debug switch for the scripted checks)
-    this.lastFacts = facts; veh.near = false; veh.hit = false;
+    this.lastFacts = facts; veh.near = false; veh.hit = false; this.drainWhy = facts.inSun ? 'sun' : 'thirst';
     const r = api.tick(a.t, facts); a.t = 0; a.moved = 0;
     this.whyKey = ''; for (const h of (r && r.happenings) || []) this.handle(h);
     this.applyView(api.view());

@@ -306,29 +306,29 @@ export class Quest {
     if (at && this.sel === at.id && wk && !wk.active) { this.route = null; }
     // off the line: the line stays drawn, and a small button offers the way back. No arrow nags
     const n = this.nearLine(); this.off = !!n && n.d > OFF_LINE && !(wk && wk.active) && v.phase === 'playing' && !(v.quest && v.quest.outcome === 'won');
-    sc.ui.quest.setBack(this.off && this.sel !== 'route-line');
     this.draw(dt);
   }
   frame() {
     const sc = this.sc, cam = sc.cameras.main, k = sc.game.scale.zoom || 1, z = cam.zoom * k, cx = sc.camPos.x, cy = sc.camPos.y, hw = cam.width * k / 2, hh = cam.height * k / 2;
     const n = this.nearest, sel = this.sel && this.byId.get(this.sel), tgt = sel && !sel.hidden ? sel : (n && n.t);
+    // The one pointer (version 7): the way to the next stop and how far ("Nai Ek Roll Noodle · 2 min"); off the route, the way
+    // back to it. A tap walks the leg. It points along the walk itself (about 110 world pixels ahead on the line), not through walls.
     let pointer = null;
-    if (tgt && !sc.paused) {   // off the line too: the arrow still leads on (v6 review), beside "Back to the route"
+    if (!sc.paused && this.off && this.sel !== 'route-line') { const nl = this.nearLine(), mins = nl ? api.minutesFor(sc.facts.metres(nl.d * 1.3), sc.facts.metres(sc.walkSpeed())) : 0;
+      if (nl) pointer = { id: 'route-line', back: true, text: 'Back to the route', sub: Math.max(1, Math.round(mins)) + ' min', aim: [nl.x, nl.y] }; }
+    else if (tgt && !sc.paused) {
       const mins = sel === tgt ? tgt.minutes : n.minutes, minTxt = mins ? Math.max(1, Math.round(mins)) + ' min' : '', h = this.hint;
-      if (h && n && n.t === tgt) pointer = { id: tgt.id, gold: !h.wait, shut: h.wait, text: 'Next: ' + h.short, sub: [tgt.name, h.wait ? h.word : '', minTxt, sel === tgt ? '' : 'tap to walk'].filter(Boolean).join(' · ') };
-      else { const oa = tgt.opensAt != null ? Math.ceil(tgt.opensAt) : null, shut = tgt.kind === 'closed' && oa != null ? 'opens ' + String(Math.floor(oa / 60)).padStart(2, '0') + ':' + String(oa % 60).padStart(2, '0') : '';
-        pointer = { id: tgt.id, gold: tgt.kind === 'quest', shut: !!shut, text: tgt.name, sub: [shut, minTxt, tgt.tag].filter(Boolean).join(' · ') }; }
+      const oa = tgt.opensAt != null ? Math.ceil(tgt.opensAt) : null, shut = tgt.kind === 'closed' && oa != null ? 'opens ' + String(Math.floor(oa / 60)).padStart(2, '0') + ':' + String(oa % 60).padStart(2, '0') : '';
+      const word = h && n && n.t === tgt ? (h.wait ? h.word : '') : shut;
+      pointer = { id: tgt.id, text: tgt.name, sub: [word, minTxt].filter(Boolean).join(' · '), aim: this.aimAhead(tgt) };
     }
-    sc.ui.quest.frame((x, y) => [(x - cx) * z + hw, (y - cy) * z + hh], hw * 2, hh * 2, pointer, sc.ui.mapOpen() || sc.paused, [sc.player.x, sc.player.y]);
+    sc.ui.quest.frame((x, y) => [(x - cx) * z + hw, (y - cy) * z + hh], hw * 2, hh * 2, pointer, sc.ui.mapOpen() || sc.paused, sc.playerBox());
   }
-  ahead() { // screen points a pop-up line must keep clear of: the way ahead (the walk being walked, else the leg to the next stop) and the next stop's sign
-    const L = this.line, p = this.sc.player, out = []; if (!L) return out;
-    let pts = null, from = 0; if (this.route) { pts = this.route.pts; from = this.route.i; }
-    else if (this.nearest) { const leg = this.legTo(this.nearest.t); if (leg) { pts = leg.pts; from = leg.from; } }
-    if (pts) for (let k = from; k < Math.min(pts.length, from + 90); k += 3) out.push(this.screenOf(pts[k][0], pts[k][1]));
-    const n = this.nearest && this.nearest.t; if (n) { const [x, y] = this.screenOf(n.x, n.y - (n.h || 26)); for (let d = 0; d <= 75; d += 15) for (const dx of [-50, 0, 50]) out.push([x + dx, y - d]); }
-    const ar = typeof document !== 'undefined' && document.querySelector('.edge'); if (ar && ar.style.display !== 'none') { const q = ar.getBoundingClientRect(); for (const fx of [0, 0.5, 1]) for (const fy of [0, 1]) out.push([q.left + q.width * fx, q.top + q.height * fy]); }
-    void p; return out;
+  aimAhead(t) { // a point on the way to t, about 110 world pixels ahead along the walk; the door itself when it is nearer than that or you are off the line
+    let pts = null, from = 0; if (this.route && this.sel === t.id) { pts = this.route.pts; from = this.route.i; } else { const leg = this.legTo(t); if (leg) { pts = leg.pts; from = leg.from; } }
+    if (!pts) return [t.x, t.y - 14];
+    let d = 0; for (let k = from + 1; k < pts.length; k++) { d += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); if (d >= 110) return [pts[k][0], pts[k][1] - 14]; }
+    return [t.x, t.y - 14];
   }
   screenOf(x, y) { const sc = this.sc, cam = sc.cameras.main, k = sc.game.scale.zoom || 1, z = cam.zoom * k; return [(x - sc.camPos.x) * z + cam.width * k / 2, (y - sc.camPos.y) * z + cam.height * k / 2]; }
 
@@ -346,9 +346,9 @@ export class Quest {
     if (this.sel && t.id && t.id !== this.sel) this.clear();                        // you stopped somewhere else on the way: that walk is over
     this.show(sv, t.x, t.y - 12); return true;
   }
-  show(sv, x, y) { // also called when the rules open a scene themselves (the kerb, the step)
+  show(sv, x, y) { // also called when the rules open a scene themselves (the kerb, the step). Version 7: the street is already close up and the panel covers it, so the camera stays where it is (the walker never jumps under the top row when the panel shuts)
     const sc = this.sc; this.toPavement(); this.stepBackTo = null; if (this.walk) { this.walk.active = false; }
-    this.inScene = sv; sc.focus = { x, y }; sc.zoomK = 1.5; sc.ui.signal({ type: 'sfx', sfx: 'card' });
+    this.inScene = sv; sc.ui.signal({ type: 'sfx', sfx: 'card' });
     sc.ui.showScene(sv, this.screenOf(x, y));
   }
   closed(r) {

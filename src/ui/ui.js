@@ -1,5 +1,5 @@
-// Everything the player reads or presses: HUD, toasts, the floating stick, the event card, the place card,
-// the title, the bingo card and the map. DOM over the game canvas, so text is crisp and buttons are real buttons.
+// Everything the player reads or presses (version 7, phone first): one slim top row, the message band along the bottom edge,
+// the floating stick, the cards, the title and the map. DOM over the game canvas, so text is crisp and buttons are real buttons.
 // Data shapes follow src/logic/API.md; nothing in here knows the rules.
 import { INK, CORAL, GOLD, hex } from '../world/pix.js';
 import { CLS } from '../world/raster.js';
@@ -7,7 +7,7 @@ import { portrait } from './portraits.js';
 import { createQuestHud, nearestPin } from './questhud.js';
 import { buildScene } from './scenepanel.js';
 import { iconCanvas } from './end/icons.js';
-import { scoreFloat, detourLabel } from './strip.js';
+import { scoreFloat, detourLabel, flavourOk, priceOfPurse } from './strip.js';
 
 // Links go to her own article pages and nowhere else. The same strict test as the end screen and src/logic/links.js
 // (it used to pass a second domain and anything after a question mark).
@@ -18,73 +18,72 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const link = (url, text) => safeLink(url) ? ` <a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : '';
 
 export function createUI(root, stage, h) { // h = handlers from main.js
-  let view = null, street = '', streetT = 0, mute = false, open = null, mapOn = false, indoors = false, toastT = 0;
-  const hud = el('div', 'hud'), right = el('div', 'hud-r'), streetC = el('div', 'pill street'), toast = el('div', 'toast'), stickEl = el('div', 'stick', '<i></i>');
-  const veil = el('div', 'veil'), mapBox = el('div', 'mapbox'), fade = el('div', 'fade'), stamp = el('div', 'bingo-stamp');
+  let view = null, mute = false, open = null, mapOn = false, indoors = false, toastT = 0, topB = 0, topAt = -1e9;
+  // One slim top row (version 7): the mission chip on the left, the time, the score and a short health bar in the middle, Map
+  // and sound on the right. Nothing else lives at the top. Messages have one place: the band along the bottom edge.
+  const top = el('div', 'top'), nums = el('div', 'nums'), tbtns = el('div', 'tbtns'), band = el('div', 'band'), bandText = el('span'), bandOk = el('button', 'band-ok', 'OK'), stickEl = el('div', 'stick', '<i></i>');
+  const veil = el('div', 'veil'), mapBox = el('div', 'mapbox'), fade = el('div', 'fade');
   const rotate = el('div', 'rotate', '<b>Turn your phone sideways to play.</b><small>If nothing happens, switch off rotation lock.</small>');
-  // A quiet screen: the clock, the score out of 100 and one health bar. Nothing else lives on the street (route loop, step B).
-  hud.innerHTML = `<div class="pill clock"><i class="sun"></i><b data-k="clock">15:30</b><em class="late" data-k="late"></em></div>
-    <div class="pill score" aria-label="Score"><b data-k="score" class="num">10</b><small>/ <span data-k="of" class="num">100</span></small><i class="sc-float" data-k="float"></i></div>
-    <div class="pill health"><span data-k="hname">${esc(h.healthName ? h.healthName() : 'Health')}</span><div class="hbar"><i data-k="hbar"></i></div><i class="hline" data-k="hline"></i></div>`;
-  const K = {}; hud.querySelectorAll('[data-k]').forEach((e) => { K[e.dataset.k] = e; });
-  const btns = [['map', 'Map'], ['mute', '\u266a']].map(([k, html]) => { const b = el('button', 'pill rbtn rbtn-' + k, html); b.setAttribute('aria-label', k); b.addEventListener('click', (e) => { e.stopPropagation(); b.blur(); if (k === 'map') api.toggleMap(); else { mute = !mute; b.classList.toggle('off', mute); h.signal({ type: 'mute', on: mute }); } }); right.append(b); return b; });
-  root.append(mapBox, hud, right, streetC, toast, stickEl, stamp, veil, fade, rotate);
-  const teachSlot = () => root.insertBefore(teachBox, stickEl);
+  band.setAttribute('role', 'status'); bandOk.type = 'button'; band.append(bandText, bandOk);
+  const hName = esc(h.healthName ? h.healthName() : 'Health');
+  nums.innerHTML = `<span class="n n-clock"><i class="sun"></i><b data-k="clock">15:30</b></span>
+    <span class="n n-score" aria-label="Score"><b data-k="score" class="num">10</b><small>/<span data-k="of">100</span></small><i class="n-float" data-k="float"></i></span>
+    <span class="n n-health" aria-label="${hName}" title="${hName}"><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.500C5 15.500 2 12 2 7.800 2 4.800 4.300 2.500 7.200 2.500c1.900 0 3.700 1 4.800 2.700 1.100-1.700 2.900-2.700 4.800-2.700 2.900 0 5.200 2.300 5.200 5.300 0 4.200-3 7.700-10 12.700z"/></svg><span class="hbar"><i data-k="hbar"></i></span><em class="hlow">Low</em><i class="n-float" data-k="hfloat"></i></span>`;
+  const K = {}; nums.querySelectorAll('[data-k]').forEach((e) => { K[e.dataset.k] = e; });
+  const nHealth = nums.querySelector('.n-health'), nScore = nums.querySelector('.n-score');
+  const btns = [['map', 'Map'], ['mute', '♪']].map(([k, html]) => { const b = el('button', 'tbtn tbtn-' + k, `<span>${html}</span>`); b.type = 'button'; b.setAttribute('aria-label', k); b.addEventListener('click', (e) => { e.stopPropagation(); b.blur(); pressed(); if (k === 'map') api.toggleMap(); else { mute = !mute; b.classList.toggle('off', mute); h.signal({ type: 'mute', on: mute }); } }); tbtns.append(b); return b; });
+  root.append(mapBox, top, band, stickEl, veil, fade, rotate);
   const clockOf = (m) => (m == null ? '' : String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.floor(m % 60)).padStart(2, '0'));
-  // the quest strip, hearts, markers, edge arrow and the prompt (questhud.js). The strip sits first, top left: it is the point of the day.
+  // the mission chip and its itinerary, the markers, the one pointer and the prompt (questhud.js).
   // A tap on the street itself (stop the walk, or the prompt's action) is not taken within the settle time of a button press
-  // on the street (a marker, the arrow, the strip, the prompt, Dash): a double tap on "Walk on" must not stop the walk it started.
+  // on the street (a marker, the pointer, the chip, the prompt, Dash): a double tap on "Walk on" must not stop the walk it started.
   let streetBtnAt = -1e9; const pressed = () => { streetBtnAt = performance.now(); };
-  const qh = createQuestHud(root, { el, esc, clock: clockOf, onGo: (id) => { pressed(); if (!open) h.goTo(id); }, onPrompt: () => { pressed(); h.interact(); }, onAlt: () => { pressed(); if (h.dash) h.dash(); }, onBack: () => { pressed(); if (!open) h.goTo('route-line'); }, onTry: pressed, avoid: () => [right, hud, ...(teachOn ? [teachBox] : [])], yieldTo: () => streetC, floor: () => (toast.classList.contains('on') ? toast.getBoundingClientRect().top : null) });
-  const later = [];   // things that wait until nothing covers the street (a stamp on the strip, the quest-done card, the end)
+  const qh = createQuestHud(root, { el, esc, clock: clockOf, topRow: () => top, money: () => (view ? view.money : null), onGo: (id) => { pressed(); if (!open) h.goTo(id); }, onPrompt: () => { pressed(); h.interact(); }, onAlt: () => { pressed(); if (h.dash) h.dash(); }, onTry: pressed,
+    onPromptChange: (on) => { if (on && lineOn && lineKind === 'flavour') lineDone(); } });   // a flavour line never stays while a prompt is up
+  top.append(qh.chip, nums, tbtns);
+  const later = [];   // things that wait until nothing covers the street (a tick on the chip, the quest-done card, the end)
   const flush = () => { while (later.length && !open) later.shift()(); };
   const after = (fn) => { later.push(fn); flush(); };
 
-  // ---------- HUD (frame C: rounded white pills) ----------
-  let lastKey = '', lastFilled = null;
+  // ---------- the top row ----------
+  let lastKey = '';
   const bump = (e) => { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); };
-  function setView(v, extra) {
+  function setView(v) {
     view = v; qh.setView(v);
     const sc = v.score || { total: v.memories || 0, of: 100 }, late = !!v.late && !(v.quest && v.quest.outcome === 'won');
     const key = [v.clock, sc.total, v.health, v.healthLow, late, v.minute >= 17 * 60 + 50].join('|');
     if (key !== lastKey) {
-      lastKey = key; K.clock.textContent = v.clock; hud.querySelector('.sun').classList.toggle('moon', v.minute >= 17 * 60 + 50);
-      K.late.textContent = late ? 'Supper at risk' : ''; K.late.classList.toggle('on', late);
+      lastKey = key; K.clock.textContent = v.clock; nums.querySelector('.sun').classList.toggle('moon', v.minute >= 17 * 60 + 50);
+      nums.classList.toggle('late', late);                                                                   // the clock turns red; the words are in the itinerary
       if (shown === null) { shown = sc.total; K.score.textContent = sc.total; }
       K.of.textContent = sc.of || 100;
       K.hbar.style.width = Math.max(0, Math.min(100, v.health == null ? 100 : v.health)) + '%';                // a plain bar, no number: the rules round it
-      K.hbar.closest('.pill').classList.toggle('low', !!v.healthLow);
+      nHealth.classList.toggle('low', !!v.healthLow);
     }
     if (shown !== null && sc.total !== shown && !open && !later.length) floatNow();   // a change nobody announced still floats: the number never moves without its float
     btns[0].classList.toggle('active', mapOn);
-    const name = extra && extra.street;
-    if (name && name !== street) { street = name; streetC.innerHTML = `<span>Chinatown</span> ${esc(name)}`; streetC.classList.add('on'); clearTimeout(streetT); streetT = setTimeout(() => streetC.classList.remove('on'), 2800); }
+    // Low health is impossible to miss (version 7): the bar pulses red with "Low" beside it, and the rules' own line (shade,
+    // water or a seat) comes back in the band every LOW_AGAIN_MS while the bar is still low and nothing else is being said.
+    if (v.healthLow && lowText && !open && !lineOn && !teachOn && !mapOn && v.phase === 'playing' && performance.now() - lowAt > LOW_AGAIN_MS) { lowAt = performance.now(); putLine(lowText, 5000, 'low'); }
   }
 
-  // ---------- toast ----------
-  // a line that arrives while a card or a close-up is up waits, and is shown in full when the panel shuts
-  // One pop-up line on screen at a time (stranger test): the rules' lines, the bar's lines and the teach box share it. A line
-  // that comes while another is up waits its turn (and is dropped if it has gone stale); an urgent one (the horn, a hit)
-  // takes the place at once.
-  const lines = []; let lineOn = false;
-  function showToast(text, hold, urgent) { if (!text) return; if (open && open !== 'title') { after(() => showToast(text, hold, urgent)); return; }
-    if ((lineOn || teachOn) && !urgent) { if (toast.textContent !== text && !lines.some((l) => l.text === text)) lines.push({ text, hold, at: performance.now() }); return; }
+  // ---------- the message band ----------
+  // One message at a time, in one fixed band along the bottom edge: one line where it fits, two at most in smaller type. It
+  // never sits on the play area: the walker, the prompt and the pointer are all above it (ui.css). A line that arrives while a
+  // card or a close-up is up waits, and is shown when the panel shuts; one that comes while another is up waits its turn (and
+  // is dropped if it has gone stale); an urgent one (the horn, a hit, low health) takes the place at once.
+  // Flavour lines (the sun on your neck) are rarer: once each per day, never with a prompt up, never two within 8 seconds.
+  const lines = [], said = new Set(), LOW_AGAIN_MS = 14000; let lineOn = false, lineKind = '', flavourAt = -1e9, lowText = '', lowAt = 0;
+  function showToast(text, hold, urgent, kind) { if (!text) return;
+    if (kind === 'flavour') { const now = performance.now(); if (open || !flavourOk(text, { said, lastAt: flavourAt, now, prompt: qh.promptOn(), busy: lineOn || teachOn || lines.length > 0 })) return; said.add(text); flavourAt = now; }
+    if (open && open !== 'title') { after(() => showToast(text, hold, urgent, kind)); return; }
+    if ((lineOn || teachOn) && !urgent) { if (bandText.textContent !== text && !lines.some((l) => l.text === text)) lines.push({ text, hold, kind, at: performance.now() }); return; }
     if (urgent && teachOn) hideTeach(true);
-    putLine(text, hold); }
-  function putLine(text, hold) { toast.textContent = text; toast.classList.add('on'); lineOn = true; placeLine(); clearTimeout(toastT); toastT = setTimeout(lineDone, hold || Math.min(6000, 1800 + text.length * 45)); }
-  function lineDone() { toast.classList.remove('on'); lineOn = false; clearTimeout(toastT); toastT = setTimeout(nextLine, 300); }
-  function nextLine() { if (lineOn || teachOn || (open && open !== 'title')) return; while (lines.length && performance.now() - lines[0].at > 15000) lines.shift(); const l = lines.shift(); if (l) putLine(l.text, l.hold); }
-  // Clear of the route ahead and the next stop's sign: the line sits at the foot of the screen, or under the top row when
-  // what lies ahead is down there (the world says where, h.lineAvoid: [x, y] screen points of the way ahead and the sign).
-  function placeLine() {
-    if (!lineOn) return; const pts = h.lineAvoid ? h.lineAvoid() : []; toast.classList.remove('up');
-    if (!pts.length) return;
-    const r = toast.getBoundingClientRect(), hit = (b) => pts.some(([x, y]) => x > b.left - 8 && x < b.right + 8 && y > b.top - 8 && y < b.bottom + 8);
-    if (!hit(r)) return;
-    let top = 0; for (const n of [hud, right, qh.back]) { const q = n.getBoundingClientRect(); if (q.width && q.right > innerWidth * 0.5) top = Math.max(top, q.bottom); }
-    toast.style.setProperty('--upt', Math.round(top + 8) + 'px'); toast.classList.add('up');
-    if (hit(toast.getBoundingClientRect())) toast.classList.remove('up');   // ahead is up there too: the foot of the screen, as before
-  }
+    putLine(text, hold, kind || (urgent ? 'urgent' : '')); }
+  function putLine(text, hold, kind) { lineKind = kind || ''; setBand(text, lineKind); lineOn = true; clearTimeout(toastT); toastT = setTimeout(lineDone, hold || Math.min(6000, 1800 + text.length * 45)); }
+  function setBand(text, kind) { bandText.textContent = text; band.className = 'band on' + (kind ? ' k-' + kind : ''); if (bandText.offsetHeight > 26) band.classList.add('two'); }   // more than one line: smaller type, two lines at most
+  function lineDone() { band.classList.remove('on'); lineOn = false; clearTimeout(toastT); toastT = setTimeout(nextLine, 300); }
+  function nextLine() { if (lineOn || teachOn || (open && open !== 'title')) return; while (lines.length && performance.now() - lines[0].at > 15000) lines.shift(); const l = lines.shift(); if (l) putLine(l.text, l.hold, l.kind); }
 
   // ---------- cards ----------
   // The settle rule (v6 review): no button in a panel, card or the map takes a tap until the panel has finished appearing
@@ -93,7 +92,7 @@ export function createUI(root, stage, h) { // h = handlers from main.js
   const SETTLE = 400; let armed = 0;
   const arm = (appear) => { armed = performance.now() + (appear || 0) + SETTLE; };
   const unhook = () => { for (const n of veil.children) if (n._dispose) n._dispose(); };
-  function show(node, kind) { hideTeach(); unhook(); veil.replaceChildren(node); veil.classList.add('on'); open = kind; arm(kind === 'scene' ? 320 : 0); if (kind !== 'title' && lineOn) { const t = toast.textContent; toast.classList.remove('on'); lineOn = false; clearTimeout(toastT); after(() => showToast(t)); } if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+  function show(node, kind) { hideTeach(); unhook(); veil.replaceChildren(node); veil.classList.add('on'); open = kind; arm(kind === 'scene' ? 320 : 0); if (kind !== 'title' && lineOn) { const t = bandText.textContent, lk = lineKind; band.classList.remove('on'); lineOn = false; clearTimeout(toastT); if (lk !== 'flavour') after(() => showToast(t, null, false, lk)); } if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
   function close() { unhook(); veil.classList.remove('on', 'scene'); veil.replaceChildren(); open = null; indoors = false; flush(); nextLine(); }
   // ---------- the close-up scene (scenepanel.js) ----------
   function showScene(sv, origin) {
@@ -103,11 +102,10 @@ export function createUI(root, stage, h) { // h = handlers from main.js
       choose: (i, o) => { const r = h.sceneChoose(i, o); if (r && r.score) sum += r.score; return r; }, scene: () => h.sceneNow(), view: () => view, signal: (x) => h.signal(x), close: (r) => { close(); if (sum) scored(sum, sv.name); h.sceneClosed(r); } });   // the float first, with its reason
     panel.node._dispose = panel.dispose; show(panel.node, 'scene'); veil.classList.add('scene');
   }
-  // A square was stamped. A quest box lands on the strip once the street is in view again; a side order gets the old bingo stamp.
+  // A stop was ticked: the chip jumps and the band says so, once the street is in view again (no stamp over the walker).
   function stamped(hp) {
-    if (!hp.quest) return;                                                            // the bingo card is off this screen: only the walk's three stops are stamped
-    after(() => { qh.stampBox(hp.square); h.signal({ type: 'sfx', sfx: 'star' }); stamp.innerHTML = `<b>\u2713 ${esc(hp.short || '')}</b><span>${hp.done} of ${hp.of}</span>`;
-      stamp.classList.add('gold'); stamp.classList.remove('go'); void stamp.offsetWidth; stamp.classList.add('go'); });
+    if (!hp.quest) return;                                                            // only the walk's three stops are ticked on this screen
+    after(() => { qh.stampBox(hp.square); h.signal({ type: 'sfx', sfx: 'star' }); showToast(`✓ ${hp.short || ''} · ${hp.done} of ${hp.of}`, 3200, false, 'tick'); });
   }
   // ---------- the score and the bar: what moved them, at the moment it happens ----------
   // The reasons are the screen's own few words (listed in FLAGGED.md for Naya); the numbers are the rules'.
@@ -121,32 +119,31 @@ export function createUI(root, stage, h) { // h = handlers from main.js
   function scored(change, w) { // "+5 \u00b7 hot bowl" floating up into the score
     if (!change) return; const reason = WHY[w] !== undefined ? WHY[w] : (w || ''); after(() => { why = reason; whyAt = performance.now(); floatNow(); });
   }
+  const nfloat = (e, text, up) => { e.textContent = text; e.className = 'n-float ' + (up ? 'up' : 'down'); void e.offsetWidth; e.classList.add('go'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('go'), 2400); };
   function floatNow() {
     const sc = (view && view.score) || null; if (!sc || shown === null) return; const change = sc.total - shown; if (!change) return;
     const reason = why !== null && performance.now() - whyAt < 1000 ? why : ''; why = null;
-    shown = sc.total; K.score.textContent = sc.total; bump(K.score.closest('.pill'));
-    K.float.textContent = scoreFloat(change, reason); K.float.className = 'sc-float ' + (change > 0 ? 'up' : 'down'); void K.float.offsetWidth; K.float.classList.add('go'); clearTimeout(floatT); floatT = setTimeout(() => K.float.classList.remove('go'), 2200);
+    shown = sc.total; K.score.textContent = sc.total; bump(nScore);
+    nfloat(K.float, scoreFloat(change, reason), change > 0);   // small, just under its number in the top row
   }
-  function health(hp) { // the rules' small line for what moved the bar, shown by the bar (the bar itself follows view().health)
-    const pill = K.hbar.closest('.pill'); pill.classList.remove('knock', 'heal'); void pill.offsetWidth; pill.classList.add(hp.change < 0 ? 'knock' : 'heal');
+  function health(hp) { // what moved the bar: the change floats small under the bar; the rules' line for it goes to the band
+    nHealth.classList.remove('knock', 'heal'); void nHealth.offsetWidth; nHealth.classList.add(hp.change < 0 ? 'knock' : 'heal');
+    if (hp.change) nfloat(K.hfloat, scoreFloat(hp.change, WHY[hp.why] !== undefined ? WHY[hp.why] : ''), hp.change > 0);
     if (!hp.text) return;
-    showToast(hp.text, Math.min(7000, 2600 + hp.text.length * 50));   // the one pop-up line (stranger test: by the bar it overlapped the score's float)
+    if (hp.low) { lowText = hp.text; lowAt = performance.now(); showToast(hp.text, 7000, true, 'low'); return; }   // low health: at once, in red, and again while it lasts (setView)
+    showToast(hp.text, Math.min(7000, 2600 + hp.text.length * 50), false, FLAVOUR[hp.why] ? 'flavour' : '');
   }
+  const FLAVOUR = { sun: 1, standing: 1, thirst: 1, shade: 1 };   // the street's own small talk: rare (see the band)
   // The three teach-in-play lines and the risky one (game.guide.teach): each shown once, when it first matters.
   const taught = new Set();
   function teachLine(key) { if (taught.has(key)) return null; const g = h.guide ? h.guide() : null, t = g && g.teach && g.teach[key]; if (!t) return null; taught.add(key); return t; }
-  // On the street a teach line is a small box under the top row on the right, clear of the walker (the middle) and the prompt
-  // (the bottom). While it is up the clock and the bar wait (the world passes paused), a tap on it puts it away, and it goes on
-  // its own after TEACH_MS. Moving by hand also puts it away: you have read it.
+  // On the street a teach line uses the band too (gold, with OK). While it is up the clock and the bar wait (the world passes
+  // paused), a tap anywhere puts it away, and it goes on its own after TEACH_MS. Moving by hand also puts it away: you have read it.
   const TEACH_MS = 9000; let teachOn = false, teachT = 0, teachKey = null;
-  const teachBox = el('div', 'teach'); teachBox.setAttribute('role', 'status');
-  const teachText = el('span'), teachX = el('button', 'teach-x', '\u00d7'); teachX.setAttribute('aria-label', 'Close'); teachBox.append(teachText, teachX);
-  const hideTeach = (quiet) => { if (!teachOn) return; teachOn = false; clearTimeout(teachT); teachBox.classList.remove('on'); if (!quiet) setTimeout(nextLine, 200); };
-  teachBox.addEventListener('pointerdown', (e) => { e.stopPropagation(); e.preventDefault(); hideTeach(); });
-  teachBox.addEventListener('touchstart', (e) => { e.stopPropagation(); }, { passive: true });
-  function placeTeach() { let top = 0; for (const n of [hud, right, streetC, qh.strip, qh.back]) { if (!n) continue; const r = n.getBoundingClientRect(); if (r.width && r.right > innerWidth * 0.5 && (n !== streetC || streetC.classList.contains('on'))) top = Math.max(top, r.bottom); } teachBox.style.top = Math.round(top + 8) + 'px'; }
-  function teach(key) { const t = teachLine(key); if (!t) return; if (lineOn) { toast.classList.remove('on'); lineOn = false; clearTimeout(toastT); }   // one pop-up at a time: the teach box takes the place
-    teachKey = key; teachText.textContent = t; placeTeach(); teachBox.classList.add('on'); teachOn = true; clearTimeout(teachT); teachT = setTimeout(hideTeach, TEACH_MS); }
+  const hideTeach = (quiet) => { if (!teachOn) return; teachOn = false; clearTimeout(teachT); band.classList.remove('on'); if (!quiet) setTimeout(nextLine, 200); };
+  band.addEventListener('pointerdown', (e) => { if (!teachOn) return; e.stopPropagation(); e.preventDefault(); pressed(); hideTeach(); });
+  function teach(key) { const t = teachLine(key); if (!t) return; if (lineOn) { lineOn = false; clearTimeout(toastT); }   // one message at a time: the teach line takes the band
+    teachKey = key; setBand(t, 'teach'); teachOn = true; clearTimeout(teachT); teachT = setTimeout(hideTeach, TEACH_MS); }
   function fork(d) { showToast('Optional: ' + detourLabel(d) + (d.reachable === true && d.state !== 'soldout' ? ' \u00b7 still reachable' : d.state === 'soldout' ? ' \u00b7 sold out' : d.reachable === false ? ' \u00b7 too late now' : ''), 6000); }   // after stop 2: the side branch and what it is for (the rules' own note)
   // The third box: send the postcard now, or keep eating. The words are the rules' own.
   function showWin(hp, onSend) {
@@ -203,14 +200,14 @@ export function createUI(root, stage, h) { // h = handlers from main.js
       const row = el('div', 'btns');
       for (const d of r.dishes || []) {
         const why = !d.canAfford ? 'Not enough baht' : !d.fits ? (d.fitsShared ? 'Too full: share it' : 'Too full') : d.line;
-        const b = el('button', 'btn dish', `<b>${esc(d.name)}<small>${esc(why || '')}</small></b><i>${d.priceIsReal ? '\u2713 ' : ''}฿${d.price}<small>${esc(d.priceLabel || (d.priceIsReal ? '' : 'game money'))}</small></i>`);   // an invented price must never read as a real one
+        const b = el('button', 'btn dish', `<b>${esc(d.name)}<small>${esc(why || '')}</small></b><i>${d.priceIsReal ? '\u2713 ' : ''}${esc(priceOfPurse(d.price, view ? view.money : null))}</i>`);   // the price beside the purse; the tick is a price from Tereza's guide
         if (!d.canAfford || (!d.fits && !d.fitsShared)) b.disabled = true;
         b.addEventListener('click', (e) => { e.stopPropagation(); if (performance.now() < armed) return; arm(0); const res = h.eat(pl.id, d.id, { share: !d.fits && d.fitsShared }) || {}; h.signal({ type: 'sfx', sfx: res.sfx || (res.ok ? 'eat' : 'nope') });
           body.innerHTML = `<div class="eyebrow">${res.ok ? 'Eaten' : 'Not this time'}</div><h2>${esc(d.name)}</h2><p>${esc(res.text || '')}</p>${fxRow(res.effects)}`;
           carryOn(body, () => { h.fx(res.effects); if (res.card) showCard(res.card); }); });
         row.append(b);
       }
-      const pn = r.priceNote || ((r.dishes || []).some((d) => !d.priceIsReal) ? 'Game prices, not real ones.' : ''); if (pn) body.append(el('p', 'small', esc(pn)));
+      if ((r.dishes || []).some((d) => d.priceIsReal)) body.append(el('p', 'small', '\u2713 price from Tereza\u2019s guide'));
       if (r.hoursNote) body.append(el('p', 'small', esc(r.hoursNote)));
       row.append(button('Not now', 'line', close)); body.append(row); show(c, 'place');
     } else {
@@ -228,7 +225,7 @@ export function createUI(root, stage, h) { // h = handlers from main.js
     const body = el('div', 'body', `<h2>${esc(o.title || '')}</h2><p>${esc(o.text || '')}</p>
       <ol class="open-stops">${r.stops.map((s) => `<li><b>${s.n}</b>${esc(s.short)}</li>`).join('')}</ol>
       <p class="small">${esc(o.score || '')}</p>`);
-    const row = el('div', 'btns'); row.append(button(o.button || 'Show me the walk', 'coral', () => { close(); onStart(); toggleMap(true, null, true); })); body.append(row);
+    const row = el('div', 'btns'); row.append(button(o.button || 'Show me the walk', 'coral', () => { close(); onStart(); introDue = true; toggleMap(true, null, true); })); body.append(row);
     body.append(el('div', 'credit', 'Map data \u00a9 OpenStreetMap contributors. Places and tips from Thailand with Tereza.'));
     c.append(lg, body); show(c, 'title');
   }
@@ -245,78 +242,70 @@ export function createUI(root, stage, h) { // h = handlers from main.js
     }
     x.putImageData(img, 0, 0); return c;
   }
-  // Full screen, opened centred on you, big markers; drag it to see the rest (every pin can be brought clear of the
-  // strip and the caption). Keys still walk you with the map up (unwisely). At a station or a pier, or on a main road, markers offer a hop.
-  let mapInner = null, mapMe = null, mapCap = null, mapSize = [0, 0], mapPins = null, pinSig = null, mapPan = null, mapLine = null, lineSig = null;
+  // Version 7: the map is for orientation. It opens with the whole walk fitted to the screen (the line, the three stops, the
+  // detour), "you are here" large and pulsing, one line of caption, and Close always in view. Nothing to drag, nothing else
+  // pinned. A tap on a stop walks the next leg and shuts the map.
+  let mapInner = null, mapMe = null, mapCap = null, mapPins = null, pinSig = null, mapLine = null, lineSig = null, mapBox2 = null;
   function buildMapDom() {
     const w = h.world(), base = mapCanvas || (mapCanvas = buildMap());
     mapInner = el('div', 'map-inner'); base.className = 'map-base'; mapInner.append(base);
     mapLine = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); mapLine.setAttribute('class', 'map-line'); mapLine.setAttribute('viewBox', `0 0 ${w.W} ${w.H}`); mapLine.setAttribute('preserveAspectRatio', 'none'); mapInner.append(mapLine);
     mapPins = el('div', 'map-pins'); mapInner.append(mapPins);
-    mapMe = el('div', 'me'); mapInner.append(mapMe);
-    let drag = null;   // a finger or a mouse on the map pans it; a press on a pin is the pin's
-    mapInner.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; e.stopPropagation(); drag = { id: e.pointerId, x: e.clientX, y: e.clientY, pan: mapPan ? [...mapPan] : [0, 0] }; try { mapInner.setPointerCapture(e.pointerId); } catch {} });
-    mapInner.addEventListener('pointermove', (e) => { if (!drag || e.pointerId !== drag.id) return; mapPan = [drag.pan[0] + e.clientX - drag.x, drag.pan[1] + e.clientY - drag.y]; drawMap(); });
-    const end = (e) => { if (drag && e.pointerId === drag.id) drag = null; };
-    mapInner.addEventListener('pointerup', end); mapInner.addEventListener('pointercancel', end); mapInner.addEventListener('lostpointercapture', end);
+    mapMe = el('div', 'me', '<b>You are here</b>'); mapInner.append(mapMe);
+    mapInner.addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) e.stopPropagation(); });   // a finger on the map is not the stick
     mapCap = el('div', 'map-cap');
     mapBox.append(mapInner, mapCap, el('div', 'credit', '© OpenStreetMap contributors'));
   }
-  // Pins are rebuilt from what is tappable now: the three stops of the walk (numbered, in order), the detour, and every other place
-  // with a marker (small). Stations and piers are scenery: no pin. The walk itself is a dotted line under the pins.
+  // Pins: the three stops of the walk (numbered, in order) and the detour. The walk itself is a dotted line under them.
   function syncPins() {
     const w = h.world(), L = h.line ? h.line() : null;
-    const sig = h.targets().map((t) => t.id + t.kind + (t.quest ? 'q' : '')).join() + '|' + (L ? L.stops.map((s) => (s.done ? 1 : 0) + (s.next ? 'n' : '')).join('') + (L.goose ? L.goose.state : '') : ''); if (sig === pinSig) return; pinSig = sig;
-    mapPins.replaceChildren();
+    const sig = L ? L.stops.map((s) => (s.done ? 1 : 0) + (s.next ? 'n' : '')).join('') + (L.goose ? L.goose.state : '') : ''; if (sig === pinSig) return; pinSig = sig;
+    mapPins.replaceChildren(); if (!L) return;
     const add = (cls, html, x, y, name, fn) => { const b = el('button', 'pin ' + cls, html); b.style.left = (x / w.W * 100) + '%'; b.style.top = (y / w.H * 100) + '%'; b.setAttribute('aria-label', name); b._go = fn; b.addEventListener('click', (e) => { e.stopPropagation(); if (performance.now() < armed) return; arm(0); (e.detail ? tapPin(e.clientX, e.clientY) || b : b)._go(); }); mapPins.append(b); };   // a key press (detail 0) is the focused pin's
     const go = (id) => () => { toggleMap(false); h.goTo(id); };   // choosing a place puts the map away and sets you walking one leg
-    const route = new Set(L ? [...L.stops.map((s) => s.id), L.goose ? L.goose.id : ''] : []);
-    for (const t of h.targets()) { if (t.icon === 'shop' || route.has(t.id)) continue; add(t.kind === 'quest' ? 'pin-q' : t.kind === 'closed' ? 'pin-c' + (t.quest ? ' q' : '') : 'pin-s', t.kind === 'closed' ? `<small>${esc(clockOf(t.opensAt))}</small>` : '', t.x, t.y, t.name, go(t.id)); }
-    if (L) {
-      if (L.goose) add('pin-det' + (L.goose.state === 'soldout' || L.goose.state === 'eaten' ? ' gone' : ''), `<span class="pin-lb">Optional: ${esc(detourLabel({ ...L.goose, placeId: L.goose.id }))}${L.goose.state === 'soldout' ? ' \u00b7 sold out' : ''}</span>`, L.goose.x, L.goose.y, L.goose.name, go(L.goose.id));
-      for (const s of L.stops) add('pin-stop' + (s.done ? ' done' : '') + (s.next ? ' next' : ''), `${s.done ? '\u2713' : s.n}<span class="pin-lb">${esc(s.short)}</span>`, s.x, s.y, s.name, go(s.id));
-    }
-    if (L && lineSig !== sig) { lineSig = sig; const d = (pts) => pts.map((q, k) => (k ? 'L' : 'M') + Math.round(q[0]) + ' ' + Math.round(q[1])).join('');
+    if (L.goose) add('pin-det' + (L.goose.state === 'soldout' || L.goose.state === 'eaten' ? ' gone' : ''), `<span class="pin-lb">Optional: ${esc(detourLabel({ ...L.goose, placeId: L.goose.id }))}${L.goose.state === 'soldout' ? ' · sold out' : ''}</span>`, L.goose.x, L.goose.y, L.goose.name, go(L.goose.id));
+    for (const s of L.stops) add('pin-stop' + (s.done ? ' done' : '') + (s.next ? ' next' : ''), `${s.done ? '✓' : s.n}<span class="pin-lb">${esc(s.short)}</span>`, s.x, s.y, s.name, go(s.id));
+    if (lineSig !== sig) { lineSig = sig; const d = (pts) => pts.map((q, k) => (k ? 'L' : 'M') + Math.round(q[0]) + ' ' + Math.round(q[1])).join('');
       mapLine.innerHTML = L.detour.map((pts) => `<path class="ml-det" d="${d(pts)}"/>`).join('') + L.legs.map((l) => `<path class="ml-under" d="${d(l.pts)}"/><path class="ml-leg${l.done ? ' done' : ''}" d="${d(l.pts)}"/>`).join('') + `<circle class="ml-start" cx="${L.start[0]}" cy="${L.start[1]}" r="14"/>`; }
+    const xs = [L.start[0]], ys = [L.start[1]]; for (const l of [...L.legs.map((q) => q.pts), ...L.detour]) for (const q of l) { xs.push(q[0]); ys.push(q[1]); } for (const q of [...L.stops, ...(L.goose ? [L.goose] : [])]) { xs.push(q.x); ys.push(q.y); }
+    mapBox2 = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
   }
   // a finger on the map goes to the pin whose centre is nearest it (rings overlap neighbours' dots; see nearestPin)
   function tapPin(x, y) { const ps = [...mapPins.children].map((b) => { const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, b }; }); const hit = nearestPin(ps, x, y, 30); return hit ? hit.b : null; }
   function drawMap() {
-    if (!mapOn || !mapInner) return; syncPins(); const w = h.world(), me = h.player(), vw = innerWidth, vh = innerHeight;
-    const k = Math.max(vh * 1.5 / w.H, Math.min(vw / w.W, vh / w.H)), mw = w.W * k, mh = w.H * k;   // never smaller than one and a half screens tall: markers stay thumb-sized
-    if (mapSize[0] !== mw) { mapSize = [mw, mh]; mapInner.style.width = mw + 'px'; mapInner.style.height = mh + 'px'; }
-    // where it may sit: every edge can come clear of the strip (top left), the buttons and the caption (bottom)
-    const top = Math.round(Math.max(48, qh.strip.getBoundingClientRect().bottom + 6)), bot = Math.round(Math.max(56, vh - mapCap.getBoundingClientRect().top + 6));
-    if (!mapPan) mapPan = [vw / 2 - me.x * k, vh / 2 - me.y * k];
-    const tx = mw <= vw - 16 ? (vw - mw) / 2 : Math.max(vw - mw - 8, Math.min(8, mapPan[0])), ty = mh <= vh - top - bot ? top + (vh - top - bot - mh) / 2 : Math.max(vh - bot - mh, Math.min(top, mapPan[1]));
-    mapPan = [tx, ty];
+    if (!mapOn || !mapInner) return; syncPins(); const w = h.world(), me = h.player(), vw = root.clientWidth || innerWidth, vh = root.clientHeight || innerHeight;
+    const tr = top.getBoundingClientRect(), cr = mapCap.getBoundingClientRect(), areaL = tr.left, areaR = tr.right, areaT = Math.max(tr.bottom, cr.bottom) + 6, areaB = vh - Math.max(6, parseFloat(getComputedStyle(root).getPropertyValue('--sab')) || 0);
+    // the walk and you, with room round them for the pins and their labels (the labels sit to the right of a stop, to the left of the detour)
+    const bb = mapBox2 || [0, 0, w.W, w.H], x0 = Math.min(bb[0], me.x), y0 = Math.min(bb[1], me.y), x1 = Math.max(bb[2], me.x), y1 = Math.max(bb[3], me.y);
+    const padL = 110, padR = Math.min(150, (areaR - areaL) * 0.26), padY = 22;
+    const k = Math.max(0.05, Math.min((areaR - areaL - padL - padR) / Math.max(1, x1 - x0), (areaB - areaT - padY * 2) / Math.max(1, y1 - y0)));
+    mapInner.style.width = (w.W * k) + 'px'; mapInner.style.height = (w.H * k) + 'px';
+    const tx = areaL + padL + (areaR - areaL - padL - padR - (x1 - x0) * k) / 2 - x0 * k, ty = areaT + padY + (areaB - areaT - padY * 2 - (y1 - y0) * k) / 2 - y0 * k;
     mapInner.style.transform = `translate(${Math.round(tx)}px, ${Math.round(ty)}px)`;
     mapMe.style.left = (me.x / w.W * 100) + '%'; mapMe.style.top = (me.y / w.H * 100) + '%';
-    // a pin's label never runs off the screen: one that would leave by the left (the goose's sits left of its pin) goes to the
-    // other side, and back when there is room again (fix pass 2: at 667 by 375 the goose's ran off the left edge)
+    // a pin's label never runs off the screen or under the caption: it goes to the side with room
     for (const lb of mapPins.querySelectorAll('.pin-lb')) { const pin = lb.parentElement, r = pin.getBoundingClientRect(), wl = lb.offsetWidth;
-      const left = pin.classList.contains('pin-det'), flip = left ? r.left - 6 - wl < 6 : r.right + 6 + wl > vw - 6;
-      lb.classList.toggle('flip', flip && (left ? r.right + 6 + wl <= vw - 6 : r.left - 6 - wl >= 6)); }
+      const left = pin.classList.contains('pin-det'), flip = left ? r.left - 6 - wl < areaL : r.right + 6 + wl > areaR;
+      lb.classList.toggle('flip', flip && (left ? r.right + 6 + wl <= areaR : r.left - 6 - wl >= areaL)); }
+    const mr = mapMe.getBoundingClientRect(); mapMe.classList.toggle('flip', mr.left - 110 < areaL);   // "You are here" keeps on the screen too
   }
+  let introDue = false;   // the itinerary opens by itself once, when the first map shuts: straight after the opening
   function toggleMap(force, from, intro) {
     if (open && open !== 'title' && force !== false) return;
-    mapOn = force === undefined ? !mapOn : force; if (mapOn) mapPan = null;
+    mapOn = force === undefined ? !mapOn : force;
     if (mapOn && !mapInner) buildMapDom();
-    if (mapOn) { arm(0); mapCap.classList.toggle('intro', !!intro);   // the instruction is what you see first (stranger test); "Close map" is quiet beside it
-      mapCap.replaceChildren(el('span', '', intro ? '<b>Tap stop 1 to set off.</b> <small>Three stops, in order. The side branch is optional.</small>' : 'You are the coral dot. Tap a stop to walk the next leg. Drag the map to see more.'));
+    if (mapOn) { arm(0); qh.closeItin(); mapCap.classList.toggle('intro', !!intro);   // the instruction is what you see first (stranger test); "Close map" is quiet beside it
+      mapCap.replaceChildren(el('span', '', intro ? '<b>Tap stop 1 to set off.</b>' : 'Tap a stop to walk the next leg.'));
       mapCap.append(button('Close map', 'quiet', () => toggleMap(false))); }
-    mapBox.classList.toggle('on', mapOn); clearInterval(mapTimer); if (mapOn) { pinSig = null; drawMap(); if (intro) fitWalk(); mapTimer = setInterval(drawMap, 120); } if (view) setView(view, {});
-  }
-  function fitWalk() { // the opening look: the middle of the walk in the middle of the screen
-    const L = h.line ? h.line() : null, w = h.world(); if (!L || !mapSize[0]) return; const xs = [L.start[0], ...L.stops.map((s) => s.x)], ys = [L.start[1], ...L.stops.map((s) => s.y)], k = mapSize[0] / w.W;
-    mapPan = [innerWidth / 2 - (Math.min(...xs) + Math.max(...xs)) / 2 * k, innerHeight / 2 - (Math.min(...ys) + Math.max(...ys)) / 2 * k]; drawMap();
+    if (!mapOn && introDue) { introDue = false; qh.openItin(7000); }
+    mapBox.classList.toggle('on', mapOn); clearInterval(mapTimer); if (mapOn) { pinSig = null; drawMap(); mapTimer = setInterval(drawMap, 160); } if (view) setView(view);
   }
 
   // ---------- touch: a floating stick anywhere, a tap to interact ----------
   let st = null;
   const R = 44;
   stage.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button, a, .veil, .end, .quest, .teach')) return; if (open) return;   // the strip's rows are taps of their own (fix pass 2: the stick took the finger, so a row never got its click)
+    if (e.target.closest('button, a, .veil, .end, .itin, .band.k-teach')) return; if (open) return;   // the strip's rows are taps of their own (fix pass 2: the stick took the finger, so a row never got its click)
     if (st) drop();   // a new finger always wins over a touch that may have been lost
     st = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: 0, y: 0, t: performance.now(), far: 0, seen: performance.now() }; try { stage.setPointerCapture(e.pointerId); } catch {}
     h.firstTouch();
@@ -331,18 +320,20 @@ export function createUI(root, stage, h) { // h = handlers from main.js
   });
   const up = (e) => {
     if (!st || e.pointerId !== st.id) return;
-    const tap = st.far < 10 && performance.now() - st.t < 350; st = null; stickEl.style.display = 'none'; if (tap) { if (teachOn) { hideTeach(); return; } if (performance.now() - streetBtnAt < SETTLE) return; h.interact(); }   // with a teach line up, the first tap puts it away (and the walk, held for it, goes on)
+    const tap = st.far < 10 && performance.now() - st.t < 350; st = null; stickEl.style.display = 'none'; if (tap) { if (qh.justShut()) return; if (teachOn) { hideTeach(); return; } if (performance.now() - streetBtnAt < SETTLE) return; h.interact(); }   // the tap that shut the itinerary does nothing else   // with a teach line up, the first tap puts it away (and the walk, held for it, goes on)
   };
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up); stage.addEventListener('lostpointercapture', up);
   const drop = () => { st = null; stickEl.style.display = 'none'; };   // a finger-up that never arrives must not leave the player walking
   addEventListener('blur', drop); addEventListener('pagehide', drop); document.addEventListener('visibilitychange', () => { if (document.hidden) drop(); }); addEventListener('touchcancel', drop, true);
   stage.addEventListener('contextmenu', (e) => e.preventDefault());
+  for (const g of ['gesturestart', 'gesturechange']) document.addEventListener(g, (e) => e.preventDefault(), { passive: false });   // Safari ignores user-scalable=no: a pinch must not zoom the page
 
   const api = {
     setView, toast: showToast, showCard, showVisit, showTitle, toggleMap, showScene, stamped, showWin, loseBeat, after, quest: qh, scored, health, teach, fork,
-    resize() { lastKey = ''; if (view) setView(view, {}); if (teachOn) placeTeach(); },
+    resize() { lastKey = ''; topAt = -1e9; if (view) setView(view); },
+    topEdge() { const n = performance.now(); if (n - topAt > 500) { topAt = n; topB = top.getBoundingClientRect().bottom; } return topB; },   // the top row's bottom edge (CSS px): world labels never draw under it
     stick: () => (st && (st.x || st.y) ? { x: st.x, y: st.y } : null),
-    blocking: () => open, mapOpen: () => mapOn, replaceLine: placeLine, teachKey: () => (teachOn ? teachKey : null), indoors: () => indoors, teaching: () => teachOn, hideTeach,
+    blocking: () => open, mapOpen: () => mapOn, teachKey: () => (teachOn ? teachKey : null), indoors: () => indoors, teaching: () => teachOn, hideTeach,
     onKey(code) { // keys while a card is up: number keys press buttons, Enter or space the obvious one
       if (code === 'KeyM' && open !== 'title') { toggleMap(); return true; }
       if (code === 'Escape' && mapOn) { toggleMap(false); return true; }
@@ -363,7 +354,6 @@ export function createUI(root, stage, h) { // h = handlers from main.js
     muted: () => mute,
     setMuted(on) { mute = !!on; btns[1].classList.toggle('off', mute); },
   };
-  teachSlot();
   addEventListener('keydown', (e) => { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; if (api.onKey(e.code)) e.preventDefault(); });
   return api;
 }

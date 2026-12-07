@@ -6,6 +6,7 @@ import { frontsNear } from './fronts.js';
 import { THAI } from './signs.js';
 import { rng, hash2 } from './pix.js';
 import { bubbleTexture, fasciaTexture, CAT_COLOURS, SIGNSETS } from './sprites.js';
+import { underRow } from '../ui/strip.js';
 
 const TOP = 400000;
 const CAT_NAMES = ['CASH ONLY', 'SMALL NOTES', 'MAEO', 'SIR NAPS', 'GENERAL NOODLE', 'MANGO', 'THE LANDLORD', 'DUMPLING', 'MISS WHISKERS', 'BOSS', 'TOFU', 'CHAIRMAN MEOW', 'STICKY RICE', 'PROFESSOR', 'SOY SAUCE'];
@@ -83,7 +84,8 @@ export class Props {
       const p = sc.player, t = sc.time.now;
       for (const pl of this.places) {
         const d = Math.hypot(pl.door[0] - p.x, pl.door[1] - p.y);
-        pl.label.setVisible(d < 110);
+        let lv = d < 110; if (lv && sc.quest && sc.ui.topEdge) { const [, sy] = sc.quest.screenOf(pl.label.x, pl.label.y - pl.label.displayHeight); if (underRow(sy, sc.ui.topEdge())) lv = false; }   // never under the top row (cold review)
+        pl.label.setVisible(lv);
         if (pl.arrow) pl.arrow.y = pl.arrowY + Math.round(Math.sin(t / 220 + pl.door[0]) * 2);
       }
     } });
