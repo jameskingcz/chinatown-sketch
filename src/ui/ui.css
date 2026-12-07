@@ -524,3 +524,7 @@ html, body { margin: 0; height: 100%; width: 100%; background: #1a1a1a; overflow
 /* a short phone (263 px): the itinerary's four 44 px rows fit without a scroll. The walk's title steps aside (the chip names the
    mission), and the itinerary may reach down beside the home bar (it sits at the left; the bar is in the middle). 240 px scrolls. */
 @media (max-height: 300px) { .itin .it-name { display: none; } .itin { padding: 2px 9px 3px; max-height: calc(100% - max(4px, var(--sat)) - 46px - 4px); } #ui .it-det { padding: 2px 0; line-height: 1.2; } }
+/* the open itinerary reaches down to the foot on a phone; a line in the band then starts to its right, never under it
+   (seen live on a Monday at 844 by 321: the teach line's first words were hidden behind the itinerary) */
+#ui:has(.itin.on) .band { left: calc(max(8px, var(--sal)) + max(206px, min(250px, 32vw)) + 6px); padding-left: 12px; }
+@media (min-height: 560px) and (min-width: 960px) { #ui:has(.itin.on) .band { left: calc(max(12px, var(--sal)) + min(310px, 32vw) + 6px); } }
