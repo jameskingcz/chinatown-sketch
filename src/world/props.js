@@ -7,6 +7,7 @@ import { THAI } from './signs.js';
 import { rng, hash2 } from './pix.js';
 import { bubbleTexture, fasciaTexture, CAT_COLOURS, SIGNSETS } from './sprites.js';
 import { underRow } from '../ui/strip.js';
+import { labelFoot } from './cover.js';
 
 const TOP = 400000;
 const CAT_NAMES = ['CASH ONLY', 'SMALL NOTES', 'MAEO', 'SIR NAPS', 'GENERAL NOODLE', 'MANGO', 'THE LANDLORD', 'DUMPLING', 'MISS WHISKERS', 'BOSS', 'TOFU', 'CHAIRMAN MEOW', 'STICKY RICE', 'PROFESSOR', 'SOY SAUCE'];
@@ -63,7 +64,7 @@ export class Props {
         // Position not confirmed: a dotted ring on the street and a question-mark sign, never a particular building.
         const k = `${x},${y}`; const n = sameSpot[k] = (sameSpot[k] || 0) + 1; if (n > 1) { x += (n - 1) * 46; y = w.settle(x, y); pl.door = [x, y]; }
         sc.spr('ringzone', x, y, -50000); pl.sign = sc.spr('sign_q', x, y - 2); pl.h = 34;
-        pl.label = sc.add.image(x, y - 34 - (n - 1) * 10, bubbleTexture(sc, 'Near here: ' + pl.name.replace(/ \(.*\)$/, ''), 'name')).setOrigin(0.5, 1).setScale(sc.K).setDepth(TOP + 5).setVisible(false);
+        pl.label = sc.add.image(x, labelFoot(y) - (n - 1) * 10, bubbleTexture(sc, 'Near here: ' + pl.name.replace(/ \(.*\)$/, ''), 'name')).setOrigin(0.5, 1).setScale(sc.K).setDepth(TOP + 5).setVisible(false);
       } else {
         const base = (p.kind === 'photo' || p.kind === 'gate') ? null : this.wallBase(x, y, 44);
         const sx = base ? base[0] : x, sy = base ? base[1] : y;
@@ -73,11 +74,12 @@ export class Props {
         const at = pl.signAt || [sx - (base ? 0 : 8), sy];
         pl.sign = sc.spr('sign_' + (p.kind in { food: 1, cafe: 1, drink: 1, sweet: 1, photo: 1, temple: 1, shrine: 1, art: 1, shop: 1, gate: 1, mrt: 1, pier: 1 } ? p.kind : 'shop'), at[0], at[1]);
         pl.arrow = sc.spr(p.group === 'transport' ? 'arrow' : 'arrow_gold', at[0], at[1] - 33, TOP - 6); pl.arrowY = at[1] - 33; pl.arrow.setVisible(false);   // the quest markers (DOM) say what is tappable now; the old gold arrows would compete
-        pl.label = sc.add.image(at[0], at[1] - 38, bubbleTexture(sc, pl.name.replace(/ \(.*\)$/, '').replace(/ at the start of.*$/, '').replace(/ Flagship Store$/, ''), 'name')).setOrigin(0.5, 1).setScale(sc.K).setDepth(TOP + 5).setVisible(false);
+        pl.label = sc.add.image(at[0], labelFoot(at[1]), bubbleTexture(sc, pl.name.replace(/ \(.*\)$/, '').replace(/ at the start of.*$/, '').replace(/ Flagship Store$/, ''), 'name')).setOrigin(0.5, 1).setScale(sc.K).setDepth(TOP + 5).setVisible(false);
         pl.h = pl.h || 30;
       }
       const verb = p.kind in { food: 1, cafe: 1, drink: 1, sweet: 1 } ? 'Go in' : 'Look';
-      if (p.group !== 'transport') sc.interactables.add({ placeId: pl.id, x: pl.door[0], y: pl.door[1], r: 24, h: -16, label: verb, use: () => sc.ui.openPlace(pl) });   // stations and piers are scenery on this walk: no ride, no boat   // the prompt sits under your feet, clear of the name plate
+      if (p.group !== 'transport') sc.interactables.add({ placeId: pl.id, x: pl.door[0], y: pl.door[1], r: 24, h: -16, label: verb, use: () => sc.quest.door(pl, () => sc.ui.openPlace(pl)) });   // stations and piers are scenery on this walk: no ride, no boat   // the prompt sits under your feet, clear of the name plate
+      sc.sign(pl.sign, 'place'); sc.sign(pl.label, 'label');   // they fade while they stand over the walker (cover.js); the label is lifted clear of the marker at the door (labelFoot, session 71)
       this.places.push(pl);
     }
     sc.actors.add({ update: () => {
@@ -106,16 +108,16 @@ export class Props {
     const touch = (o) => { inter.push(o); sc.interactables.add(o); return o; };
     const pick = (n) => (R() * n) | 0; let lastStall = -99;
 
-    const neonTwin = (frame, x, y) => { const n = sc.spr(frame, x, y, TOP + y / 10000 + 1); n.setVisible(this.neon); items.push(n); this.neonSprites.add(n); };
+    const neonTwin = (frame, x, y) => { const n = sc.spr(frame, x, y, TOP + y / 10000 + 1); n.setVisible(this.neon); items.push(n); this.neonSprites.add(n); sc.sign(n, 'neon'); };
     // the fronts: the same bays the ground was drawn with, each with its own board (sheared to sit on the wall) and matching blade
     const big = sc.opts.signScale || 1;
     for (const f of frontsNear(w, X0, Y0, X0 + CHUNK, Y0 + CHUNK)) {
       if (f.cx < X0 || f.cx >= X0 + CHUNK || f.cy < Y0 || f.cy >= Y0 + CHUNK) continue;
-      const bladeAt = (i, x, y) => { put('vsign' + i, x, y, y - 8); neonTwin('neon' + i, x, y); };
+      const bladeAt = (i, x, y) => { sc.sign(put('vsign' + i, x, y, y - 8), 'blade'); neonTwin('neon' + i, x, y); };
       if (f.kind === 'f') {
         if (!f.whole) continue;
         const base = f.cy + FACADE, free = w.walkable(f.cx, base + 5), r = R();
-        if (f.thai >= 0 && Math.abs(f.m) <= 1.05) { const im = sc.add.image(f.cx + (f.type === 'ware' ? 8 : 0), f.cy + (f.type === 'ware' ? 9 : 0.6), fasciaTexture(sc, f.thai, f.m)).setScale(sc.K * (f.type === 'ware' ? 0.55 : Math.min(big, (f.bw - 1) / 22 * 1.2))).setDepth(f.cy + 0.5); items.push(im); }
+        if (f.thai >= 0 && Math.abs(f.m) <= 1.05) { const im = sc.add.image(f.cx + (f.type === 'ware' ? 8 : 0), f.cy + (f.type === 'ware' ? 9 : 0.6), fasciaTexture(sc, f.thai, f.m)).setScale(sc.K * (f.type === 'ware' ? 0.55 : Math.min(big, (f.bw - 1) / 22 * 1.2))).setDepth(f.cy + 0.5); items.push(sc.sign(im, 'board')); }
         if (f.blade >= 0) bladeAt(f.blade, f.x0 + f.bw - 2, f.y0 + f.m * (f.bw - 2) + 9);
         const t = f.thai >= 0 ? THAI[f.thai].t : '';
         if (f.type === 'shop' && free && r < 0.3 && (t ? !/ร้านขายยา|ซ่อมพัดลม/.test(t) : f.blade >= 0)) put('board' + [0, 1, 3, 4][pick(4)], f.cx - 6, base + 6);   // a food or drink board outside a food or drink shop; the "open" placard is left off
@@ -126,7 +128,7 @@ export class Props {
         else if (f.spirit && free) put('spirit', f.cx + 8, base + 3);     // spirit house outside a home: background only, nothing can touch it
       } else {
         if (f.blade >= 0) bladeAt(f.blade, f.cx - f.sd * 3, f.cy + 8);
-        else if (f.thai >= 0 && f.type !== 'ware') { const im = sc.add.image(f.cx - f.sd * 9, f.cy - 4, fasciaTexture(sc, f.thai, 0)).setScale(sc.K * 0.8 * big).setDepth(f.cy + 1); items.push(im); }
+        else if (f.thai >= 0 && f.type !== 'ware') { const im = sc.add.image(f.cx - f.sd * 9, f.cy - 4, fasciaTexture(sc, f.thai, 0)).setScale(sc.K * 0.8 * big).setDepth(f.cy + 1); items.push(sc.sign(im, 'board')); }
       }
     }
     // junctions: blue street-name plates (OSM name:th, verbatim, over the romanised name) and motorbike-taxi ranks at lane mouths
@@ -135,7 +137,7 @@ export class Props {
       const hh = hash2(n.x, n.y, 77), e = n.e.find((q) => q.th && q.c <= 2) || n.e.find((q) => q.th);
       const agree = (q) => !/Sao Flaet|Tranok|Piraya|Porisapha/.test(q.name) && (q.th.match(/\d+/g) || []).join() === (q.name.match(/\d+/g) || []).join() && /^(ซอย|ตรอก|ถนน)/.test(q.th) === /^(Soi|Trok)|Road$/.test(q.name);   // a plate whose Thai and English lines disagree is left off
       if (e && agree(e) && hh < 0.42) { const dx = (e.to.x - n.x) / e.len, dy = (e.to.y - n.y) / e.len, off = STREET[e.c].a / 2 + 7, px = Math.round(n.x + dx * 30 + dy * off), py = Math.round(w.settle(n.x + dx * 30 + dy * off, n.y + dy * 30 - dx * off));
-        if (w.walkable(px, py) && at(px, py) !== CLS.ROAD) { const im = sc.add.image(px, py, bubbleTexture(sc, e.th, 'plate', e.name)).setOrigin(0.5, 1).setScale(sc.K).setDepth(py); items.push(im); } }
+        if (w.walkable(px, py) && at(px, py) !== CLS.ROAD) { const im = sc.add.image(px, py, bubbleTexture(sc, e.th, 'plate', e.name)).setOrigin(0.5, 1).setScale(sc.K).setDepth(py); items.push(sc.sign(im, 'plate')); } }
       const lane = n.e.find((q) => q.c >= 3), road = n.e.find((q) => q.c <= 1);
       if (lane && road && hh > 0.7) { const dx = (lane.to.x - n.x) / lane.len, dy = (lane.to.y - n.y) / lane.len, bx = n.x + dx * (STREET[road.c].w / 2 + 6) + dy * 9, by = w.settle(n.x + dx * (STREET[road.c].w / 2 + 6) + dy * 9, n.y + dy * (STREET[road.c].w / 2 + 6) - dx * 9);
         if (w.walkable(bx, by) && w.walkable(bx + 14, by) && at(bx, by) !== CLS.ROAD) { put('bike', bx, by + 1); put('bike', bx + 13, by + 2); put('winman_f0', bx + 3, by - 2, by - 1); put('winman_s0', bx + 17, by - 1, by); put('fascia' + SIGNSETS.win, bx + 8, by - 22, by - 0.5); put('shadow', bx + 3, by - 2, by - 3); } }
@@ -191,7 +193,7 @@ export class Props {
 
   clear(ch) {
     const sc = this.sc;
-    for (const im of ch.items || []) { this.neonSprites.delete(im); this.eveningSprites.delete(im); im.destroy(); }
+    for (const im of ch.items || []) { this.neonSprites.delete(im); this.eveningSprites.delete(im); sc.signs.delete(im); im.destroy(); }
     for (const a of ch.actors || []) { sc.actors.delete(a); if (a.destroy) a.destroy(); }
     for (const o of ch.inter || []) { sc.interactables.delete(o); if (sc.nearest === o) sc.nearest = undefined; }
   }

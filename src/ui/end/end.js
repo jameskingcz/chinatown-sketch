@@ -19,6 +19,15 @@ function link(label, url, cls) {
   const a = el('a', cls, label); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a;
 }
 
+// The line under the score on a day that did not pass. Session 73: when supper (the last stop) was eaten, what is missing is a
+// stop before it, not supper. Builder-written words, in FLAGGED.md. The walk has three stops, so at most two can be missed.
+const MISSED_COUNT = ['', 'One stop was missed.', 'Two stops were missed.'];
+export function notPassedLine(result) {
+  const os = (result && result.quest && result.quest.objectives) || [];
+  const fed = os.length > 0 && !!os[os.length - 1].done, left = os.filter((o) => !o.done).length;
+  return fed && MISSED_COUNT[left] ? 'Not passed. ' + MISSED_COUNT[left] : 'Not passed. Finish supper to pass.';
+}
+
 export function showEnd({ root, result, view = null, captures = [], onReplay = null, onDaily = null, onRetry = null, music = null }) {
   ensureCss();
   const host = root || document.body;
@@ -46,7 +55,7 @@ export function showEnd({ root, result, view = null, captures = [], onReplay = n
     if (calm) st.classList.add('in'); else later(() => { st.classList.add('in'); if (got && music && music.sfx) { try { music.sfx('star'); } catch { /* sound is optional */ } } }, 350 + i * 420);
   }
   const mem = el('div', 'end-mem'); const num = el('b', null, calm ? String(total) : '0'); mem.append(num, el('span', null, ` out of ${of}`)); starRow.append(mem);
-  starRow.append(el('div', 'end-band ' + (passed ? 'pass' : 'no'), passed ? (result.bandName || 'Pass') : 'Not passed. Finish supper to pass.'));
+  starRow.append(el('div', 'end-band ' + (passed ? 'pass' : 'no'), passed ? (result.bandName || 'Pass') : notPassedLine(result)));
   if (!calm) { const t0 = performance.now(); const tick = () => { if (closed) return; const f = Math.min(1, (performance.now() - t0 - 300) / 1300); num.textContent = String(Math.round(total * Math.max(0, f) ** 0.6)); if (f < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
   left.append(starRow);
   if (result.tourist) {
@@ -58,9 +67,9 @@ export function showEnd({ root, result, view = null, captures = [], onReplay = n
   }
   const acts = el('div', 'end-actions');
   const shareBtn = el('button', 'end-btn coral', 'Share the postcard'); shareBtn.type = 'button';
-  const copyBtn = el('button', 'end-btn line', 'Copy today’s result'); copyBtn.type = 'button';
+  const copyBtn = el('button', 'end-btn line', 'Copy the result'); copyBtn.type = 'button';
   acts.append(shareBtn, copyBtn); left.append(acts);
-  const note = el('p', 'end-small', 'The postcard is made on your phone. Nothing is uploaded.'); left.append(note);
+  const note = el('p', 'end-small', 'The postcard is made right here. Nothing is uploaded.'); left.append(note);
 
   // The postcard is drawn once, turned into a file once, and shown as an ordinary picture (so press-and-hold saves it on a phone).
   const right = el('div', 'end-card-preview');

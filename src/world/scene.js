@@ -9,6 +9,7 @@ import { Props } from './props.js';
 import { Life } from './life.js';
 import { Quest } from './quest.js';
 import { stepAllowed } from './route.js';
+import { walkerParts, signOver, fadeTo, easeAlpha } from './cover.js';
 const Phaser = window.Phaser;
 
 export const SPEED = 66;             // world pixels a second (33 real-map metres): slow enough that a leg of the walk feels like a walk (route loop; was 112)
@@ -28,6 +29,7 @@ export class WorldScene extends Phaser.Scene {
     this.interactables = new Set();   // { x, y, r, label, use() }
     this.solids = new Set();          // { x, y, r } things the player cannot walk through
     this.fxList = [];
+    this.signs = new Set();           // the street's own signs (plates, blades, boards, place signs, name labels): they fade while they stand over the walker (cover.js)
     this.neon = false; this.rain = false; this.veh = { near: false, hit: false, by: null }; this.snaps = []; this.carrying = 0; this.paused = true; this.acc = { t: 0, moved: 0 }; this.streetName = '';
     this.player = this.makePlayer(this.opts.x || w.map.start[0], this.opts.y || w.map.start[1]);
     this.props = new Props(this);
@@ -54,6 +56,23 @@ export class WorldScene extends Phaser.Scene {
   spr(frame, x, y, depth) {
     const im = this.add.image(x, y, 'atlas', frame), o = this.atlas.origins[frame] || [0.5, 1];
     im.setOrigin(o[0], o[1]).setScale(K).setDepth(depth === undefined ? y : depth); return im;
+  }
+  // ---------- nothing covers the walker: the street's signs step back (cover.js) ----------
+  sign(im, kind) { im.signKind = kind; this.signs.add(im); return im; }
+  signBox(im) { const l = im.x - im.displayWidth * im.originX, t = im.y - im.displayHeight * im.originY; return { l, t, r: l + im.displayWidth, b: t + im.displayHeight, depth: im.depth }; }
+  fadeSigns(dt) {
+    const p = this.player, me = walkerParts(Math.round(p.x), Math.round(p.y)), off = !!this.opts.noFade;
+    for (const im of this.signs) {
+      if (!im.scene) { this.signs.delete(im); continue; }                    // its chunk has gone
+      const to = off || !im.visible || Math.abs(im.x - p.x) > 160 || Math.abs(im.y - p.y) > 160 ? 1 : fadeTo(this.signBox(im), me, im.signKind);
+      if (im.alpha !== to) im.setAlpha(im.visible ? easeAlpha(im.alpha, to, dt) : to);
+    }
+  }
+  // For the scripted player's watcher: every sign drawn over the walker's body or marker right now, and how solid it is.
+  signsOver() {
+    const p = this.player, me = walkerParts(Math.round(p.x), Math.round(p.y)), out = [];
+    for (const im of this.signs) { if (!im.scene || !im.visible) continue; const part = signOver(this.signBox(im), me); if (part) out.push({ kind: im.signKind, part, alpha: Math.round(im.alpha * 100) / 100 }); }
+    return out;
   }
   setFrame(im, frame) { if (im.frame.name !== frame) { im.setFrame(frame); const o = this.atlas.origins[frame] || [0.5, 1]; im.setOrigin(o[0], o[1]); } }
   viewRect() { const c = this.cameras.main, w = c.width / c.zoom, h = c.height / c.zoom; return { x: this.camPos.x - w / 2, y: this.camPos.y - h / 2, width: w, height: h }; }
@@ -284,6 +303,7 @@ export class WorldScene extends Phaser.Scene {
       onRoad: kind >= 3, vehicleNear: veh.near, vehicleHit: veh.hit,   // the kerb incident: the horn first, and a hit only counts 1.5 s or more after it (the rules keep the time)
  inSun: this.sun.up && !this.rain && !w.inShade(p.x, p.y, this.sun) && !this.props.inCool(p.x, p.y), indoors: this.ui.indoors(),
       airCon: this.props.inCool(p.x, p.y), mapOpen: this.ui.mapOpen(), nearPlace: this.quest.nearPlace() || near, carryingFood: this.carrying > 0,
+      offRoute: !!this.quest.offLine,   // more than OFF_LINE from the drawn line, even while being walked back: the rules' OFF_ROUTE_SUN (0.5, option B)
       atMarker: !!this.quest.at,   // standing where "Look closer" is offered: the rules hold their street cards
       paused: !!(this.ui.teaching && this.ui.teaching()),   // a teach line is up: the clock and the bar wait while you read it (fix pass 2)
       waiting: !!this.quest.act, kerbHeld: !!(this.quest.walk && this.quest.walk.wait === 'gap'), walkingAcross: !!(this.quest.walk && this.quest.walk.active && this.quest.walk.crossing),   // Wait pressed and the game is holding you at the kerb: never a cost (v6 review)
@@ -332,6 +352,7 @@ export class WorldScene extends Phaser.Scene {
     else if (!this.paused && this.ui.blocking() === 'card') this.applyView(api.view());   // no ticks while a card or a menu is open; the HUD still follows the card's effects
     if (this.rain && !this.paused) this.rainFall(dt);
     this.updateFx(dt);
+    this.fadeSigns(dt);
     this.follow(1 - Math.exp(-dt * (this.focus ? 6 : 9)));
     this.chunks.update(this.viewRect());
     this.quest.frame();

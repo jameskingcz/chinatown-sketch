@@ -18,7 +18,7 @@ import { pickTourist } from './tourist.js';
 import { shareText } from './sharetext.js';
 import { questFor, windowOf } from './quest.js';
 import { safeLink } from './links.js';
-import * as D from './dials.js';
+import * as DIALS from './dials.js';
 
 const CAFE_KINDS = ['cafe', 'cafe_restaurant', 'historic_house_cafe', 'shop_cafe'];
 const QUEUE_CHOICES = { 'sticker-queue': [0], 'worth-the-wait': [0], 'last-goose': [0] };
@@ -31,6 +31,7 @@ const HOPS = {
   boat: { time_min: 15, energy: 12, money_baht: -20, text: 'Breeze, river, temples sliding past.' },
   muvmi: { time_min: 12, energy: 5, money_baht: -65, text: 'Fixed price, no haggling, nearly silent.' },
 };
+const UNFED_ENDINGS = new Set(['time', 'health']);   // endings whose headline says supper was not had ("still peckish", "before supper"): session 73
 const BUMP_COOLDOWN = 3;      // real seconds between bumps of one type
 const ZOMBIE_SECONDS = 4;     // walking with the map open for this long and you hit something
 const zeroFx = () => ({ time_min: 0, energy: 0, money_baht: 0, memories: 0 });
@@ -40,6 +41,9 @@ const K_LAT = Math.cos(13.74 * Math.PI / 180);
 const straightMetres = (a, b) => Math.hypot((a.lat - b.lat) * 111320, (a.lon - b.lon) * 111320 * K_LAT);
 
 export function createGame(rawContent, opts = {}) {
+  // opts.dials (measurement only, never set by the screen): numbers from dials.js replaced for this one game, e.g.
+  // { HEALTH_LOW: 50 }. Left out, the game reads dials.js exactly as before (tools/dev/first-timer.mjs).
+  const D = opts.dials ? { ...DIALS, ...opts.dials } : DIALS;
   const C = indexContent(rawContent);
   const daily = opts.seed === undefined;
   const date = daily ? (opts.date || todayInBangkok()) : null;
@@ -628,7 +632,9 @@ export function createGame(rawContent, opts = {}) {
         // still busy): never a cost for waiting.
         s.holdT = facts.waiting ? (s.holdT || 0) + dt : 0;
         const held = !(moved > 0) && (!!facts.kerbHeld || (!!facts.waiting && s.holdT <= D.PROMPT_HOLD_SECONDS));
-        let hr = healthRate({ inSun: !!facts.inSun, indoors: !!facts.indoors, airCon, moving: moved > 0, minute: s.minute, weather: s.weatherNow, stillSeconds: s.stillSeconds, health: s.energy });
+        // facts.offRoute: the screen says the walker is well off the drawn line (world/quest.js OFF_LINE). The sun's part of the
+        // drain is scaled by OFF_ROUTE_SUN there (0.5 since 8 Dec 2026, option B; 1 would be no easing).
+        let hr = healthRate({ inSun: !!facts.inSun, indoors: !!facts.indoors, airCon, moving: moved > 0, minute: s.minute, weather: s.weatherNow, stillSeconds: s.stillSeconds, health: s.energy, sunScale: facts.offRoute ? D.OFF_ROUTE_SUN : 1 });
         if (held && hr.rate < 0) hr = { rate: 0, why: null };   // shade at a prompt still gives back
         if (airCon) { if (s.airConUsed === 0) s.stats.coldDoorways++; s.airConUsed += hr.rate * dt; }
         const before = s.energy;
@@ -705,8 +711,9 @@ export function createGame(rawContent, opts = {}) {
       if (card) happenings.push({ type: 'card', card });
     }
 
-    // running late (fix pass): once, LATE_LEAD game minutes before the end, while supper is not eaten
-    if (R && s.phase === 'playing' && !s.won && !s.lateSent && s.minute >= END - D.LATE_LEAD && s.minute < END) {
+    // running late (fix pass): once, LATE_LEAD game minutes before the end, while supper is not eaten (session 73: supper
+    // ticked with a stop missed is not a win, and still not "at risk")
+    if (R && s.phase === 'playing' && !s.won && !supperEaten() && !s.lateSent && s.minute >= END - D.LATE_LEAD && s.minute < END) {
       s.lateSent = true; happenings.push({ type: 'late', text: HL.late || null, minutesLeft: Math.round(END - s.minute) });
     }
     // whatever moved the score in this tick and was not on a result (the sun, the shade, five o'clock, a delayed complaint)
@@ -1054,23 +1061,45 @@ export function createGame(rawContent, opts = {}) {
     if (!open.length) return null;
     if (R) {
       // Route loop: the first undone box in order, at its recommended place. The walk has an order; ticking out of order is still allowed.
-      const o = open[0]; const n = quest.objectives.indexOf(o) + 1; const p = C.place[o.place];
-      const m = markers().find((x) => x.placeId === o.place);
-      const extra = { n, finish: n === quest.objectives.length, title: o.title || null };
-      if (m && !(m.kind === 'closed' && m.opensAt === null)) {
-        const win = windowOf(C, o.square).from;
-        const t = Math.max(s.minute, s.blockedUntil, m.opensAt || 0, win || 0);
-        const left = p.dishes.filter((d) => !s.eaten.some((e) => e.place === p.id && e.dish === d.id));
-        const metres = straightMetres({ lat, lon }, m) * D.STREET_FACTOR;
-        return { marker: m, square: o.square, short: o.short, at: t > s.minute ? t : null, why: t <= s.minute ? 'now' : m.kind === 'closed' ? 'opens' : 'from',
-          full: !left.some((d) => fits(s.stomach, d.size) || fits(s.stomach, Math.ceil(d.size / 2))), metres, minutes: metres / D.WALK_MPS * RATE, ...extra };
+      // Session 71 (James, 8 Dec): a stop its own place can no longer do today is missed and skipped: the pointer goes on to
+      // the next stop that can still be done, in that stop's own words. Monday too; with dials.js KEEP_ALT_ON_MONDAY on (it is off)
+      // a Monday would first try another place where eating really ticks the same box.
+      for (const o of open) {
+        const n = quest.objectives.indexOf(o) + 1;
+        const extra = { n, finish: n === quest.objectives.length, title: o.title || null };
+        const own = ownStop(o);
+        if (own) {
+          const { m, t, left } = own, metres = straightMetres({ lat, lon }, m) * D.STREET_FACTOR;
+          return { marker: m, square: o.square, short: o.short, at: t > s.minute ? t : null, why: t <= s.minute ? 'now' : m.kind === 'closed' ? 'opens' : 'from',
+            full: !left.some((d) => fits(s.stomach, d.size) || fits(s.stomach, Math.ceil(d.size / 2))), metres, minutes: metres / D.WALK_MPS * RATE, ...extra };
+        }
+        if (altKept()) { const alt = nextStopAny(lat, lon, [o]); if (alt) return { ...alt, ...extra }; }
       }
-      // its place cannot do it today any more (shut, or eaten at for another box): the soonest other place that can
-      open = [o];
-      const alt = nextStopAny(lat, lon, open);
-      return alt ? { ...alt, ...extra } : null;
+      return null;
     }
     return nextStopAny(lat, lon, open);
+  }
+  // Can a stop's own place still tick its box today? { m: its marker, t: the soonest minute, left: dishes not yet had }, or null
+  // (shut for the rest of the day, eaten at, sold out, or open again only after the end, or nothing left there ticks the box).
+  function ownStop(o) {
+    const p = C.place[o.place], m = markers().find((x) => x.placeId === o.place);
+    if (!m || (m.kind === 'closed' && m.opensAt === null)) return null;
+    const win = windowOf(C, o.square).from;
+    const t = Math.max(s.minute, s.blockedUntil, m.opensAt || 0, win || 0);
+    if (t >= END || !isOpen(p, s.day.index, t).open) return null;
+    const left = p.dishes.filter((d) => !s.eaten.some((e) => e.place === p.id && e.dish === d.id));
+    if (!left.some((d) => ticksFor(p, d, { minute: t, shared: false }).includes(o.square))) return null;
+    return { m, t, left };
+  }
+  const altKept = () => !!D.KEEP_ALT_ON_MONDAY && s.day.index === 1;
+  // supper (the finish, the last stop) is ticked. Not the same as s.won: a stop before it may be missed (session 73)
+  function supperEaten() { const f = quest.objectives[quest.objectives.length - 1]; const q = f && s.bingo.squares.find((x) => x.id === f.square); return !!(q && q.filled); }
+  // missed (session 71): not done, its own place cannot do it today, and (Monday) no other place can either. Never depends on
+  // where the walker stands (the search below starts at the stop's own place only to have somewhere to measure from).
+  function stopMissed(o) {
+    if (!isQuestSq(o.square) || ownStop(o)) return false;
+    if (!altKept()) return true;
+    const p = C.place[o.place]; return !nextStopAny(p.lat, p.lon, [o]);
   }
   function nextStopAny(lat, lon, open) {
     const afford = (d) => s.money >= Math.ceil(d.price / 2);
@@ -1080,12 +1109,15 @@ export function createGame(rawContent, opts = {}) {
     for (const m of markers()) {
       if (!m.placeId) continue;
       const p = C.place[m.placeId];
-      const left = p.dishes.filter((d) => afford(d) && !s.eaten.some((e) => e.place === p.id && e.dish === d.id));
+      let left = p.dishes.filter((d) => afford(d) && !s.eaten.some((e) => e.place === p.id && e.dish === d.id));
+      // Route (session 71): a place counts only if the cheapest dish still to be had there, at a price you can pay (or half),
+      // ticks the box asked about when eaten (pickSquare, as eating does: at a later stop's own place its own box wins)
+      if (R) { const all = p.dishes.filter((d) => !s.eaten.some((e) => e.place === p.id && e.dish === d.id)).sort((a, b) => a.price - b.price); left = all.length && afford(all[0]) ? [all[0]] : []; }
       if (!left.length) continue;
       const times = [...new Set([Math.max(s.minute, s.blockedUntil), m.opensAt, ...froms].filter((t) => t != null && t >= s.minute && t < END))].sort((a, b) => a - b);
       for (const t of times) {
         if (t < s.blockedUntil || !isOpen(p, s.day.index, t).open) continue;
-        const ok = left.map((d) => [d, ticksFor(p, d, { minute: t, shared: false }).filter(isQuestSq)]).filter(([, q]) => q.length);
+        const ok = left.map((d) => [d, (R ? [pickSquare(p, d, { minute: t, shared: s.money < d.price })] : ticksFor(p, d, { minute: t, shared: false })).filter((sq) => sq && isQuestSq(sq) && open.some((x) => x.square === sq))]).filter(([, q]) => q.length);   // only the boxes asked about (session 70: the route's fallback asks for one, and a place that only ticks a later box threw)
         if (!ok.length) continue;
         const sqs = new Set(ok.flatMap(([, q]) => q)), o = open.find((x) => sqs.has(x.square));
         const metres = straightMetres({ lat, lon }, m) * D.STREET_FACTOR, minutes = metres / D.WALK_MPS * RATE;
@@ -1105,7 +1137,7 @@ export function createGame(rawContent, opts = {}) {
   function routeView() {
     if (!R) return null;
     const pos = s.lastPos ? Math.round(s.lastPos.lat * 1e4) + ',' + Math.round(s.lastPos.lon * 1e4) : '';
-    const key = [Math.floor(s.minute), s.stampLog.length, s.eaten.length, s.doneScenes.size, pos, walkMps()].join('|');
+    const key = [Math.floor(s.minute), s.stampLog.length, s.eaten.length, s.doneScenes.size, pos, walkMps(), s.money, s.blockedUntil].join('|');
     if (routeCache.key !== key) routeCache = { key, v: routeNow() };
     return routeCache.v;   // read it, do not change it
   }
@@ -1116,6 +1148,7 @@ export function createGame(rawContent, opts = {}) {
     const N = quest.objectives.length;
     const stops = quest.objectives.map((o, i) => { const p = C.place[o.place]; const open = isOpen(p, s.day.index, s.minute).open; const win = windowOf(C, o.square).from;
       return { n: i + 1, square: o.square, short: o.short, ...at(o.place), title: o.title || null, finish: i === N - 1, done: filled(o.square),
+        missed: stopMissed(o),   // session 71: it can no longer be done today; the pointer has gone on past it. Never ticked by that, worth nothing
         opensAt: open ? (win && win > s.minute ? win : null) : nextOpening(p, s.day.index, s.minute) }; });
     const start = at(R.startAt);
     let det = null;
@@ -1178,7 +1211,10 @@ export function createGame(rawContent, opts = {}) {
     if (s.summary) return s.summary;
     s.phase = 'ended'; s.card = null; s.scene = null;
     const outcome = s.lost || (s.won ? 'won' : 'time');
-    const ending = C.S.endings[outcome];
+    // Session 73: a day that ended fed but not passed (a stop missed) gets no headline rather than one that says supper is
+    // missing ("Out of time, still peckish", "Out of puff before supper"); no ending in the content fits it. The outcome,
+    // the share line and the score are unchanged. The end screen's not-passed line says which stops were missed.
+    const ending = { ...C.S.endings[outcome], ...(R && !s.won && supperEaten() && UNFED_ENDINGS.has(outcome) ? { headline: null } : {}) };
     const sum = summarise();
     const sc = R ? scoreNow() : null;
     if (sc) { sum.stats.stars = starsOfBand(sc.band); sum.tally = { memories: sc.total, breakdown: breakdown100(sc, SW, quest.objectives.length) }; }
@@ -1230,7 +1266,7 @@ export function createGame(rawContent, opts = {}) {
       cardsFired: s.deck.fired.length, flags: [...s.flags], eaten: s.eaten.map((e) => ({ place: e.place, dish: e.dish, name: e.name })),
       card: s.phase === 'card' && s.card ? s.card.pub : null, seed: s.seed,
       // round 2
-      late: !!R && s.phase === 'playing' && !s.won && s.minute >= END - D.LATE_LEAD,   // supper at risk: show it from the 'late' happening on
+      late: !!R && s.phase === 'playing' && !s.won && !supperEaten() && s.minute >= END - D.LATE_LEAD,   // supper at risk: show it from the 'late' happening on, until supper is ticked (session 73)
       quest: questView(), get route() { return routeView(); }, scene: sceneView(), souvenirs: s.souvenirs.map((x) => ({ ...x })),
       get markers() { return markers(); },   // worked out only when read (view() is called a lot), and cached
     };
@@ -1249,5 +1285,5 @@ export function createGame(rawContent, opts = {}) {
     kerbDash() { if (s.phase !== 'playing') return null; if (s.realSeconds - s.kerbWarnAt > D.KERB_WARN_SECONDS) return { hit: false, ended: null, change: 0 };
       s.kerbWarnAt = -Infinity; const o = roadHit(true); return { hit: true, ended: o.ended, text: o.text, change: o.change }; },
     kerbWait() { if (s.phase !== 'playing') return null; const ch = kerbScene.beats[0].choices.find((c) => !c.risk), m = (ch.price && ch.price.time_min) || 1; s.minute = advance(s.minute, m); return { minutes: m }; },
-    nearestQuest, nextStop, _state: s, _content: C, _liveCards: liveCards };
+    nearestQuest, nextStop, _state: s, _content: C, _liveCards: liveCards, _routeView: routeView };   // _routeView: view().route alone, for the tests' sweeps
 }

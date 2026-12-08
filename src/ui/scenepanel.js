@@ -106,7 +106,7 @@ export function buildScene(sv, ctx) {
     const e = r.effects || {}, chips = []; let k = 0; const chip = (cls, html) => chips.push(`<span class="${cls}" style="--i:${k++}">${html}</span>`);
     if (typeof r.score === 'number' && r.score) chip(r.score > 0 ? 'good score' : 'bad score', `${signed(r.score)} <small>score</small>`);   // the true change in the total, from the rules
     for (const s of r.quest || []) chip('tick', `✓ ${esc(shortOf(s))}`);
-    if (e.health) chip(e.health > 0 ? 'good' : 'bad', `${esc(hname)} ${signed(e.health)}`);
+    if (e.health) chip(e.health > 0 ? 'good' : 'bad', `${signed(e.health)} ${esc(hname.toLowerCase())}`);
     if (r.souvenir) chip('souv', `<b data-ico="${esc(r.souvenir.id)}"></b>${esc(r.souvenir.name)}`);
     if (e.money_baht) chip(e.money_baht > 0 ? 'good' : '', `${e.money_baht > 0 ? '+' : '−'}฿${Math.abs(e.money_baht)}`);
     if (e.time_min) chip('', `${e.time_min} min`);

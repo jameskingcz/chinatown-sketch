@@ -31,7 +31,7 @@ export function createUI(root, stage, h) { // h = handlers from main.js
     <span class="n n-health" aria-label="${hName}" title="${hName}"><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.500C5 15.500 2 12 2 7.800 2 4.800 4.300 2.500 7.200 2.500c1.900 0 3.700 1 4.800 2.700 1.100-1.700 2.900-2.700 4.800-2.700 2.900 0 5.200 2.300 5.200 5.300 0 4.200-3 7.700-10 12.700z"/></svg><span class="hbar"><i data-k="hbar"></i></span><em class="hlow">Low</em><i class="n-float" data-k="hfloat"></i></span>`;
   const K = {}; nums.querySelectorAll('[data-k]').forEach((e) => { K[e.dataset.k] = e; });
   const nHealth = nums.querySelector('.n-health'), nScore = nums.querySelector('.n-score');
-  const btns = [['map', 'Map'], ['mute', '♪']].map(([k, html]) => { const b = el('button', 'tbtn tbtn-' + k, `<span>${html}</span>`); b.type = 'button'; b.setAttribute('aria-label', k); b.addEventListener('click', (e) => { e.stopPropagation(); b.blur(); pressed(); if (k === 'map') api.toggleMap(); else { mute = !mute; b.classList.toggle('off', mute); h.signal({ type: 'mute', on: mute }); } }); tbtns.append(b); return b; });
+  const btns = [['map', 'Map'], ['mute', '♪']].map(([k, html]) => { const b = el('button', 'tbtn tbtn-' + k, `<span>${html}</span>`); b.type = 'button'; b.setAttribute('aria-label', k === 'map' ? 'Map' : 'Sound'); b.addEventListener('click', (e) => { e.stopPropagation(); b.blur(); pressed(); if (k === 'map') api.toggleMap(); else { mute = !mute; b.classList.toggle('off', mute); h.signal({ type: 'mute', on: mute }); } }); tbtns.append(b); return b; });
   root.append(mapBox, top, band, stickEl, veil, fade, rotate);
   const clockOf = (m) => (m == null ? '' : String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.floor(m % 60)).padStart(2, '0'));
   // the mission chip and its itinerary, the markers, the one pointer and the prompt (questhud.js).
@@ -109,8 +109,8 @@ export function createUI(root, stage, h) { // h = handlers from main.js
   }
   // ---------- the score and the bar: what moved them, at the moment it happens ----------
   // The reasons are the screen's own few words (listed in FLAGGED.md for Naya); the numbers are the rules'.
-  const WHY = { sun: 'sun', standing: 'standing in the sun', thirst: 'thirst', shade: 'shade', water: 'water', sit: 'a sit-down', food: 'food', knock: 'a knock', hit: 'tuk-tuk', five: 'five o\u2019clock',
-    cat: 'a cat', tour_group: 'tour group', phone_zombie: 'phone zombie', influencer: 'influencer', twenty_years: 'a long story', trouser_seller: 'trousers', tank_top: 'a chat', pigeon: 'pigeons' };   // street bumps (v6 review): their few words are in FLAGGED.md
+  const WHY = { sun: 'sun', standing: 'standing in the sun', thirst: 'thirst', shade: 'shade', water: 'water', sit: 'a sit-down', food: 'food', knock: 'a knock', hit: 'a tuk-tuk', five: 'five o\u2019clock',
+    cat: 'a cat', tour_group: 'a tour group', phone_zombie: 'a phone zombie', influencer: 'an influencer', twenty_years: 'a long story', trouser_seller: 'trousers', tank_top: 'a chat', pigeon: 'pigeons' };   // street bumps (v6 review): their few words are in FLAGGED.md
   let floatT = 0;
   // The number on the pill moves only together with its float, and the float is the change in the number since it last moved
   // (stranger test: 10, then "+27", then 35). Whatever else moved it in between is in the same float.
@@ -144,7 +144,7 @@ export function createUI(root, stage, h) { // h = handlers from main.js
   band.addEventListener('pointerdown', (e) => { if (!teachOn) return; e.stopPropagation(); e.preventDefault(); pressed(); hideTeach(); });
   function teach(key) { const t = teachLine(key); if (!t) return; if (lineOn) { lineOn = false; clearTimeout(toastT); }   // one message at a time: the teach line takes the band
     teachKey = key; setBand(t, 'teach'); teachOn = true; clearTimeout(teachT); teachT = setTimeout(hideTeach, TEACH_MS); }
-  function fork(d) { showToast('Optional: ' + detourLabel(d) + (d.reachable === true && d.state !== 'soldout' ? ' \u00b7 still reachable' : d.state === 'soldout' ? ' \u00b7 sold out' : d.reachable === false ? ' \u00b7 too late now' : ''), 6000); }   // after stop 2: the side branch and what it is for (the rules' own note)
+  function fork(d) { showToast('Optional: ' + detourLabel(d) + (d.reachable === true && d.state !== 'soldout' ? ' \u00b7 still time' : d.state === 'soldout' ? ' \u00b7 sold out' : d.reachable === false ? ' \u00b7 too late now' : ''), 6000); }   // after stop 2: the side branch and what it is for (the rules' own note)
   // The third box: send the postcard now, or keep eating. The words are the rules' own.
   function showWin(hp, onSend) {
     after(() => { const c = el('div', 'card win'), q = (view && view.quest) || {}, body = el('div', 'body', `<div class="eyebrow">${esc(q.name || '')}</div><div class="win-boxes">${(q.objectives || []).map((o) => `<span><i class="box"></i>${esc(o.short)}</span>`).join('')}</div><p>${esc(hp.text || '')}</p>`);
@@ -163,7 +163,7 @@ export function createUI(root, stage, h) { // h = handlers from main.js
   const fxRow = (e, score) => {
     if (!e) return ''; const out = [];
     if (score) out.push(`<span class="${score > 0 ? 'good' : 'bad'}">${esc(scoreFloat(score, ''))}</span>`);
-    if (e.time_min) out.push(`<span>${e.time_min > 0 ? '+' : ''}${e.time_min} min</span>`);
+    if (e.time_min) out.push(`<span>${e.time_min} min</span>`);
     if (e.money_baht) out.push(`<span class="${e.money_baht > 0 ? 'good' : 'bad'}">${e.money_baht > 0 ? '+' : '−'}฿${Math.abs(e.money_baht)}</span>`);
     return out.length ? `<div class="fx">${out.join('')}</div>` : '';
   };
@@ -199,7 +199,7 @@ export function createUI(root, stage, h) { // h = handlers from main.js
       const { c, body } = frame(key, null, `<div class="eyebrow">Eat here?</div><h2>${esc(place.name)}</h2>${quoteBox(place.quote)}${approx}`);
       const row = el('div', 'btns');
       for (const d of r.dishes || []) {
-        const why = !d.canAfford ? 'Not enough baht' : !d.fits ? (d.fitsShared ? 'Too full: share it' : 'Too full') : d.line;
+        const why = !d.canAfford ? 'Not enough baht' : !d.fits ? (d.fitsShared ? 'Too full: split it' : 'Too full') : d.line;
         const b = el('button', 'btn dish', `<b>${esc(d.name)}<small>${esc(why || '')}</small></b><i>${d.priceIsReal ? '\u2713 ' : ''}${esc(priceOfPurse(d.price, view ? view.money : null))}</i>`);   // the price beside the purse; the tick is a price from Tereza's guide
         if (!d.canAfford || (!d.fits && !d.fitsShared)) b.disabled = true;
         b.addEventListener('click', (e) => { e.stopPropagation(); if (performance.now() < armed) return; arm(0); const res = h.eat(pl.id, d.id, { share: !d.fits && d.fitsShared }) || {}; h.signal({ type: 'sfx', sfx: res.sfx || (res.ok ? 'eat' : 'nope') });
@@ -259,14 +259,14 @@ export function createUI(root, stage, h) { // h = handlers from main.js
   // Pins: the three stops of the walk (numbered, in order) and the detour. The walk itself is a dotted line under them.
   function syncPins() {
     const w = h.world(), L = h.line ? h.line() : null;
-    const sig = L ? L.stops.map((s) => (s.done ? 1 : 0) + (s.next ? 'n' : '')).join('') + (L.goose ? L.goose.state : '') : ''; if (sig === pinSig) return; pinSig = sig;
+    const sig = L ? L.stops.map((s) => (s.done ? 1 : 0) + (s.missed ? 'm' : '') + (s.next ? 'n' : '')).join('') + (L.goose ? L.goose.state : '') : ''; if (sig === pinSig) return; pinSig = sig;
     mapPins.replaceChildren(); if (!L) return;
     const add = (cls, html, x, y, name, fn) => { const b = el('button', 'pin ' + cls, html); b.style.left = (x / w.W * 100) + '%'; b.style.top = (y / w.H * 100) + '%'; b.setAttribute('aria-label', name); b._go = fn; b.addEventListener('click', (e) => { e.stopPropagation(); if (performance.now() < armed) return; arm(0); (e.detail ? tapPin(e.clientX, e.clientY) || b : b)._go(); }); mapPins.append(b); };   // a key press (detail 0) is the focused pin's
     const go = (id) => () => { toggleMap(false); h.goTo(id); };   // choosing a place puts the map away and sets you walking one leg
     if (L.goose) add('pin-det' + (L.goose.state === 'soldout' || L.goose.state === 'eaten' ? ' gone' : ''), `<span class="pin-lb">Optional: ${esc(detourLabel({ ...L.goose, placeId: L.goose.id }))}${L.goose.state === 'soldout' ? ' · sold out' : ''}</span>`, L.goose.x, L.goose.y, L.goose.name, go(L.goose.id));
-    for (const s of L.stops) add('pin-stop' + (s.done ? ' done' : '') + (s.next ? ' next' : ''), `${s.done ? '✓' : s.n}<span class="pin-lb">${esc(s.short)}</span>`, s.x, s.y, s.name, go(s.id));
+    for (const s of L.stops) add('pin-stop' + (s.done ? ' done' : '') + (s.missed ? ' missed' : '') + (s.next ? ' next' : ''), `${s.done ? '✓' : s.n}<span class="pin-lb">${esc(s.short)}</span>`, s.x, s.y, s.name, go(s.id));
     if (lineSig !== sig) { lineSig = sig; const d = (pts) => pts.map((q, k) => (k ? 'L' : 'M') + Math.round(q[0]) + ' ' + Math.round(q[1])).join('');
-      mapLine.innerHTML = L.detour.map((pts) => `<path class="ml-det" d="${d(pts)}"/>`).join('') + L.legs.map((l) => `<path class="ml-under" d="${d(l.pts)}"/><path class="ml-leg${l.done ? ' done' : ''}" d="${d(l.pts)}"/>`).join('') + `<circle class="ml-start" cx="${L.start[0]}" cy="${L.start[1]}" r="14"/>`; }
+      mapLine.innerHTML = L.detour.map((pts) => `<path class="ml-det" d="${d(pts)}"/>`).join('') + L.legs.map((l) => `<path class="ml-under" d="${d(l.pts)}"/><path class="ml-leg${l.done || l.missed ? ' done' : ''}" d="${d(l.pts)}"/>`).join('') + `<circle class="ml-start" cx="${L.start[0]}" cy="${L.start[1]}" r="14"/>`; }
     const xs = [L.start[0]], ys = [L.start[1]]; for (const l of [...L.legs.map((q) => q.pts), ...L.detour]) for (const q of l) { xs.push(q[0]); ys.push(q[1]); } for (const q of [...L.stops, ...(L.goose ? [L.goose] : [])]) { xs.push(q.x); ys.push(q.y); }
     mapBox2 = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
   }

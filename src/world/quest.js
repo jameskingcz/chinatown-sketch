@@ -49,7 +49,7 @@ export class Quest {
         const prev = old.get(m.id), pos = prev || this.locate(m), ob = open.find((o) => m.squares.includes(o.square)), pl = this.sc.props.places.find((p) => p.id === m.placeId);
         const stop = R && R.stops.find((s) => s.placeId === m.id), isDet = !!det && det.placeId === m.id;
         const t = { id: m.id, sceneId: m.sceneId, placeId: m.placeId, name: (pl && pl.renamed ? pl.name : m.name).replace(/ \(.*\)$/, ''), kind: m.kind, quest: m.kind === 'quest' || !!m.quest, opensAt: m.opensAt, tag: ob ? ob.short : '', lat: m.lat, lon: m.lon, prompt: m.prompt || null,
-          stop: stop ? stop.n : 0, detour: isDet, soldOut: !!m.soldOut, word: isDet ? (det.state === 'soldout' ? 'sold out' : det.state === 'eaten' ? '' : det.reachable === false ? 'too late now' : det.reachable === true && det.state !== 'early' ? 'still reachable' : '') : '',
+          stop: stop ? stop.n : 0, detour: isDet, soldOut: !!m.soldOut, word: isDet ? (det.state === 'soldout' ? 'sold out' : det.state === 'eaten' ? '' : det.reachable === false ? 'too late now' : det.reachable === true && det.state !== 'early' ? 'still time' : '') : '',
           icon: m.id === 'lizard' ? 'lizard' : (pl && FOOD[pl.kind]) || m.squares.length || stop || isDet ? 'bowl' : 'look', x: pos.x, y: pos.y, h: pos.h };
         this.targets.push(t); this.byId.set(t.id, t);
       }
@@ -173,7 +173,9 @@ export class Quest {
   }
   nearLine() { // the nearest point of the walk that is still ahead (legs not yet done, and the detour while it can be had): { x, y, d }
     const L = this.line, p = this.sc.player, v = this.sc.view || {}, R = v.route; if (!L || !R) return null; let best = null;
-    const use = L.legs.filter((_, k) => !R.stops[k].done); if (R.detour && R.detour.state !== 'soldout' && R.detour.state !== 'eaten' && R.stops[1] && R.stops[1].done) use.push(...L.detour);
+    // a leg counts while some stop at or after it can still be done (session 73): before supper the leg to a missed stop still
+    // counts (stood at stop 1 you are not "off the route"); after supper nothing is ahead, as after a win
+    const use = L.legs.filter((_, k) => !R.stops[k].done && R.stops.slice(k).some((q) => !q.done && !q.missed)); if (R.detour && R.detour.state !== 'soldout' && R.detour.state !== 'eaten' && R.stops[1] && R.stops[1].done) use.push(...L.detour);
     else if (R.detour && R.detour.state === 'eaten' && R.stops[2] && !R.stops[2].done && L.detour[1]) use.push(L.detour[1]);   // after the goose: on towards the finish, not back to FV (v6 review)
     for (const l of use) { const n = nearestOnPath(l.pts, p.x, p.y); if (!best || n.d < best.d) best = { x: l.pts[n.i][0], y: l.pts[n.i][1], d: n.d }; }
     return best;
@@ -181,8 +183,9 @@ export class Quest {
   nearPlace() { const p = this.sc.player; let id = null, bd = 80; for (const t of this.targets) if (t.stop || t.detour) { const d = Math.hypot(t.x - p.x, t.y - p.y); if (d < bd) { bd = d; id = t.placeId; } } return id; }   // for the five o'clock moment: beside a stop of the walk
   info() { // for the map: the line in world pixels
     const L = this.line, v = this.sc.view || {}, R = v.route; if (!L || !R) return null; const thin = (pts) => pts.filter((_, k) => k % 4 === 0 || k === pts.length - 1);
-    return { legs: L.legs.map((l, k) => ({ pts: thin(l.pts), done: R.stops[k].done })), detour: L.detour.map((l) => thin(l.pts)), start: L.start,
-      stops: L.stops.map((s, k) => ({ ...s, done: R.stops[k].done, next: !R.stops[k].done && R.stops.slice(0, k).every((q) => q.done), name: R.stops[k].name, short: R.stops[k].short })),
+    // a missed stop's leg is greyed like its pin (session 73)
+    return { legs: L.legs.map((l, k) => ({ pts: thin(l.pts), done: R.stops[k].done, missed: !R.stops[k].done && !!R.stops[k].missed })), detour: L.detour.map((l) => thin(l.pts)), start: L.start,
+      stops: L.stops.map((s, k) => ({ ...s, done: R.stops[k].done, missed: !R.stops[k].done && !!R.stops[k].missed, next: !R.stops[k].done && !R.stops[k].missed && R.stops.slice(0, k).every((q) => q.done || q.missed), name: R.stops[k].name, short: R.stops[k].short })),
       goose: L.goose && R.detour ? { ...L.goose, note: R.detour.note, state: R.detour.state, name: R.detour.name, soldOutAt: R.detour.soldOutAt } : null };
   }
 
@@ -305,7 +308,8 @@ export class Quest {
       : this.act === 'resume' ? { label: 'Walk on', sub: to, cls: 'walk' } : null);
     if (at && this.sel === at.id && wk && !wk.active) { this.route = null; }
     // off the line: the line stays drawn, and a small button offers the way back. No arrow nags
-    const n = this.nearLine(); this.off = !!n && n.d > OFF_LINE && !(wk && wk.active) && v.phase === 'playing' && !(v.quest && v.quest.outcome === 'won');
+    const n = this.nearLine(); this.offLine = !!n && n.d > OFF_LINE;   // for the rules (facts.offRoute): far from the line, walking or not
+    this.off = !!n && n.d > OFF_LINE && !(wk && wk.active) && v.phase === 'playing' && !(v.quest && v.quest.outcome === 'won');
     this.draw(dt);
   }
   frame() {
@@ -341,6 +345,10 @@ export class Quest {
     if (this.act === 'open' && this.at) return this.open(this.at);
     return false;
   }
+  // A place's own door prompt (props.js "Go in" or "Look"), shown only where the place has no marker: the two places the route
+  // hides on the finish corner (session 71). It opens the standard scene panel, as every place off the route does in version 7;
+  // only a place the rules have no scene for (no dishes, no scene of its own) still gets its look card (fallback).
+  door(pl, fallback) { return this.open({ id: pl.id, sceneId: pl.id, x: pl.door[0], y: pl.door[1] }) || (fallback(), false); }
   open(t) { // t: a target, or { sceneId, x, y } for a street thing
     const sv = api.openScene(t.sceneId || t.id); if (!sv) return false;
     if (this.sel && t.id && t.id !== this.sel) this.clear();                        // you stopped somewhere else on the way: that walk is over

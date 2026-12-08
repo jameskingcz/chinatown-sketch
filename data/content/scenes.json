@@ -4,7 +4,7 @@
   "name": "The Chinatown Supper Run",
   "tapHint": "tap me",
   "swapNote": "It is Monday and Yaowarat's street food is having a lie-in. Supper is hand-pulled noodles instead.",
-  "win": "Quest done! Three boxes ticked, one very full tourist. Send your postcard now, or keep eating until half past six.",
+  "win": "Supper Run done! Three stops ticked, one very full tourist. Send your postcard now, or keep eating until 18:30.",
   "cutCards": [
    "hostel-terrace-intel",
    "last-boat",
@@ -238,7 +238,7 @@
    "knock": "One knock too many. The day ends here, limping.",
    "stomach": "Your stomach has cancelled supper, and the rest of the day with it."
   },
-  "late": "Getting late. Supper by half past six, or the day ends hungry."
+  "late": "Getting late. Supper by 18:30, or the day ends hungry."
  },
  "guide": {
   "opening": {
@@ -817,7 +817,7 @@
        "why": "shade",
        "result": "Ninety seconds of studying the drinks fridge with great seriousness. The fridge is not fooled. Nor is the person at the till.",
        "every_min": 20,
-       "again": "The person at the till remembers you. Try again later.",
+       "again": "The person at the till remembers you. Come back later.",
        "shade_cap": true,
        "tip": {
         "text": "A minute of free cold beats pushing on in the heat. Buy a water now and then, so it stays free.",
@@ -1064,7 +1064,7 @@
       "choices": [
        {
         "label": "Wait",
-        "shows": "1 min · safe",
+        "shows": "safe",
         "result": "It goes by in a blur of fairy lights and bass. The driver waves. His passenger films you. You are now in a stranger's holiday video, doing nothing, quite well.",
         "tip": {
          "text": "Traffic drives on the left here, so it comes from the side you are not watching. Look right first, then left, then right again.",
@@ -1076,7 +1076,7 @@
        },
        {
         "label": "Dash for it",
-        "shows": "Risky · it is too close and will not stop",
+        "shows": "Risky · it will not stop",
         "result": "You jump back. Your left flip-flop does not. Last seen heading for Hua Lamphong at speed.",
         "risk": true,
         "bad": true,

@@ -16,7 +16,9 @@ const coarse = matchMedia('(pointer: coarse)').matches || q.get('touch');
 // on a phone on its side (2 at 844 by 321, the size that counts: James's iPhone 12 in Safari with the bar; 2 at 693 by 263, 3 at 844 by 390), about 180 on a desk screen (4 at 1280 by 720). The walker is
 // about 28 world pixels tall: 56 px of 263, a fifth of the height.
 // Drawn at the screen's own resolution (up to 2x) so a phone is not soft; CSS size stays the visible area.
-const DPR = Math.min(2, Math.max(1, +q.get('dpr') || window.devicePixelRatio || 1));
+// The cap stays at 2 (session 68: measured, see NOTES.md). Testing only: ?debug=1&maxdpr=3 lifts it, to compare on a real 3x phone.
+const DPR_CAP = (q.get('debug') && +q.get('maxdpr')) || 2;
+const DPR = Math.min(DPR_CAP, Math.max(1, +q.get('dpr') || window.devicePixelRatio || 1));
 const zoomFor = (h, touch) => (touch ? Math.max(2, Math.round(h / 131)) : Math.max(2, Math.floor(h / 160)));
 const seen = () => ({ w: stage.clientWidth || innerWidth, h: stage.clientHeight || innerHeight });
 const fit = () => { const v = seen(), z = (q.get('z') ? +q.get('z') : zoomFor(v.h, coarse)) * DPR; return { z, w: Math.round(v.w * DPR), h: Math.round(v.h * DPR) }; };
@@ -86,7 +88,7 @@ const hudFit = () => ui.resize();
 const seedText = q.get('seed') || gameOpts.date; let seedNum = 7; for (const ch of seedText) seedNum = (Math.imul(seedNum, 31) + ch.charCodeAt(0)) | 0;
 const lines = {}; for (const [k, hz] of Object.entries(content.extras.hazards)) lines[k] = (hz.idle || []).map((t) => t.toUpperCase().replace(/[^A-Z0-9 .,!?':\-]/g, ''));   // what characters mutter comes from the content, not from the world
 if (content.extras.hazards.trouser_seller.idleAfter) lines.trouser_seller_after = content.extras.hazards.trouser_seller.idleAfter.map((t) => t.toUpperCase().replace(/[^A-Z0-9 .,!?':\-]/g, ''));
-const opts = { signScale: 1, zoom: f.z, seedNum: Math.abs(seedNum) || 7, lines, x: q.get('x') ? +q.get('x') : undefined, y: q.get('y') ? +q.get('y') : undefined, demo: !!q.get('demo'),
+const opts = { signScale: 1, zoom: f.z, seedNum: Math.abs(seedNum) || 7, lines, x: q.get('x') ? +q.get('x') : undefined, y: q.get('y') ? +q.get('y') : undefined, demo: !!q.get('demo'), noFade: !!(q.get('debug') && q.get('nofade')),   // noFade: testing only, the "before" count of signs over the walker
   sceneNames: Object.fromEntries(((content.scenes && content.scenes.scenes) || []).filter((sc) => sc.thing).map((sc) => [sc.thing, sc.name])) };
 game.scene.add('world', WorldScene, true, { world, ui, opts });
 game.events.once('step', () => {

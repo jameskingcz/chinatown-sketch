@@ -7,7 +7,7 @@ const PINS = {
   shop: '<svg viewBox="0 0 24 24"><path d="M3.500 9.500h17L19 4.500H5z" fill="#fff"/><path d="M5 9.500V20h14V9.500M10 20v-6h4v6" fill="none"/></svg>',
   lizard: '<svg viewBox="0 0 24 24"><path d="M3 15c2-4 5-1 8-3 2-1.500 4-3 8-2.500 2 .3 2 2.500 0 2.800-3 .4-4 2.200-7 3.200-3 1-5-1.500-9-.5z" fill="#9fb35a"/><path d="M9 12.500l-2-3M14 14.500l1 3" fill="none"/></svg>',
 };
-import { stripModel, chipText, purseText, underRow, itinMayShut, ITIN_GRACE_MS } from './strip.js';
+import { stripModel, chipText, purseText, underRow, itinMayShut, ITIN_GRACE_MS, moreBelow, MISSED_WORD } from './strip.js';
 
 // Where the edge arrow may sit, top to bottom (centre y): under the strip and buttons, above the prompt band, and above a
 // pop-up line if one is showing (floorTop: its top edge, or null). Never inside out.
@@ -82,7 +82,11 @@ export function createQuestHud(root, { el, esc, clock, onGo, onPrompt, onAlt, on
   // One line, top left: "0/3 · Slurp something". A tap opens the itinerary (the stops with their ticks, the optional goose and
   // whether it can still be had, the purse); a second tap, or a tap anywhere else, closes it. A tap on a stop walks the next leg.
   let sKey = '', itinOn = false, shutAt = -1e9, autoT = 0, itinTouchAt = -1e9, itinDown = false;
-  const openItin = (auto) => { clearTimeout(autoT); if (!itinOn) { itinOn = true; itin.classList.add('on'); chip.classList.add('open'); chip.setAttribute('aria-expanded', 'true'); } if (auto) autoT = setTimeout(autoShut, auto); };
+  const openItin = (auto) => { clearTimeout(autoT); if (!itinOn) { itinOn = true; itin.classList.add('on'); chip.classList.add('open'); chip.setAttribute('aria-expanded', 'true'); markMore(); } if (auto) autoT = setTimeout(autoShut, auto); };
+  // where the itinerary scrolls, a cue at its foot says so while there is more below (session 68; strip.js moreBelow)
+  function markMore() { itin.classList.toggle('more', itinOn && moreBelow(itin)); }
+  itin.addEventListener('scroll', markMore, { passive: true });
+  if (typeof ResizeObserver === 'function') new ResizeObserver(markMore).observe(itin);
   // shutting by itself waits while a finger is on the itinerary or has just been (cold review: the row tap must not land on the street)
   function autoShut() { if (!itinOn) return; if (itinMayShut({ now: performance.now(), touchedAt: itinTouchAt, down: itinDown })) closeItin(); else autoT = setTimeout(autoShut, ITIN_GRACE_MS); }
   itin.addEventListener('pointerdown', () => { itinDown = true; itinTouchAt = performance.now(); });
@@ -97,7 +101,8 @@ export function createQuestHud(root, { el, esc, clock, onGo, onPrompt, onAlt, on
     if (key === sKey) return; sKey = key;
     chip.innerHTML = `<b>${m.done}/${m.of}</b><span>${esc(chipText(m))}</span><i class="chev" aria-hidden="true"></i>`;
     chip.classList.toggle('won', m.won);
-    itin.innerHTML = `<b class="it-name">${esc(m.title)}</b><ol>${m.rows.map((r) => `<li data-sq="${r.n}" data-go="${esc(r.id)}" class="${r.done ? 'done' : ''}${r.next ? ' next' : ''}"><i class="box">${r.done ? '' : r.n}</i><span>${esc(r.text)}</span>${r.from ? `<em>${esc(r.from)}</em>` : ''}</li>`).join('')}</ol>${m.detour ? `<button type="button" class="it-det${m.detour.gone ? ' gone' : ''}" data-go="${esc(m.detour.id)}"><b>Optional</b> ${esc(m.detour.note)}${m.detour.word ? ` <i>${esc(m.detour.word)}</i>` : ''}</button>` : ''}<p class="it-purse">${purse ? `<span>Purse</span> <b>${esc(purse)}</b> left` : ''}${m.late ? '<em class="late on">Supper at risk</em>' : ''}</p>${m.note ? `<small class="it-note">${esc(m.note)}</small>` : ''}`;
+    itin.innerHTML = `<b class="it-name">${esc(m.title)}</b><ol>${m.rows.map((r) => `<li data-sq="${r.n}" data-go="${esc(r.id)}" class="${r.done ? 'done' : ''}${r.missed ? ' missed' : ''}${r.next ? ' next' : ''}"><i class="box">${r.done ? '' : r.n}</i><span>${esc(r.text)}</span>${r.missed ? `<em>${esc(MISSED_WORD)}</em>` : r.from ? `<em>${esc(r.from)}</em>` : ''}</li>`).join('')}</ol>${m.detour ? `<button type="button" class="it-det${m.detour.gone ? ' gone' : ''}" data-go="${esc(m.detour.id)}"><b>Optional</b> ${esc(m.detour.note)}${m.detour.word ? ` <i>${esc(m.detour.word)}</i>` : ''}</button>` : ''}<p class="it-purse">${purse ? `<span>Purse</span> <b>${esc(purse)}</b> left` : ''}${m.late ? '<em class="late on">Supper at risk</em>' : ''}</p>${m.note ? `<small class="it-note">${esc(m.note)}</small>` : ''}`;
+    markMore();
   }
   // A box has been ticked: the chip jumps (called when nothing is covering it).
   function stampBox() { chip.classList.remove('bump'); void chip.offsetWidth; chip.classList.add('bump'); }

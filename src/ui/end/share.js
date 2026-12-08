@@ -39,7 +39,7 @@ export function shareNow({ file, blob, result, nav = globalThis.navigator, touch
   try { started = nav.share({ files: [file], title: result.title, text: result.shareText }); } catch { return Promise.resolve(fallback()); }
   return Promise.resolve(started).then(() => 'shared', (e) => (e && e.name === 'AbortError' ? 'cancelled' : fallback()));
 }
-export const SHARE_WORDS = { shared: 'Shared', cancelled: null, downloading: 'The picture is downloading', hold: 'Press and hold the picture to save it' };
+export const SHARE_WORDS = { shared: 'Shared', cancelled: null, downloading: 'The postcard is downloading', hold: 'Press and hold the postcard' };
 
 export async function copyText(text, nav = globalThis.navigator, doc = globalThis.document) {
   try { if (nav && nav.clipboard && nav.clipboard.writeText) { await nav.clipboard.writeText(text); return true; } } catch { /* fall through */ }

@@ -15,7 +15,12 @@ export const HEALTH_LOW_REARM = 45;      // the warning can come again once you 
 export const HEALTH_STEP = 15;           // nearly gone: the step scene (sit, or push on), once a day
 export const RISK_WELL_AT = 50;          // a risky choice goes well at or above this, badly below it. No dice
 export const HEALTH_LINE_GAP = 20;       // game minutes between two showings of the same small line by the bar
-export const SHADE_CAP = 60;             // standing in the shade restores up to here; water, food and a seat do the rest
+export const OFF_ROUTE_SUN = 0.5;        // the sun's part of the drain while the screen says you are well off the drawn line (facts.offRoute). 1: no easing. 0.5: option B, adopted 8 Dec 2026
+// A stop its own place can no longer do today is missed and skipped (session 71, James), Monday included (the team, 8 Dec:
+// on a Monday at 18:04 the old alternative, Hong Sieng Kong for "Something cold", was 20 min away and its drink ended the
+// day without supper). true would bring back session 70's alternative on Mondays: another place where eating ticks that box.
+export const KEEP_ALT_ON_MONDAY = false;
+export const SHADE_CAP = 60;            // standing in the shade restores up to here; water, food and a seat do the rest
 // A prompt waiting for the player (a kerb's Cross or Wait, "Walk on", "Go in" at a door): standing there costs nothing for this
 // many real seconds (fix pass 2). Waiting at a kerb for a gap is not dawdling; standing about long after the prompt came up is.
 export const PROMPT_HOLD_SECONDS = 12;

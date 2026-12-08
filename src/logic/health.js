@@ -12,7 +12,7 @@ export const SHADE_REST = 0.25;     // standing still in the shade
 export const INDOORS_REST = 0.3;
 
 // { rate, why }: why is the small line the bar may show (sun, standing, thirst, shade) or null.
-export function healthRate({ inSun = false, indoors = false, airCon = false, moving = false, minute, weather = 'hot', stillSeconds = 0, health = 100 }) {
+export function healthRate({ inSun = false, indoors = false, airCon = false, moving = false, minute, weather = 'hot', stillSeconds = 0, health = 100, sunScale = 1 }) {   // sunScale: dials OFF_ROUTE_SUN while off the line (1 = no change)
   if (airCon) return { rate: AIRCON_RATE, why: 'shade' };
   if (indoors) return { rate: INDOORS_REST, why: 'shade' };
   const heat = heatAt(minute);
@@ -20,7 +20,7 @@ export function healthRate({ inSun = false, indoors = false, airCon = false, mov
   const sunny = inSun && weather !== 'rain' && sunAt(minute).elevation > 0;
   if (sunny) {
     const standing = !moving && stillSeconds > STANDING_GRACE;
-    return { rate: -(THIRST + SUN * (standing ? 1 + STANDING_EXTRA : 1)) * heat * sky, why: standing ? 'standing' : 'sun' };
+    return { rate: -(THIRST + SUN * sunScale * (standing ? 1 + STANDING_EXTRA : 1)) * heat * sky, why: standing ? 'standing' : 'sun' };
   }
   if (!moving) return health < SHADE_CAP ? { rate: SHADE_REST, why: 'shade' } : { rate: 0, why: null };
   return { rate: -THIRST * heat * sky, why: 'thirst' };

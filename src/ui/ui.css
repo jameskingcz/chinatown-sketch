@@ -11,24 +11,8 @@ html, body { margin: 0; height: 100%; width: 100%; background: #1a1a1a; overflow
 #ui { position: absolute; inset: 0; pointer-events: none; }
 #ui button:where(:not(.end-btn)) { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }   /* the end screen's buttons bring their own type and colour (end.css); this rule used to paint 'Play again' ink on ink */
 
-/* HUD in frame C: rounded white pills with an ink line. Insets keep it clear of a notch. */
-.hud { position: absolute; left: max(8px, var(--sal)); top: max(6px, var(--sat)); display: flex; gap: 6px; z-index: 5; flex-wrap: wrap; max-width: calc(100vw - 230px); }
-.hud-r { position: absolute; right: max(8px, var(--sar)); top: max(6px, var(--sat)); display: flex; gap: 6px; z-index: 6; }
-.pill { background: #fff; border: 3px solid #1f1a24; border-radius: 14px; padding: 3px 11px; min-height: 32px; display: flex; align-items: center; gap: 7px; font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 19px; line-height: 1; color: #1f1a24; box-sizing: border-box; box-shadow: 0 3px 0 rgba(31,26,36,.25); }
-.pill span { font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--coral); }
-.pill .num { font: inherit; letter-spacing: 0; color: inherit; text-transform: none; }
-.pill .sun { width: 15px; height: 15px; border-radius: 50%; background: #f6c443; border: 3px solid #1f1a24; display: inline-block; } .pill .sun.moon { background: #cfd8dc; }
-.pill .star { color: #f6b800; font-style: normal; -webkit-text-stroke: 1px #1f1a24; }
-.bars { display: flex; gap: 3px; } .bars i { width: 13px; height: 9px; border-radius: 3px; background: #e7e0d6; } .bars i.on { background: var(--coral); } .bars.tum i.on { background: #f6c443; } .bars i.low { background: #d6402f; }
-.pill.bump { animation: bump .35s; } @keyframes bump { 30% { transform: scale(1.22) rotate(-3deg); } 60% { transform: scale(.94); } }
-.rbtn { pointer-events: auto; min-width: 46px; min-height: 40px; justify-content: center; font-family: 'Jost', sans-serif !important; font-size: 15px !important; font-weight: 600; }
-.rbtn.active { background: #f6c443; } .rbtn.off { color: #b9b2ab !important; text-decoration: line-through; }
-.grid { display: grid; grid-template-columns: repeat(3, 6px); gap: 2px; } .grid u { width: 6px; height: 6px; border-radius: 1px; background: #d9d2c9; } .grid u.on { background: var(--coral); }
-.street { position: absolute; left: 50%; top: max(52px, calc(var(--sat) + 46px)); transform: translate(-50%, -8px); opacity: 0; transition: opacity .4s, transform .4s; white-space: nowrap; z-index: 4; }
-.street.on { opacity: 1; transform: translate(-50%, 0); }
-.bingo-stamp { position: absolute; left: 50%; top: 34%; transform: translate(-50%, -50%) scale(0) rotate(-8deg); border: 5px solid var(--coral); color: var(--coral); background: rgba(255,255,255,.94); border-radius: 12px; padding: 8px 22px; text-align: center; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: 0; z-index: 7; }
-.bingo-stamp b { display: block; font-size: clamp(20px, 5vh, 34px); } .bingo-stamp span { font-size: 13px; letter-spacing: .02em; text-transform: none; color: #1f1a24; }
-.bingo-stamp.go { animation: stamp 1.7s; } @keyframes stamp { 0% { transform: translate(-50%, -50%) scale(2.6) rotate(-8deg); opacity: 0; } 12% { transform: translate(-50%, -50%) scale(.92) rotate(-8deg); opacity: 1; } 20% { transform: translate(-50%, -50%) scale(1.06) rotate(-8deg); } 28%, 80% { transform: translate(-50%, -50%) scale(1) rotate(-8deg); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1) rotate(-8deg); opacity: 0; } }
+/* the number and health bars nudge when they change (.n-score.bump, .n-health.heal below) */
+@keyframes bump { 30% { transform: scale(1.22) rotate(-3deg); } 60% { transform: scale(.94); } }
 .logo { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(34px, 11vh, 68px); line-height: 1; color: #1f1a24; }
 .logo small { display: block; font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--coral); margin-bottom: 4px; }
 .logo em { display: block; font-family: 'Noto Sans Thai', sans-serif; font-style: normal; font-weight: 700; font-size: .32em; color: #1d4f91; margin-top: 6px; }
@@ -36,11 +20,6 @@ html, body { margin: 0; height: 100%; width: 100%; background: #1a1a1a; overflow
 /* floating stick */
 .stick { position: absolute; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; border: 3px solid rgba(255,255,255,.75); background: rgba(26,26,26,.18); display: none; box-sizing: border-box; }
 .stick i { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: rgba(255,255,255,.9); border: 3px solid var(--ink); box-sizing: border-box; }
-
-/* toast: one line of joke over the world, no pause */
-.toast { position: absolute; left: 50%; bottom: max(10px, var(--sab)); transform: translate(-50%, 20px); max-width: min(92vw, 640px); background: #fff; border-radius: 14px; border: 3px solid var(--ink); border-left: 10px solid var(--coral);
-  padding: 8px 14px; font-size: clamp(14px, 2.2vw, 19px); font-weight: 500; line-height: 1.3; box-shadow: 4px 4px 0 rgba(26,26,26,.35); opacity: 0; transition: opacity .18s, transform .18s; }
-.toast.on { opacity: 1; transform: translate(-50%, 0); }
 
 /* overlays and the card (style C: clean white, ink and coral) */
 .veil { z-index: 20; position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(26,20,34,.62); pointer-events: auto; padding: 10px; box-sizing: border-box; }
@@ -78,16 +57,12 @@ html, body { margin: 0; height: 100%; width: 100%; background: #1a1a1a; overflow
 .stamp { display: inline-block; border: 3px solid var(--coral); color: var(--coral); font-weight: 600; letter-spacing: .2em; padding: 2px 12px; transform: rotate(-3deg); font-size: 15px; }
 .credit { font-size: 12px; color: var(--muted); }
 
-/* bingo and map */
-.bingo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.bingo div { border: 2px solid var(--ink); padding: 6px; min-height: clamp(40px, 13vh, 76px); font-size: clamp(12px, 2.5vh, 16px); font-weight: 500; line-height: 1.2; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--panel); }
-.bingo div.done { background: var(--coral); color: #fff; }
+/* the map */
 .mapbox { position: absolute; inset: 0; display: none; pointer-events: none; overflow: hidden; background: rgba(250,247,244,.5); }
 .mapbox.on { display: block; }
 .map-inner { position: absolute; left: 0; top: 0; opacity: .93; }
 .map-base { width: 100%; height: 100%; display: block; }
 .pin { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 3px solid var(--ink); background: #f6c443; pointer-events: auto; padding: 0; font-weight: 600; font-size: 14px !important; line-height: 1; box-sizing: border-box; }
-.pin-s { background: #fff; width: 22px; height: 22px; margin: -11px 0 0 -11px; } .pin-q { background: #cfc8c2; } .pin-t { background: #22577a; color: #fff !important; width: 36px; height: 36px; margin: -18px 0 0 -18px; z-index: 2; }
 .pin:hover, .pin:focus-visible { outline: 3px solid var(--coral); }
 .me { position: absolute; width: 18px; height: 18px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--coral); border: 3px solid #fff; box-shadow: 0 0 0 3px var(--ink); animation: me 1s infinite alternate; z-index: 3; }
 @keyframes me { to { transform: scale(1.35); } }
@@ -101,29 +76,13 @@ html, body { margin: 0; height: 100%; width: 100%; background: #1a1a1a; overflow
 /* keyboard players: number the choices */
 @media (pointer: fine) { .btns { counter-reset: b; } .btns .btn { counter-increment: b; } .btns .btn:not(:only-child)::before { content: counter(b); display: inline-block; min-width: 1.3em; margin-right: .5em; border: 1px solid currentColor; font-size: 12px; line-height: 1.3em; opacity: .7; vertical-align: 1px; } }
 
-/* short screens (a phone on its side): smaller pills, no labels */
-@media (max-height: 480px) { .pill { font-size: 15px; min-height: 28px; padding: 2px 8px; border-width: 2.5px; gap: 5px; } .hud .pill span:not(.num) { display: none; } .bars i { width: 10px; height: 8px; } .rbtn { min-width: 44px; min-height: 38px; } .street { top: max(40px, calc(var(--sat) + 36px)); } }
 .rotate { z-index: 30; } .mapbox { z-index: 3; }
 
 /* ---------- the quest loop (round 2) ---------- */
-/* The strip: the point of the day, always top left. Hearts and the rest sit beside it. */
-.quest { position: absolute; left: max(8px, var(--sal)); top: max(6px, var(--sat)); z-index: 6; width: 236px; box-sizing: border-box; background: #fff; border: 3px solid #1f1a24; border-radius: 14px; padding: 6px 10px 7px; box-shadow: 0 3px 0 rgba(31,26,36,.25); color: #1f1a24; }
-.quest .q-name { display: flex; align-items: baseline; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--coral); margin-bottom: 3px; white-space: nowrap; }
-.quest ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
-.quest li { display: flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 600; line-height: 1.15; white-space: nowrap; }
-.quest li em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--muted); border: 1.5px solid #cfc8c2; border-radius: 6px; padding: 0 4px; margin-left: auto; }
+/* the tick box (the itinerary's rows and the quest-done card) */
 .box { flex: 0 0 auto; width: 17px; height: 17px; border: 2.5px solid #1f1a24; border-radius: 5px; background: #fff6e4; box-sizing: border-box; position: relative; display: inline-block; }
 .done .box, .win-boxes .box { background: #f6c443; } .done .box::after, .win-boxes .box::after { content: ''; position: absolute; left: 3.5px; top: -4px; width: 6px; height: 12px; border: solid var(--coral); border-width: 0 3.5px 3.5px 0; transform: rotate(40deg); }
-.quest li.done span { color: #8a8480; text-decoration: line-through; text-decoration-thickness: 1.5px; }
-.quest li.thud .box { animation: thud .7s; } @keyframes thud { 0% { transform: scale(3.2) rotate(-20deg); opacity: 0; } 35% { transform: scale(.8) rotate(4deg); opacity: 1; } 55% { transform: scale(1.25); } 100% { transform: none; } }
-.quest.bump { animation: bump .45s; } .quest.won { border-color: #1f1a24; background: #fff3c9; }
-.quest .q-note { display: block; font-size: 11px; line-height: 1.25; color: var(--muted); margin-top: 4px; white-space: normal; }
-.hud { left: calc(max(8px, var(--sal)) + 244px); max-width: calc(100vw - 244px - 190px); }
-.hearts { gap: 3px; padding: 3px 8px; } .hearts svg { width: 22px; height: 20px; display: block; overflow: visible; }
-.h-bg { fill: #efe6dc; } .h-fill { fill: var(--coral); } .h-line { fill: none; stroke: #1f1a24; stroke-width: 2.2; stroke-linejoin: round; }
-.hearts.knock { animation: knock .5s; } @keyframes knock { 15% { transform: translateX(-5px) rotate(-5deg); } 30% { transform: translateX(5px) rotate(5deg); } 45% { transform: translateX(-4px); } 60% { transform: translateX(4px); } 80% { transform: translateX(-2px); } }
-.hearts.heal { animation: bump .45s; }
-.bingo-stamp.gold { border-color: #1f1a24; background: #f6c443; color: #1f1a24; } .bingo-stamp.gold span { font-weight: 700; }
+@keyframes knock { 15% { transform: translateX(-5px) rotate(-5deg); } 30% { transform: translateX(5px) rotate(5deg); } 45% { transform: translateX(-4px); } 60% { transform: translateX(4px); } 80% { transform: translateX(-2px); } }   /* .n-health.knock */
 
 /* markers over places: a pin, and for a quest place the box it would tick */
 .markers { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
@@ -140,24 +99,9 @@ html, body { margin: 0; height: 100%; width: 100%; background: #1a1a1a; overflow
 .mk-quest.hint .mk-tag { font-size: 16px; padding: 3px 10px; } .mk-quest.hint .mk-pin { width: 46px; height: 46px; } .mk-quest.hint .mk-pin svg { width: 26px; height: 26px; }
 .mk-closed .mk-pin { width: 24px; height: 24px; background: #cfd4d8; border-radius: 7px; transform: none; margin-bottom: 3px; box-shadow: 0 2px 0 rgba(31,26,36,.3); } .mk-closed .mk-pin svg { transform: none; width: 18px; height: 18px; stroke-width: 1.8; }
 .mk-closed .mk-tag { font-size: 11px; padding: 0 5px; border-width: 2px; background: #eceff1; color: #5a5560; } .mk-closed.q .mk-tag { background: #ffe9a8; color: #1f1a24; } .mk-closed.q .mk-pin { background: #ffe9a8; }
-.mk.cold .mk-pin { background: #cfefff; } .mk.cold .mk-pin svg { fill: none; } .mk.liz .mk-pin { background: #dbe8b4; width: 34px; height: 34px; } .mk.liz .mk-pin svg { width: 22px; height: 22px; fill: none; }
+.mk.liz .mk-pin { background: #dbe8b4; width: 34px; height: 34px; } .mk.liz .mk-pin svg { width: 22px; height: 22px; fill: none; }
 .mk.sel .mk-tag { background: #1f1a24; color: #fff; font-size: 14px; } .mk.sel .mk-tag b { color: #f6c443; margin-left: 4px; } .mk.sel .mk-in { z-index: 3; }
 .mk:focus-visible .mk-pin, .mk-in:hover .mk-pin { outline: 3px solid var(--coral); outline-offset: 2px; }
-
-/* the arrow at the screen edge: where the nearest quest place is, and how long on foot */
-.edge { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: auto; display: flex; align-items: center; gap: 7px; background: #fff; border: 3px solid #1f1a24 !important; border-radius: 16px; padding: 5px 12px 5px 6px; box-shadow: 0 3px 0 rgba(31,26,36,.3); text-align: left; max-width: 330px; white-space: nowrap; }
-.edge.gold { background: #f6c443; animation: edge 1s ease-in-out infinite alternate; } @keyframes edge { to { box-shadow: 0 3px 0 rgba(31,26,36,.3), 0 0 0 7px rgba(246,196,67,.45); } }
-.edge .ar { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: #1f1a24; display: flex; align-items: center; justify-content: center; } .edge .ar svg { width: 20px; height: 20px; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.edge b { display: block; font-size: 15px; font-weight: 700; line-height: 1.15; } .edge small { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.2; color: #4a4450; overflow: hidden; text-overflow: ellipsis; }
-.edge > span { min-width: 0; } .edge { max-width: min(380px, calc(100vw - 24px)); min-height: 48px; box-sizing: border-box; }
-
-/* the prompt at your feet */
-.prompt { position: absolute; left: 50%; bottom: max(14px, var(--sab)); transform: translate(-50%, 30px); opacity: 0; pointer-events: none; z-index: 6; background: var(--coral); color: #fff !important; border: 3px solid #1f1a24 !important; border-radius: 16px; padding: 8px 18px; min-height: 48px; box-shadow: 0 4px 0 #1f1a24; text-align: center; transition: opacity .15s, transform .15s; display: flex; align-items: center; gap: 10px; }
-.prompt.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; animation: nudge 1.1s ease-in-out infinite alternate; } @keyframes nudge { to { transform: translate(-50%, -4px); } }
-.prompt b { font-size: 19px; font-weight: 700; letter-spacing: .02em; } .prompt small { font-size: 13px; font-weight: 500; opacity: .95; }
-.prompt kbd { display: none; font: inherit; font-size: 11px; font-weight: 700; border: 2px solid #fff; border-radius: 6px; padding: 0 6px; opacity: .9; } @media (pointer: fine) { .prompt kbd { display: inline-block; } }
-.prompt.walk { background: #1f1a24; } .prompt.cross { background: #f6c443; color: #1f1a24 !important; } .prompt.cross kbd { border-color: #1f1a24; }
-.toast { bottom: max(74px, calc(var(--sab) + 64px)); }
 
 /* the close-up scene: a picture you have stepped into, and what you do there */
 .veil.scene { background: rgba(26,20,34,.5); padding: 8px; animation: veilin .25s; } @keyframes veilin { from { background: rgba(26,20,34,0); } }
@@ -204,18 +148,17 @@ html, body { margin: 0; height: 100%; width: 100%; background: #1a1a1a; overflow
 .ch-l { font-size: clamp(15px, 3.4vh, 18px); font-weight: 700; line-height: 1.2; display: flex; align-items: center; gap: 7px; }
 .ch-line { font-size: clamp(12.5px, 2.8vh, 14.5px); line-height: 1.25; color: #4a4450; } .ch-why { font-size: 13px; font-weight: 600; color: var(--red); line-height: 1.25; }
 .ch-p { display: flex; flex-wrap: wrap; gap: 4px; } .ch-p i, .chips span { font-style: normal; font-size: 12px; font-weight: 700; padding: 1px 7px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
-.ch-p i u { text-decoration: none; font-weight: 500; color: var(--muted); font-size: 10.5px; } .ch-p i.tick, .chips .tick { background: #f6c443; } .ch-p i.sq, .chips .sq { background: #ffe1dc; }
+.ch-p i u { text-decoration: none; font-weight: 500; color: var(--muted); font-size: 10.5px; } .ch-p i.tick, .chips .tick { background: #f6c443; }
 .ch-p .tum b { width: 22px; height: 7px; border-radius: 3px; background: linear-gradient(90deg, #f6c443 var(--f), #e7e0d6 var(--f)); border: 1.5px solid var(--ink); }
 #ui .ch[disabled] { background: #eceae7; color: #8a8480; box-shadow: none; cursor: default; border-color: #b9b2ab; } #ui .ch[disabled] .ch-p { opacity: .55; }
 .warn { width: 21px; height: 19px; flex: 0 0 auto; } .warn path { fill: #f6c443; stroke: #1f1a24; stroke-width: 1.8; stroke-linejoin: round; } .warn .w2 { fill: none; stroke-linecap: round; stroke-width: 2; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; } .chips span { font-size: clamp(13px, 2.9vh, 15px); padding: 3px 10px; animation: chip .4s cubic-bezier(.2,.8,.3,1.4) both; animation-delay: calc(var(--i) * .18s + .15s); }
 @keyframes chip { from { transform: scale(0) rotate(-12deg); opacity: 0; } } .chips .good { border-color: #2d6a4f; color: #2d6a4f; } .chips .bad { border-color: var(--red); color: var(--red); } .chips .tick { font-size: clamp(14px, 3.2vh, 17px); }
 .chips .hrt { width: 15px; height: 14px; } .chips .hrt path { fill: currentColor; } .chips .souv { background: #e9f4ee; } .chips .souv canvas { width: 24px !important; height: 24px !important; margin: -3px 0; }
-.sp-opens { display: flex; align-items: center; gap: 8px; font-weight: 700; } .sp-opens .shut, .edge i.shut { width: 20px; height: 18px; border: 2.5px solid var(--ink); border-radius: 4px; background: repeating-linear-gradient(#cfd4d8 0 3px, #8a8f98 3px 4.5px); display: inline-block; }
+.sp-opens { display: flex; align-items: center; gap: 8px; font-weight: 700; } .sp-opens .shut { width: 20px; height: 18px; border: 2.5px solid var(--ink); border-radius: 4px; background: repeating-linear-gradient(#cfd4d8 0 3px, #8a8f98 3px 4.5px); display: inline-block; }
 @media (pointer: fine) { .ch-list { counter-reset: c; } .ch-row > .ch:first-child { counter-increment: c; padding-left: 38px; } .ch-row > .ch:first-child::before { content: counter(c); position: absolute; left: 10px; top: 9px; width: 19px; height: 19px; border: 2px solid currentColor; border-radius: 6px; font-size: 12px; font-weight: 700; line-height: 19px; text-align: center; opacity: .6; } }
 @media (max-height: 480px) { .sp { height: 100%; border-width: 3px; padding: 6px; gap: 8px; } .sp-left { flex-basis: 46%; } .sp-pic { border-width: 3px; } .sp-head h2 { font-size: 19px; } #ui .ch { padding: 5px 10px; min-height: 44px; } .sp-content .tip { padding: 6px 10px; }
-  .quest { width: 238px; padding: 4px 8px 5px; border-width: 2.5px; } .quest .q-name { font-size: 9.5px; letter-spacing: .08em; margin-bottom: 2px; } .quest li { font-size: 14px; gap: 6px; } .quest ol { gap: 2px; } .box { width: 15px; height: 15px; } .done .box::after, .win-boxes .box::after { left: 2.5px; top: -4px; }
-  .hud { left: calc(max(8px, var(--sal)) + 245px); max-width: calc(100vw - 245px - 156px); } .quest li em { font-size: 10.5px; padding: 0 3px; } .hearts svg { width: 19px; height: 17px; } .prompt { min-height: 44px; padding: 6px 16px; } .prompt b { font-size: 17px; } }
+  .box { width: 15px; height: 15px; } .done .box::after, .win-boxes .box::after { left: 2.5px; top: -4px; } }
 
 /* quest done, and the beat before a lost day's postcard */
 .win { width: min(600px, 100%); } .win-boxes { display: flex; flex-wrap: wrap; gap: 6px 16px; font-weight: 700; font-size: clamp(15px, 3.4vh, 19px); } .win-boxes span { display: inline-flex; align-items: center; gap: 7px; } .win h2 { color: var(--coral); }
@@ -223,12 +166,8 @@ html, body { margin: 0; height: 100%; width: 100%; background: #1a1a1a; overflow
 .losebeat p { margin: 0; max-width: min(620px, 88vw); background: #fff; border: 4px solid #1f1a24; border-radius: 16px; padding: 10px 16px; font-size: clamp(15px, 3.6vh, 20px); line-height: 1.35; text-align: center; box-shadow: 5px 5px 0 rgba(26,26,26,.45); }
 .lb-ico { background: #fff6e4; border: 5px solid #1f1a24; border-radius: 50%; padding: 12px; box-shadow: 5px 5px 0 rgba(26,26,26,.45); line-height: 0; animation: spin 2.2s cubic-bezier(.3,.5,.4,1) both; } @keyframes spin { 0% { transform: translate(-46vw, 30vh) rotate(0) scale(.5); } 60% { transform: translate(6vw, -6vh) rotate(1400deg) scale(1.3); } 100% { transform: rotate(1810deg) scale(1); } }
 .losebeat.lizard .lb-ico { animation: plop 1.6s ease-out both; } @keyframes plop { 0% { transform: translateY(-50vh) rotate(-30deg); } 55% { transform: translateY(6vh) rotate(10deg); } 75% { transform: translateY(-3vh); } 100% { transform: none; } }
-.pin-q { background: #f6c443; width: 34px; height: 34px; margin: -17px 0 0 -17px; z-index: 2; animation: me 1s infinite alternate; } .pin-c { background: #cfd4d8; width: 24px; height: 20px; margin: -10px 0 0 -12px; border-radius: 6px; border-width: 2px; } .pin-c.q { background: #ffe9a8; } .pin-c small { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); font-size: 10px; font-weight: 700; background: rgba(255,255,255,.85); padding: 0 3px; border-radius: 4px; }
-.edge.edge-shut { background: #ffe9a8; } .edge i.shut { flex: 0 0 auto; }
 
-/* fix pass, 6 Dec: strip progress, the next-stop marker, the 7-Eleven doorway, choices that look like buttons, a quiet "Not now", a map you can drag */
-.quest .q-name span { overflow: hidden; text-overflow: ellipsis; } .quest .q-of { margin-left: auto; font-style: normal; font-size: 12px; letter-spacing: .02em; color: #1f1a24; background: #f6c443; border: 2px solid #1f1a24; border-radius: 7px; padding: 0 5px; line-height: 1.25; }
-.quest.won .q-name { font-size: 12.5px; letter-spacing: .06em; }
+/* fix pass, 6 Dec: the next-stop marker, the 7-Eleven doorway, choices that look like buttons, a quiet "Not now", a map you can drag */
 .mk.hint .mk-tag { background: #f6c443; font-size: 15px; padding: 2px 9px; } .mk.hint.wait .mk-tag { background: #ffe9a8; } .mk.hint .mk-in { z-index: 3; }
 .mk.shop .mk-pin { background: #fff; } .mk.shop .mk-pin svg { fill: none; }
 #ui .ch { background: #fff; border: 3px solid var(--ink); box-shadow: 0 4px 0 var(--ink); padding-right: 46px; gap: 4px; }
@@ -238,13 +177,10 @@ html, body { margin: 0; height: 100%; width: 100%; background: #1a1a1a; overflow
 .ch-go { position: absolute; right: 9px; top: 50%; margin-top: -14px; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); display: flex; align-items: center; justify-content: center; } .ch-go svg { width: 17px; height: 17px; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .ch-line { font-style: italic; }
 #ui .ch[disabled] { box-shadow: none; padding-right: 12px; }
-.sp-content .quiet-row { justify-content: flex-end; padding-top: 0; } #ui .sp-content .btn.quiet { flex: 0 0 auto; min-height: 36px; background: none; border: 0; color: var(--muted) !important; text-transform: none; letter-spacing: 0; font-size: 15px !important; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; padding: 4px 8px; }
+#ui .sp-content .btn.quiet { flex: 0 0 auto; min-height: 36px; background: none; border: 0; color: var(--muted) !important; text-transform: none; letter-spacing: 0; font-size: 15px !important; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; padding: 4px 8px; }
 #ui .sp-content .btn.quiet:hover, #ui .sp-content .btn.quiet:focus-visible { background: none; color: var(--ink) !important; }
 .map-inner { pointer-events: auto; touch-action: none; cursor: grab; } .map-inner:active { cursor: grabbing; }
 @media (pointer: fine) { #ui .ch-row > .ch:first-child { padding-left: 38px; } }   /* room for the number badge (the id rule above used to win) */
-.quest li em { flex: 0 0 auto; white-space: nowrap; } .quest li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-/* Session 63: on a laptop the strip is wide enough for its heading and "from 17:00" (they were cut short) */
-@media (min-height: 481px) { .quest { width: 296px; } .hud { left: calc(max(8px, var(--sal)) + 304px); max-width: calc(100vw - 304px - 190px); } }
 
 /* ---------- version 5 fix pass (6 Dec): things fit on a phone, and there is always a way back ---------- */
 /* cards and panels keep clear of a notch and the home bar */
@@ -269,56 +205,27 @@ html, body { margin: 0; height: 100%; width: 100%; background: #1a1a1a; overflow
 /* the gold tick lands, then tucks itself small into the bottom corner so the name board can be read */
 .sp-stamp { top: auto; bottom: 62%; } .sp-stamp.go { animation: slam .5s cubic-bezier(.2,.8,.3,1.3) forwards, tuck .45s ease-in-out 1.4s forwards; }
 @keyframes tuck { to { left: -3.5%; bottom: -2%; transform: rotate(-6deg) scale(.58); opacity: 1; } }
-/* a pop-up line never pokes out from under a card or a close-up; it is held and shown in full when the panel shuts (ui.js showToast) */
-#ui:has(.veil.on) .toast { visibility: hidden; }
 /* the rotate screen: two lines */
 .rotate { flex-direction: column; gap: 12px; } .rotate b { font-weight: 500; } .rotate small { font-size: 15px; line-height: 1.35; opacity: .8; max-width: 20em; }
 /* fingers: nothing to tap is under 40 px. Map pins and street markers keep their drawing and get a bigger hit area */
-@media (max-height: 480px) { .rbtn { min-width: 46px; min-height: 42px; } }
 .pin::before { content: ''; position: absolute; inset: -14px; border-radius: 50%; }   /* rings overlap neighbours: a tap goes to the nearest pin centre (ui.js tapPin), not to whichever ring is on top */
 .mk-in { min-width: 44px; min-height: 44px; box-sizing: border-box; justify-content: flex-end; }
 .map-cap .btn { min-height: 44px; }
-/* the top row: never under the buttons (a notch eats both ends), and when it takes two lines the street name sits below them */
-.hud { max-width: calc(100vw - max(8px, var(--sal)) - 304px - max(8px, var(--sar)) - 166px); }
-@media (max-height: 480px) { .hud { max-width: calc(100vw - max(8px, var(--sal)) - 245px - max(8px, var(--sar)) - 160px); } .street { top: max(70px, calc(var(--sat) + 66px)); } }
-/* the next-stop arrow is never wider than the room beside the player, so it can always stand clear of them */
-.edge { max-width: min(380px, calc(50vw - 36px)); }
 /* the beat before a lost day's postcard: the sticker spins in, then holds still long enough to be read, with the ending line under it */
 .lb-ico { animation: spin 1.15s cubic-bezier(.3,.5,.4,1) both; } @keyframes spin { 0% { transform: translate(-46vw, 30vh) rotate(0) scale(.5); } 60% { transform: translate(4vw, -5vh) rotate(620deg) scale(1.25); } 100% { transform: rotate(710deg) scale(1); } }
 .losebeat p { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(20px, 5.4vh, 30px); line-height: 1.2; padding: 10px 20px; animation: lbline .35s .5s cubic-bezier(.2,.8,.3,1.3) both; } @keyframes lbline { from { transform: scale(.6); opacity: 0; } }
 /* the map: your own dot never swallows a tap meant for the station under it; a shorter caption on a phone hides fewer pins */
 .me { pointer-events: none; }
-@media (max-height: 480px) { .map-cap { font-size: 13px; line-height: 1.25; padding: 4px 10px; } .street { left: calc(50% + 124px); } }   /* and the street name sits clear of the quest strip */
+@media (max-height: 480px) { .map-cap { font-size: 13px; line-height: 1.25; padding: 4px 10px; } }
 
 /* ---------- version 6, the route loop: a quiet screen (the score and one health bar), the walk, the notebook ---------- */
-.pill.score { position: relative; gap: 4px; } .pill.score b { font-size: 1.15em; min-width: 1.3em; text-align: right; } .pill.score small { font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-.sc-float { position: absolute; left: 0; top: 100%; margin-top: 4px; font-style: normal; font-family: 'Jost', sans-serif; font-size: 15px; font-weight: 700; white-space: nowrap; background: #fff; border: 2.5px solid #1f1a24; border-radius: 10px; padding: 1px 8px; opacity: 0; pointer-events: none; }
-.sc-float.up { color: #2d6a4f; } .sc-float.down { color: var(--red); }
-.sc-float.go { animation: scfloat 2.2s ease-out both; } @keyframes scfloat { 0% { opacity: 0; transform: translateY(22px) scale(.8); } 12% { opacity: 1; transform: translateY(8px) scale(1.12); } 22% { transform: translateY(6px) scale(1); } 80% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-14px); } }
-.pill.health { position: relative; } #ui .hud .pill.health span { display: inline; }
 .hbar { width: 96px; height: 12px; border-radius: 7px; background: #e7e0d6; border: 2px solid #1f1a24; overflow: hidden; box-sizing: border-box; } .hbar i { display: block; height: 100%; width: 100%; background: #3fa66b; border-radius: 4px 0 0 4px; transition: width .5s ease, background .4s; }
-.pill.health.low .hbar i { background: var(--red); animation: hpulse .7s ease-in-out infinite alternate; } @keyframes hpulse { to { opacity: .45; } }
-.pill.health.knock { animation: knock .5s; } .pill.health.heal { animation: bump .45s; }
-.hline { position: absolute; left: 0; top: 100%; margin-top: 4px; width: max-content; max-width: min(300px, 46vw); font-style: normal; font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 600; line-height: 1.25; background: #fff; border: 2.5px solid #1f1a24; border-radius: 10px; padding: 2px 8px; opacity: 0; transform: translateY(-4px); transition: opacity .3s, transform .3s; pointer-events: none; white-space: normal; }
-.hline.on { opacity: 1; transform: none; }
-.pill.clock .late { display: none; font-style: normal; font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--red); border-radius: 6px; padding: 1px 6px; white-space: nowrap; } .pill.clock .late.on { display: inline-block; }
-/* the strip: three numbered stops in order, the next one marked, the optional detour as its own small line */
-.quest li { cursor: pointer; pointer-events: auto; } .quest { pointer-events: auto; }
-.quest .box { font-style: normal; font-size: 11px; font-weight: 700; line-height: 12px; text-align: center; color: #1f1a24; display: inline-block; }
-.quest li.next span { text-decoration: underline; text-decoration-color: #f6c443; text-decoration-thickness: 3px; text-underline-offset: 2px; }
-.quest li span { white-space: normal; }
-#ui .q-det { display: block; width: 100%; margin-top: 5px; padding: 4px 0 0; min-height: 30px; border: 0; border-top: 1.5px dashed #cfc8c2; background: none; text-align: left; font-size: 11.5px; line-height: 1.25; color: #4a4450; cursor: pointer; pointer-events: auto; }
-.q-det b { font-weight: 700; color: #22818c; letter-spacing: .06em; text-transform: uppercase; font-size: 10.5px; } .q-det i { font-style: normal; font-weight: 700; color: #22818c; } .q-det.gone { color: #9a938c; text-decoration: line-through; } .q-det.gone i { text-decoration: none; display: inline-block; }
-/* "Back to the route": under the top-right buttons, clear of the prompt and the pop-up line */
-#ui .backbtn { position: absolute; right: max(8px, var(--sar)); top: max(56px, calc(var(--sat) + 52px)); z-index: 6; display: none; min-height: 44px; padding: 6px 14px; background: #fff; border: 3px solid #1f1a24; border-radius: 14px; font-size: 14px; font-weight: 700; color: #1f1a24; box-shadow: 0 3px 0 rgba(31,26,36,.3); pointer-events: auto; cursor: pointer; }
-#ui .backbtn.on { display: block; } #ui:has(.mapbox.on) .backbtn, #ui:has(.veil.on) .backbtn { display: none; }
-.prompt.wait { background: #fff; color: #1f1a24 !important; animation: none; } .prompt.wait kbd { display: none; }
+@keyframes hpulse { to { opacity: .45; } }   /* .n-health.low */
 .mk.det .mk-tag { background: #e3f6f8; } .mk.stop .mk-tag { font-weight: 700; }
 /* the walk on the map */
 .map-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .map-line path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; } .ml-under { stroke: #1f1a24; stroke-width: 8px; } .ml-leg { stroke: #f6c443; stroke-width: 4.5px; stroke-dasharray: 1 8; } .ml-leg.done { stroke: #b9b2ab; }
 .ml-det { stroke: #22818c; stroke-width: 4.5px; stroke-dasharray: 1 9; } .ml-start { fill: #fff; stroke: #1f1a24; stroke-width: 6; }
-#ui .map-pins .pin-q { width: 22px; height: 22px; margin: -11px 0 0 -11px; background: #fff; }   /* places off the walk are small and plain on the map: the walk is the gold thing */
 #ui .pin-stop { width: 34px; height: 34px; margin: -17px 0 0 -17px; background: #fff; font-size: 16px; font-weight: 800; color: #1f1a24; z-index: 2; } #ui .pin-stop.next { background: #f6c443; } #ui .pin-stop.done { background: #cfc8c2; }
 #ui .pin-det { width: 26px; height: 26px; margin: -13px 0 0 -13px; background: #7fd6e0; z-index: 1; } #ui .pin-det.gone { background: #dfe3e6; }
 .pin-lb { position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); background: #fff; border: 2px solid #1f1a24; border-radius: 8px; padding: 1px 7px; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: #1f1a24; white-space: nowrap; pointer-events: none; }
@@ -337,47 +244,16 @@ html, body { margin: 0; height: 100%; width: 100%; background: #1a1a1a; overflow
 .nb { margin-top: 8px; padding: 8px 12px 9px; background: #fbf6ea; border: 2px solid #1f1a24; border-radius: 4px 12px 12px 4px; border-left: 8px solid var(--coral); order: 2; }
 .nb-t { display: block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--coral); } .nb blockquote { margin: 3px 0 4px; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(14px, 2.8vh, 17px); line-height: 1.35; }
 .nb a { display: inline-block; min-height: 30px; line-height: 30px; font-size: 14px; font-weight: 700; color: var(--coral); } .nb-photo { display: block; max-width: 100%; max-height: 120px; border: 2px solid #1f1a24; border-radius: 6px; margin: 4px 0; }
-.toast { z-index: 7; }   /* a pop-up line is read over the street markers, never under one */
-@media (max-height: 480px) { .rbtn { min-height: 44px; } }   /* the mobile rule: 44 px or more for anything that is a way out (the Map button shuts the map too) */
-.sc-float { left: auto; right: 0; }   /* grows leftwards, under the clock, so it never runs under the line by the Health bar */
-
-/* a teach line on the street (fix pass 2): under the top row on the right, clear of the walker and the prompt; a tap puts it away */
-.teach { position: absolute; right: max(10px, calc(var(--sar) + 6px)); top: 110px; width: min(300px, 38vw); box-sizing: border-box; z-index: 7; display: none; align-items: flex-start; gap: 6px;
-  background: #fff; border: 3px solid var(--ink); border-left: 10px solid var(--gold, #f6c443); border-radius: 14px; padding: 7px 6px 7px 12px; font-size: clamp(13px, 1.9vw, 16px); font-weight: 500; line-height: 1.3; box-shadow: 4px 4px 0 rgba(26,26,26,.35); cursor: pointer; pointer-events: auto; }
-.teach.on { display: flex; animation: teachin .18s; } @keyframes teachin { from { opacity: 0; transform: translateY(-6px); } }
-.teach span { flex: 1; }
-#ui .teach-x { flex: none; width: 44px; height: 44px; margin: -6px -2px -6px 0; border: 0; background: none; font-size: 24px; line-height: 1; color: var(--ink); cursor: pointer; }
-#ui:has(.veil.on) .teach { visibility: hidden; }
-
-/* the kerb while traffic is coming (fix pass 2): Wait and the risky Dash side by side, the safe one on the left */
-.prompt.pair { transform: translate(calc(-100% - 5px), 0); animation: none; max-width: calc(50vw - 18px); }
-.prompt-alt { position: absolute; left: 50%; bottom: max(14px, var(--sab)); transform: translate(5px, 0); display: none; z-index: 6; pointer-events: auto; max-width: calc(50vw - 18px); min-height: 44px; box-sizing: border-box;
-  background: #fff3f1; color: var(--red) !important; border: 3px solid var(--red) !important; border-radius: 16px; padding: 6px 14px; text-align: left; flex-direction: column; justify-content: center; box-shadow: 3px 3px 0 rgba(26,26,26,.3); }
-.prompt-alt.on { display: flex; }
-.prompt-alt b { font-size: 17px; font-weight: 700; color: #8f1d12; } .prompt-alt small { font-size: 12.5px; font-weight: 600; line-height: 1.2; }
-.prompt.wait.pick { animation: none; cursor: pointer; }
-.street.on.tucked { opacity: 0; transition: opacity .08s; }   /* a marker's tag under it: the street name steps aside (fix pass 2) */
+@keyframes teachin { from { opacity: 0; transform: translateY(-6px); } }   /* .itin.on */
 .pin-lb.flip { left: auto; right: calc(100% + 6px); } .pin-det .pin-lb.flip { right: auto; left: calc(100% + 6px); }   /* the label goes to the side with room */
-#ui:has(.mapbox.on) .prompt, #ui:has(.mapbox.on) .prompt-alt, #ui:has(.mapbox.on) .teach, #ui:has(.mapbox.on) .street { visibility: hidden; }   /* the map is up: nothing of the street over its caption and "Close map" (fix pass 2) */
-/* the goose's line in the strip is a way to walk the side branch: a 44 px tap target (fix pass 2; it was 30). The extra height
-   runs into the strip's own bottom padding, so the strip grows by about 7 px */
-#ui .q-det { min-height: 44px; margin-bottom: -7px; padding: 5px 0 6px; box-sizing: border-box; }
-/* v6 last pass: the one pop-up line moves under the top row on the right when the way ahead or the next stop's sign is at the foot of the screen */
-.toast.up { left: auto; right: max(10px, calc(var(--sar) + 6px)); top: var(--upt, 60px); bottom: auto; transform: translateY(-8px); max-width: min(320px, 40vw); }
-.toast.up.on { transform: none; }
-/* the kerb's two buttons (v6 review must-fix 1): Cross and Wait always in the one place (the middle, where every prompt sits), Dash in
-   another (the right side, never under a finger aimed at Cross), each no wider than its own part of the screen */
-.prompt.cross, .prompt.wait { max-width: 40vw; box-sizing: border-box; }
-.prompt.pair { transform: translate(-50%, 0); max-width: 40vw; }
-.prompt-alt { left: calc(70vw + 12px); right: auto; transform: none; max-width: calc(30vw - 12px - max(10px, var(--sar))); }
 /* the first map: the instruction first and big, "Close map" quiet beside it (stranger test) */
 .map-cap.intro span b { font-size: 1.15em; display: block; } .map-cap.intro span small { font-size: .9em; opacity: .85; }
 #ui .map-cap .btn.quiet { min-height: 44px; padding: 4px 12px; background: #fff; color: var(--ink) !important; border: 2px solid #8a8594; border-radius: 12px; box-shadow: none; text-transform: none; letter-spacing: 0; font-size: 14px !important; font-weight: 500; }
-#ui:has(.prompt-alt.on) .toast:not(.up) { bottom: max(98px, calc(var(--sab) + 88px)); }   /* clear of Dash, which is taller than the prompt */
 
 /* ================= version 7: phone first (844 by 321 with 47 px insets is the size that counts; 693 by 263 and 667 by 240 must fit) =================
-   One slim top row, one pointer, prompts under the right thumb, one message band along the bottom edge. The older rules above
-   for .hud, .pill, .quest, .edge, .prompt, .toast, .teach, .backbtn and .street belong to version 6's screen and match nothing now. */
+   One slim top row, one pointer, prompts under the right thumb, one message band along the bottom edge. The version 5 and 6 rules
+   for .hud, .pill, .quest, .edge, .prompt, .toast, .teach, .backbtn, .street and the rest of that screen matched nothing and were
+   removed on 7 Dec (NOTES.md); the keyframes the live rules still use (bump, knock, hpulse, teachin) were kept. */
 :root { --foot: calc(max(6px, var(--sab)) + 44px); }   /* the message band's tallest (two lines) plus air: prompts and the pointer stay above this */
 .top { position: absolute; left: max(8px, var(--sal)); right: max(8px, var(--sar)); top: max(4px, var(--sat)); height: 36px; z-index: 6; display: flex; align-items: center; gap: 6px; pointer-events: none; }
 .top > * { pointer-events: auto; }
@@ -528,3 +404,21 @@ html, body { margin: 0; height: 100%; width: 100%; background: #1a1a1a; overflow
    (seen live on a Monday at 844 by 321: the teach line's first words were hidden behind the itinerary) */
 #ui:has(.itin.on) .band { left: calc(max(8px, var(--sal)) + max(206px, min(250px, 32vw)) + 6px); padding-left: 12px; }
 @media (min-height: 560px) and (min-width: 960px) { #ui:has(.itin.on) .band { left: calc(max(12px, var(--sal)) + min(310px, 32vw) + 6px); } }
+/* session 68, look only.
+   The optional line: its state word ("still time", "too late now", "sold out", "eaten") is a tag on a line of its own under the
+   note, never one word dropped off the end of a wrapped line. On a short phone the note is a touch smaller so it stays one line. */
+#ui .it-det i { display: table; margin-top: 2px; padding: 0 5px; border: 1.5px solid currentColor; border-radius: 6px; font-size: 10.5px; line-height: 1.3; white-space: nowrap; }
+@media (max-height: 300px) { #ui .it-det { font-size: 11.5px; } .it-det b { letter-spacing: .03em; } }
+/* A Monday's extra note fits the open itinerary at 844 by 321 with no scroll: the list may reach down beside the home bar at
+   every phone size (it sits at the left; the bar is in the middle), and its foot is a little tighter. */
+.itin { max-height: calc(100% - max(4px, var(--sat)) - 46px - 4px); } @media (max-height: 559px) { .itin { padding-bottom: 4px; } .it-purse { padding-top: 3px; } .it-note { margin-top: 2px; } }   /* a laptop keeps its own roomier foot */
+/* Where it does scroll (a Monday at 263 px, any day at 240 px) the scroll is plain to see: while there is more below, a small
+   dark arrow bobs at the foot of the list, on the right where the rows have no words (class "more", questhud.js; the same
+   look as a scene's "More below"). Taps go through it. Gone at the end, and never there on a list that fits. */
+.itin.more::after { content: '\25BE'; position: -webkit-sticky; position: sticky; bottom: 1px; order: 9; flex: 0 0 auto; align-self: flex-end; display: block; width: 24px; height: 24px; margin: -24px 0 0 auto; border-radius: 50%; background: var(--ink); color: #fff; text-align: center; font-size: 15px; line-height: 25px; box-shadow: 0 2px 0 rgba(31,26,36,.3); pointer-events: none; animation: itmore 1s ease-in-out infinite alternate; }
+@keyframes itmore { to { transform: translateY(-3px); } }
+
+/* session 71: a missed stop (its place can no longer do it today; the pointer has gone on past it). Struck through and grey,
+   like a done row but with no tick, and the small "missed" tag where "from 17:00" sits. The map pin greys the same way. */
+.itin li.missed span { color: #8a8480; text-decoration: line-through; } .itin li.missed .box { border-color: #b4ada7; color: #9a938c; background: #f1ece6; }
+.itin li.missed em { color: #8a8480; } #ui .pin-stop.missed { background: #e4dfda; color: #9a938c; }
