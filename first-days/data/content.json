@@ -1,0 +1,457 @@
+{
+  "id": "first-days",
+  "draft": "Draft for Tereza. Facts not yet checked.",
+
+  "numbers": {
+    "flat": 500,
+    "offer": 300,
+    "counter": 400,
+    "meterStart": 35,
+    "meterEnd": 127,
+    "tollLow": 30,
+    "tollHigh": 60,
+    "airportSurcharge": 50,
+    "airportGrabLow": 350,
+    "airportGrabHigh": 600
+  },
+
+  "thai": {
+    "helloKa": { "thai": "สวัสดีค่ะ", "roman": "Sa-wat-dee ka", "checked": false },
+    "thanksKa": { "thai": "ขอบคุณค่ะ", "roman": "Khop khun ka", "checked": false },
+    "thanksKrap": { "thai": "ขอบคุณครับ", "roman": "Khop khun krap", "checked": false }
+  },
+
+  "labels": {
+    "next": "Next",
+    "back": "Back",
+    "chose": "You chose {letter}.",
+    "quiz": "Quiz",
+    "answer": "The answer is {letter}.",
+    "say": "Say it",
+    "driver": "Driver",
+    "you": "You",
+    "unchecked": "not yet checked"
+  },
+
+  "front": {
+    "title": "Thailand: your first days",
+    "lines": [
+      "Short lessons for your first days in Thailand, built on what Tereza has learnt living in Bangkok.",
+      "This one is about taxis. You read for five minutes, then you play a late-night taxi ride and choose what to say.",
+      "It ends with a quick quiz and a card to save on your phone."
+    ],
+    "button": "Start",
+    "credit": "Built from Tereza's guides on thailandwithtereza.com by the team who work with her. The words in quotation marks are hers."
+  },
+
+  "lesson": {
+    "id": "taxi",
+    "type": "lesson",
+    "section": "Getting around",
+    "title": "Your first taxi",
+    "cards": [
+      {
+        "id": "scene",
+        "body": [
+          { "p": "It's your second evening in Bangkok. Dinner ran late, the trains have stopped for the night, and a taxi pulls up outside the restaurant." },
+          { "p": "You open the back door and show the driver your hotel on your phone. He doesn't touch the meter, the small display on the dashboard that counts up the fare. He says, \"{flat} baht.\"" },
+          { "p": "Baht is Thai money. For scale: Tereza's Grab guide puts a car from the airport into central Bangkok at {airportGrabLow} to {airportGrabHigh} baht. Your hotel is a short ride across town." }
+        ]
+      },
+      {
+        "id": "predict",
+        "predict": {
+          "id": "predict",
+          "type": "predict",
+          "title": "What would you do?",
+          "options": [
+            { "text": "Get in. It's late and you're tired." },
+            { "text": "Offer {offer} and meet him in the middle." },
+            { "text": "Ask him to use the meter, please.", "correct": true },
+            { "text": "Get in and sort the price out later." }
+          ]
+        }
+      },
+      {
+        "id": "answer",
+        "needsPredict": true,
+        "title": "C. Ask for the meter.",
+        "body": [
+          { "p": "If he says no, close the door and wait for the next taxi. You're still on the pavement, so it only costs you a few minutes." },
+          { "p": "The meter starts at {meterStart} baht, and using it is not a favour:" },
+          { "quote": "By law, taxis are required to use the meter." },
+          { "p": "Tereza's rule:" },
+          { "quote": "Always insist on using the meter, and if they refuse, simply get another taxi." },
+          { "from": "Both from:", "text": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" }
+        ]
+      },
+      {
+        "id": "others",
+        "needsPredict": true,
+        "body": [
+          { "p": "**A** gets you home, at his price. You'll never know what the meter would have said." },
+          { "p": "**B** is right for a tuk-tuk, where you agree the price before you get in. In a taxi the meter sets the fare, so you'd be haggling over a number he has just made up." },
+          { "p": "**D** is the one to avoid. Once the car is moving, you have nothing left to bargain with." }
+        ]
+      },
+      {
+        "id": "moving",
+        "body": [
+          { "p": "Sometimes you only notice after you've set off: the meter is dark and the driver names his price." },
+          { "p": "Late at night, in a street you don't know, stay in the car. Agree the price, ride to your hotel or to somewhere lit and busy, and pay there." },
+          { "p": "And keep your voice down. Tereza:" },
+          { "quote": "Raising your voice or acting aggressively won’t help and can make the situation worse." },
+          { "from": "From:", "text": "Do’s and Don’ts in Bangkok", "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/" }
+        ]
+      },
+      {
+        "id": "how",
+        "body": [
+          { "p": "Before you go out, save your hotel's address on your phone, in Thai if you can. Carry cash in small notes. Taxis don't take cards." },
+          { "p": "At the kerb, before you get in:" },
+          { "ol": [
+            "Say hello and show the address.",
+            "Say \"Meter, please.\"",
+            "If you see {meterStart} light up, get in.",
+            "If he names a price, say \"No, thank you\" and let him go."
+          ] },
+          { "p": "Tereza finds taxis much easier to get late at night than by day." }
+        ]
+      },
+      {
+        "id": "extras",
+        "body": [
+          { "p": "Two extra charges are real." },
+          { "ul": [
+            "**The expressway toll.** Yours to pay if the driver takes the toll road: usually {tollLow} to {tollHigh} baht, added to the fare.",
+            "**The airport surcharge.** {airportSurcharge} baht on a metered taxi from the airport's official stand."
+          ] },
+          { "p": "One extra is not real: a stop at a shop \"on the way\". Say no." },
+          { "quote": "Some drivers do this to earn commissions, and it is one of the most common scams." },
+          { "p": "And the tip?" },
+          { "quote": "Tipping in Thailand is not required, but it is appreciated." },
+          { "p": "You can round the fare up." },
+          { "from": "Both from:", "text": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" }
+        ]
+      },
+      {
+        "id": "apps",
+        "body": [
+          { "p": "Two apps, Grab and Bolt, skip the whole conversation. You type in where you're going, the app shows the price, and you pay by card in the app." },
+          { "quote": "I prefer Grab because I can see the price in advance and pay by card." },
+          { "from": "From:", "text": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+          { "p": "The price goes up in the rain and at rush hour, and the car can take a while to reach you. Bolt is often a little cheaper." },
+          { "quote": "My suggestion: Have both apps installed, check prices on each when booking a ride." },
+          { "from": "From:", "text": "How to Use Grab in Thailand", "url": "https://thailandwithtereza.com/how-to-use-grab-in-thailand/" }
+        ],
+        "play": "Play the taxi ride",
+        "more": true
+      }
+    ],
+    "readMore": {
+      "title": "Read more from Tereza",
+      "links": [
+        { "text": "How to Get Around Bangkok: Transport Guide & Costs", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+        { "text": "How to Use Grab in Thailand", "url": "https://thailandwithtereza.com/how-to-use-grab-in-thailand/" },
+        { "text": "Where to Stay in Bangkok for First-Timers", "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok/" }
+      ]
+    }
+  },
+
+  "scene": {
+    "start": "start",
+    "carryOn": "Carry on",
+    "toQuiz": "On to the quiz",
+    "again": "Play again",
+    "backToLesson": "Back to the lesson",
+    "nodes": {
+      "start": {
+        "beats": [
+          { "picture": "kerb" },
+          { "caption": "Half past midnight. The trains have stopped. Your hotel's address is on your phone, in Thai." },
+          { "caption": "Hello is *sa-wat-dee*. Thank you is *khop khun*. A woman adds *ka*, a man adds *krap*. This ride uses *ka*. (not yet checked)" },
+          { "picture": "taxiIn" },
+          { "face": "plain" },
+          { "meter": "dark" },
+          { "caption": "A taxi stops. You open the back door. The meter on the dashboard is dark." }
+        ],
+        "choices": [
+          { "say": "{helloKa} You hold up the phone. \"Meter, please?\"", "goto": "firstYes" },
+          { "say": "You hold up the phone. \"How much to this hotel?\"", "goto": "price" },
+          { "say": "You get in, show the phone and say nothing else.", "goto": "moving" }
+        ]
+      },
+      "firstYes": {
+        "beats": [
+          { "face": "smile" },
+          { "bubble": "driver", "text": "\"OK. Meter.\"" },
+          { "picture": "backSeat" },
+          { "meter": "{meterStart}" },
+          { "caption": "He presses a button. The meter wakes up at {meterStart}. You get in." }
+        ],
+        "next": "ride"
+      },
+      "price": {
+        "typed": true,
+        "typedLabel": "Say it your way, or pick one:",
+        "fallback": "We did not catch that. Pick one:",
+        "beats": [
+          { "face": "plain" },
+          { "meter": "dark" },
+          { "bubble": "driver", "text": "\"{flat} baht.\"" },
+          { "caption": "You asked for a price and you got one. You're still on the pavement." }
+        ],
+        "choices": [
+          { "say": "You smile. \"Meter, please.\"", "goto": "refuses",
+            "match": ["meter", "metre", "meeter", "metter", "taximeter", "turn it on", "switch it on", "put it on", "meters", "metered"] },
+          { "say": "\"{offer}?\"", "goto": "haggle",
+            "match": ["cheaper", "less", "lower", "too much", "expensive", "discount", "how about", "best price"], "numberBelow": "counter" },
+          { "say": "\"That is illegal. I will call the police.\"", "goto": "row",
+            "match": ["police", "illegal", "law", "report", "scam", "scammer", "cheat", "cheating", "rip off", "ripoff", "thief"],
+            "not": ["not call", "not report", "no police", "is that the law", "is it the law", "never call", "not want to call", "do not want to call"] },
+          { "typedOnly": true, "goto": "walk",
+            "match": ["no thanks", "no thank you", "bye", "goodbye", "never mind", "forget it", "leave it", "next taxi", "another taxi", "other taxi", "walk"] }
+        ]
+      },
+      "refuses": {
+        "beats": [
+          { "face": "lookAway" },
+          { "bubble": "driver", "text": "\"No meter. {flat} baht.\"" },
+          { "caption": "He won't use the meter. The door is still open." }
+        ],
+        "choices": [
+          { "say": "\"No, thank you. {thanksKa}\" You close the door.", "goto": "walk" },
+          { "say": "You close the door and open Grab.", "goto": "app" },
+          { "say": "\"OK. {flat}.\" You get in.", "goto": "accept" }
+        ]
+      },
+      "haggle": {
+        "beats": [
+          { "face": "plain" },
+          { "bubble": "driver", "text": "\"{counter}.\"" },
+          { "bubble": "you", "text": "\"OK.\"" },
+          { "picture": "backSeat" },
+          { "meter": "dark" },
+          { "caption": "You get in. The meter stays dark." },
+          { "picture": "hotel" },
+          { "caption": "You've knocked a bit off a number he made up. You still don't know what the meter would have said." }
+        ],
+        "next": "endHaggle"
+      },
+      "row": {
+        "beats": [
+          { "face": "lookAway" },
+          { "caption": "He says nothing. The door closes." },
+          { "picture": "taxiOut" },
+          { "caption": "It got you nothing, and late at night a row with a stranger is a risk you don't need." }
+        ],
+        "next": "nextTaxi"
+      },
+      "walk": {
+        "beats": [
+          { "face": "plain" },
+          { "picture": "taxiOut" },
+          { "caption": "He drives off. Nobody has lost their temper." }
+        ],
+        "next": "nextTaxi"
+      },
+      "app": {
+        "beats": [
+          { "picture": "taxiOut" },
+          { "picture": "rideApp" },
+          { "caption": "The app shows a price. You accept it, a car comes, and you pay by card in the app." },
+          { "picture": "hotel" }
+        ],
+        "next": "endApp"
+      },
+      "accept": {
+        "beats": [
+          { "picture": "backSeat" },
+          { "meter": "dark" },
+          { "caption": "You get in. The meter stays dark." },
+          { "picture": "hotel" },
+          { "caption": "You're home. It cost what he said it would." }
+        ],
+        "next": "endFlat"
+      },
+      "moving": {
+        "beats": [
+          { "bubble": "driver", "text": "\"OK.\"" },
+          { "picture": "backSeat" },
+          { "meter": "dark" },
+          { "caption": "The street is moving past. The meter stays dark." },
+          { "bubble": "driver", "text": "\"{flat} baht, OK?\"" },
+          { "caption": "The car is moving, it's late and you don't know the street. This is not the moment to get out." },
+          { "bubble": "you", "text": "\"OK.\"" },
+          { "picture": "hotel" },
+          { "caption": "You pay at the lit entrance. Next time you'll ask at the kerb." }
+        ],
+        "next": "endFlat"
+      },
+      "nextTaxi": {
+        "beats": [
+          { "picture": "kerb" },
+          { "caption": "A few minutes later another taxi stops. You open the door." },
+          { "picture": "taxiIn" },
+          { "face": "plain" },
+          { "meter": "dark" },
+          { "bubble": "you", "text": "{helloKa} \"Meter, please?\"" },
+          { "face": "smile" },
+          { "bubble": "driver", "text": "\"OK.\"" },
+          { "picture": "backSeat" },
+          { "meter": "{meterStart}" },
+          { "caption": "The meter wakes up at {meterStart}. You get in." }
+        ],
+        "next": "ride2"
+      },
+      "ride": {
+        "beats": [
+          { "picture": "backSeat" },
+          { "meter": "{meterStart}" },
+          { "bubble": "driver", "text": "\"Expressway? Faster. Toll.\"" },
+          { "bubble": "you", "text": "\"OK.\"" },
+          { "picture": "hotel" },
+          { "caption": "At the hotel the meter reads {meterEnd}. The toll is extra. You pay in small notes and round it up." },
+          { "bubble": "you", "text": "{thanksKa}" },
+          { "face": "smile" },
+          { "bubble": "driver", "text": "{thanksKrap}" }
+        ],
+        "next": "endMeter"
+      },
+      "ride2": {
+        "beats": [
+          { "picture": "backSeat" },
+          { "meter": "{meterStart}" },
+          { "bubble": "driver", "text": "\"Expressway? Faster. Toll.\"" },
+          { "bubble": "you", "text": "\"OK.\"" },
+          { "picture": "hotel" },
+          { "caption": "At the hotel the meter reads {meterEnd}. The toll is extra. You pay in small notes and round it up." },
+          { "bubble": "you", "text": "{thanksKa}" },
+          { "face": "smile" },
+          { "bubble": "driver", "text": "{thanksKrap}" }
+        ],
+        "next": "endMeterSecond"
+      },
+      "endMeter": {
+        "end": true,
+        "slip": {
+          "title": "YOUR RIDE",
+          "lines": [
+            "Meter: {meterEnd} baht",
+            "Toll: extra, and yours to pay",
+            "You rounded up.",
+            "Some drivers name a flat price. You never had to hear one."
+          ]
+        }
+      },
+      "endMeterSecond": {
+        "end": true,
+        "slip": {
+          "title": "YOUR RIDE",
+          "lines": [
+            "Meter: {meterEnd} baht",
+            "Toll: extra, and yours to pay",
+            "You rounded up.",
+            "The first driver's flat price: {flat} baht"
+          ]
+        }
+      },
+      "endFlat": {
+        "end": true,
+        "slip": {
+          "title": "YOUR RIDE",
+          "lines": [
+            "You paid: {flat} baht",
+            "Meter: never switched on",
+            "The same ride on the meter: {meterEnd} baht plus the toll"
+          ],
+          "small": "On a real night you would not get to see this line."
+        }
+      },
+      "endHaggle": {
+        "end": true,
+        "slip": {
+          "title": "YOUR RIDE",
+          "lines": [
+            "You paid: {counter} baht",
+            "Meter: never switched on",
+            "The same ride on the meter: {meterEnd} baht plus the toll"
+          ],
+          "small": "On a real night you would not get to see this line."
+        }
+      },
+      "endApp": {
+        "end": true,
+        "slip": {
+          "title": "YOUR RIDE",
+          "lines": [
+            "You paid: the price the app showed, by card",
+            "You knew it before the car came."
+          ]
+        },
+        "under": [
+          { "quote": "You tap, a car comes, and you pay through the app. Could it be easier?" },
+          { "from": "From:", "text": "How to Use Grab in Thailand", "url": "https://thailandwithtereza.com/how-to-use-grab-in-thailand/" }
+        ]
+      }
+    }
+  },
+
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "type": "mcq",
+        "title": "The meter is running. Ten minutes in, the driver offers to stop at a shop he knows, \"just to look\". What do you say?",
+        "options": [
+          { "text": "Yes, for five minutes, to be polite" },
+          { "text": "No, thank you, on to the hotel", "correct": true },
+          { "text": "Yes, if he pauses the meter first" },
+          { "text": "Yes, but only to look, not to buy" }
+        ],
+        "explain": "Some drivers earn a commission for bringing you in, and the shop is there to sell to you."
+      },
+      {
+        "id": "q2",
+        "type": "mcq",
+        "title": "The meter is on. The driver asks whether he can take the expressway. What should you expect?",
+        "options": [
+          { "text": "A toll, paid by you on top of the fare", "correct": true },
+          { "text": "A longer route that runs the meter up" },
+          { "text": "A toll that the meter already counts" },
+          { "text": "A quicker ride for the same money" }
+        ],
+        "explain": "The toll is a real charge, usually {tollLow} to {tollHigh} baht, so being asked for it is not a trick."
+      },
+      {
+        "id": "q3",
+        "type": "mcq",
+        "title": "The next afternoon you want a short ride in a tuk-tuk. The driver waves you in and says it will be cheap. What do you do?",
+        "options": [
+          { "text": "Get in and ask him to use the meter" },
+          { "text": "Get in and pay what a taxi would cost" },
+          { "text": "Get in and offer half his price at the end" },
+          { "text": "Agree a price with him first, then get in", "correct": true }
+        ],
+        "explain": "Tuk-tuk prices are negotiated, and Tereza's golden rule is to do it before you get in."
+      }
+    ],
+    "after": "Get the pocket card"
+  },
+
+  "card": {
+    "title": "TAXIS AND RIDES",
+    "lines": [
+      "At the kerb, before you get in: \"Meter, please.\" No meter? Take the next taxi.",
+      "The meter starts at {meterStart} baht. Real extras: the expressway toll, and {airportSurcharge} baht from the airport taxi stand.",
+      "Already moving at night with no meter? Stay in. Pay somewhere lit and busy.",
+      "A shop \"on the way\": no, thank you.",
+      "Tuk-tuk: agree the price before you get in.",
+      "Grab or Bolt: the app shows the price before you book.",
+      "Hotel address on your phone, in Thai. Cash in small notes.",
+      "Hello: sa-wat-dee ka (women), krap (men). สวัสดีค่ะ / สวัสดีครับ. Thank you: khop khun ka, krap. ขอบคุณค่ะ / ขอบคุณครับ (not yet checked)"
+    ],
+    "footer": "Not yet checked. From Tereza's guides at thailandwithtereza.com.",
+    "hint": "Take a screenshot to keep this on your phone."
+  }
+}
