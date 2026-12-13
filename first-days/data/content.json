@@ -1,6 +1,5 @@
 {
   "id": "first-days",
-  "draft": "Draft for Tereza. Facts not yet checked.",
 
   "numbers": {
     "flat": 500,
@@ -16,21 +15,20 @@
   },
 
   "thai": {
-    "helloKa": { "thai": "สวัสดีค่ะ", "roman": "Sa-wat-dee ka", "checked": false },
-    "thanksKa": { "thai": "ขอบคุณค่ะ", "roman": "Khop khun ka", "checked": false },
-    "thanksKrap": { "thai": "ขอบคุณครับ", "roman": "Khop khun krap", "checked": false }
+    "helloKa": { "thai": "สวัสดีค่ะ", "roman": "Sa-wat-dee ka" },
+    "thanksKa": { "thai": "ขอบคุณค่ะ", "roman": "Khop khun ka" },
+    "thanksKrap": { "thai": "ขอบคุณครับ", "roman": "Khop khun krap" }
   },
 
   "labels": {
     "next": "Next",
     "back": "Back",
-    "chose": "You chose {letter}.",
+    "yours": "Your choice",
     "quiz": "Quiz",
     "answer": "The answer is {letter}.",
     "say": "Say it",
     "driver": "Driver",
-    "you": "You",
-    "unchecked": "not yet checked"
+    "you": "You"
   },
 
   "front": {
@@ -70,20 +68,18 @@
             { "text": "Ask him to use the meter, please.", "correct": true },
             { "text": "Get in and sort the price out later." }
           ]
+        },
+        "answer": {
+          "title": "C. Ask for the meter.",
+          "body": [
+            { "p": "If he says no, close the door and wait for the next taxi. You're still on the pavement, so it only costs you a few minutes." },
+            { "p": "The meter starts at {meterStart} baht, and using it is not a favour:" },
+            { "quote": "By law, taxis are required to use the meter." },
+            { "p": "Tereza's rule:" },
+            { "quote": "Always insist on using the meter, and if they refuse, simply get another taxi." },
+            { "from": "Both from:", "text": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" }
+          ]
         }
-      },
-      {
-        "id": "answer",
-        "needsPredict": true,
-        "title": "C. Ask for the meter.",
-        "body": [
-          { "p": "If he says no, close the door and wait for the next taxi. You're still on the pavement, so it only costs you a few minutes." },
-          { "p": "The meter starts at {meterStart} baht, and using it is not a favour:" },
-          { "quote": "By law, taxis are required to use the meter." },
-          { "p": "Tereza's rule:" },
-          { "quote": "Always insist on using the meter, and if they refuse, simply get another taxi." },
-          { "from": "Both from:", "text": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" }
-        ]
       },
       {
         "id": "others",
@@ -169,7 +165,7 @@
         "beats": [
           { "picture": "kerb" },
           { "caption": "Half past midnight. The trains have stopped. Your hotel's address is on your phone, in Thai." },
-          { "caption": "Hello is *sa-wat-dee*. Thank you is *khop khun*. A woman adds *ka*, a man adds *krap*. This ride uses *ka*. (not yet checked)" },
+          { "caption": "Hello is *sa-wat-dee*. Thank you is *khop khun*. A woman adds *ka*, a man adds *krap*. This ride uses *ka*." },
           { "picture": "taxiIn" },
           { "face": "plain" },
           { "meter": "dark" },
@@ -449,9 +445,9 @@
       "Tuk-tuk: agree the price before you get in.",
       "Grab or Bolt: the app shows the price before you book.",
       "Hotel address on your phone, in Thai. Cash in small notes.",
-      "Hello: sa-wat-dee ka (women), krap (men). สวัสดีค่ะ / สวัสดีครับ. Thank you: khop khun ka, krap. ขอบคุณค่ะ / ขอบคุณครับ (not yet checked)"
+      "Hello: sa-wat-dee ka (women), krap (men). สวัสดีค่ะ / สวัสดีครับ. Thank you: khop khun ka, krap. ขอบคุณค่ะ / ขอบคุณครับ"
     ],
-    "footer": "Not yet checked. From Tereza's guides at thailandwithtereza.com.",
+    "footer": "From Tereza's guides at thailandwithtereza.com.",
     "hint": "Take a screenshot to keep this on your phone."
   }
 }

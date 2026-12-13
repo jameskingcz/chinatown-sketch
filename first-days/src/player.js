@@ -1,14 +1,10 @@
 // The slim player for "Thailand: your first days": front page, lesson, the taxi ride, quiz. About as small as it can be.
 // It keeps nothing: which answer you tapped lives in memory until the page is closed; what you type is never kept at all.
-import { route, frontHtml, lessonHtml, quizHtml } from './views.js';
+import { route, choose, frontHtml, lessonHtml, quizHtml } from './views.js';
 import { startRide } from './scene.js';
 
 const app = document.getElementById('app');
 const state = { predict: null, quiz: [] };
-// The draft strip can wrap to two lines on a narrow phone. Anything pinned under it sits below its real height.
-const strip = document.querySelector('.draft');
-const fitStrip = () => { if (strip) document.documentElement.style.setProperty('--strip', strip.offsetHeight + 'px'); };
-window.addEventListener('resize', fitStrip);
 let content = null, stopRide = null;
 
 function render(opts = {}) {
@@ -23,16 +19,25 @@ function render(opts = {}) {
   if (target && opts.moveFocus !== false) target.focus({ preventScroll: true });
 }
 
+// After a tap the screen stays put and the answer appears under the choices. If it starts low on the screen (or below
+// it), scroll just far enough that it begins a little under the middle, without scrolling the tapped choice away.
+function reveal() {
+  const box = app.querySelector('.result'), mine = app.querySelector('.choice.yours');
+  if (!box) return;
+  const y = window.scrollY, h = window.innerHeight, top = box.getBoundingClientRect().top + y;
+  let want = top - h * 0.55;
+  if (mine) want = Math.min(want, mine.getBoundingClientRect().top + y - 8);
+  want = Math.max(want, top - h + 120);   // but always show the start of the answer
+  if (want > y + 1) window.scrollTo({ top: want, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
 app.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-predict], button[data-answer]');
   if (!btn || btn.disabled) return;
-  const r = route(location.hash, state, content);
-  if (btn.dataset.predict != null && r.view === 'lesson') { state.predict = Number(btn.dataset.predict); location.hash = `#/lesson/${r.i + 2}`; }
-  if (btn.dataset.answer != null && r.view === 'quiz' && state.quiz[r.i] == null) {
-    state.quiz[r.i] = Number(btn.dataset.answer);
-    render({ stay: true, moveFocus: false });
-    const result = app.querySelector('.result'); if (result) result.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }
+  const kind = btn.dataset.predict != null ? 'predict' : 'answer';
+  if (!choose(state, route(location.hash, state, content), kind, Number(btn.dataset[kind]), content)) return;
+  render({ stay: true, focus: '.result' });
+  reveal();
 });
 window.addEventListener('hashchange', () => render());
 
@@ -41,7 +46,6 @@ async function start() {
     const res = await fetch(new URL('../data/content.json', import.meta.url));
     content = await res.json();
     try { await Promise.all([document.fonts.load('500 20px "Jost"'), document.fonts.load('500 20px "Playfair Display"')]); } catch { /* show it anyway */ }
-    fitStrip();
     render({ moveFocus: false });
   } catch (err) {
     console.error(err);

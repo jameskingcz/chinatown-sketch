@@ -25,10 +25,9 @@ export function fillText(str, content) {
 }
 
 const thaiSpan = (s) => `<span class="th" lang="th">${s}</span>`;
-// A Thai line on the page: the script, how to say it, and the label until someone has checked it.
+// A Thai line on the page: the script, then how to say it.
 export function thaiHtml(line, content) {
-  const label = line.checked ? '' : ` <span class="unchecked">${esc(content.labels.unchecked)}</span>`;
-  return `${thaiSpan(esc(line.thai))} <span class="roman">${esc(line.roman)}</span>${label}`;
+  return `${thaiSpan(esc(line.thai))} <span class="roman">${esc(line.roman)}</span>`;
 }
 
 // HTML for the page: everything escaped first, then the three kinds of markup.

@@ -25,6 +25,22 @@ export function route(hash, state, content) {
   return { view: 'lesson', i };
 }
 
+// A tap on a choice: kept once, on the screen it was made on. Returns whether anything changed. It never moves the
+// reader: the same screen is drawn again with the answer under the choices.
+export function choose(state, r, kind, k, content) {
+  if (kind === 'predict' && r.view === 'lesson') {
+    const p = content.lesson.cards[r.i] && content.lesson.cards[r.i].predict;
+    if (!p || state.predict != null || !(k >= 0 && k < p.options.length)) return false;
+    state.predict = k; return true;
+  }
+  if (kind === 'answer' && r.view === 'quiz') {
+    const q = content.quiz.questions[r.i];
+    if (!q || state.quiz[r.i] != null || !(k >= 0 && k < q.options.length)) return false;
+    state.quiz[r.i] = k; return true;
+  }
+  return false;
+}
+
 export function blocksHtml(blocks, content) {
   return (blocks || []).map((b) => {
     if (b.p) return `<p>${t(b.p, content)}</p>`;
@@ -43,7 +59,17 @@ export function moreHtml(content) {
 
 const head = (label, i, n) => `<header class="lhead"><span class="eyebrow">${esc(label)}</span><span class="count">${i + 1} / ${n}</span></header>` +
   `<div class="bar"><i style="width:${Math.round(100 * (i + 1) / n)}%"></i></div>`;
-const option = (o, k, cls, attr, content, mark) => `<li><button type="button" class="choice${cls}" ${attr}><span class="key">${LETTERS[k]}.</span> <span>${t(o.text, content)}</span>${mark || ''}</button></li>`;
+// The choices of a question. Before a tap: four live buttons. After: the same four, none tappable; the right one filled
+// with a tick, a wrong pick outlined with a cross, and the one tapped labelled as the reader's own.
+function choicesHtml(options, picked, attr, content) {
+  const done = picked != null, right = options.findIndex((o) => o.correct), L = content.labels;
+  return '<ul class="choices">' + options.map((o, k) => {
+    const cls = !done ? '' : (k === right ? ' right' : k === picked ? ' wrong' : '') + (k === picked ? ' yours' : '');
+    const mark = done && k === right ? '<span class="mark" aria-hidden="true">✓</span>' : done && k === picked ? '<span class="mark" aria-hidden="true">✗</span>' : '';
+    const yours = done && k === picked ? `<span class="tag">${esc(L.yours)}</span>` : '';
+    return `<li><button type="button" class="choice${cls}" ${attr}="${k}"${done ? ' disabled' : ''}><span class="key">${LETTERS[k]}.</span> <span class="txt">${t(o.text, content)}${yours}</span>${mark}</button></li>`;
+  }).join('') + '</ul>';
+}
 
 export function frontHtml(content) {
   const f = content.front;
@@ -57,11 +83,10 @@ export function lessonHtml(content, i, state) {
   let body = '', next = i + 1 < n ? `<a class="btn dark" href="#/lesson/${i + 2}">${esc(L.next)}</a>` : `<a class="btn dark" href="#/quiz/1">${esc(L.quiz)}</a>`;
   if (card.predict) {
     const p = card.predict;
-    body = `<h2 tabindex="-1">${t(p.title, content)}</h2><ul class="choices">` +
-      p.options.map((o, k) => option(o, k, state.predict === k ? ' picked' : '', `data-predict="${k}"`, content)).join('') + '</ul>';
+    body = `<h2 tabindex="-1">${t(p.title, content)}</h2>` + choicesHtml(p.options, state.predict, 'data-predict', content);
     if (state.predict == null) next = '';
+    else if (card.answer) body += `<div class="result" tabindex="-1"><p class="verdict"><strong>${t(card.answer.title, content)}</strong></p>${blocksHtml(card.answer.body, content)}</div>`;
   } else {
-    if (card.needsPredict && card.title && state.predict != null) body += `<p class="said">${esc(L.chose.replace('{letter}', LETTERS[state.predict]))}</p>`;
     if (card.title) body += `<h2 tabindex="-1">${t(card.title, content)}</h2>`;
     body += blocksHtml(card.body, content);
     if (card.play) body += `<p><a class="btn primary wide" href="#/ride">${esc(card.play)}</a></p>`;
@@ -73,22 +98,17 @@ export function lessonHtml(content, i, state) {
 export function quizHtml(content, i, state) {
   const qs = content.quiz.questions, q = qs[i], L = content.labels, picked = state.quiz[i], done = picked != null;
   const right = q.options.findIndex((o) => o.correct);
-  const opts = q.options.map((o, k) => {
-    const cls = (done && k === right ? ' right' : done && k === picked ? ' wrong' : '');
-    const mark = done && k === right ? '<span class="mark" aria-hidden="true">✓</span>' : done && k === picked ? '<span class="mark" aria-hidden="true">✗</span>' : '';
-    return option(o, k, cls, `data-answer="${k}"${done ? ' disabled' : ''}`, content, mark);
-  }).join('');
   let after = '';
   if (done) {
     const onward = i + 1 < qs.length ? `<a class="btn dark" href="#/quiz/${i + 2}">${esc(L.next)}</a>` : `<a class="btn primary wide" href="card.html">${esc(content.quiz.after)}</a>`;
-    after = `<div class="result" role="status"><p><strong>${esc(L.answer.replace("{letter}", LETTERS[right]))}</strong> ${t(q.explain, content)}</p></div><nav class="steps">${onward}</nav>`;
+    after = `<div class="result" tabindex="-1"><p><strong>${esc(L.answer.replace("{letter}", LETTERS[right]))}</strong> ${t(q.explain, content)}</p></div><nav class="steps">${onward}</nav>`;
   }
-  return `<section class="quiz">${head(L.quiz, i, qs.length)}<p class="q" tabindex="-1">${t(q.title, content)}</p><ul class="choices">${opts}</ul>${after}</section>`;
+  return `<section class="quiz">${head(L.quiz, i, qs.length)}<p class="q" tabindex="-1">${t(q.title, content)}</p>${choicesHtml(q.options, picked, 'data-answer', content)}${after}</section>`;
 }
 
 export function cardHtml(content) {
   const c = content.card;
   return `<article class="pocket"><h1>${esc(c.title)}</h1><ol>${c.lines.map((l) => `<li>${t(l, content)}</li>`).join('')}</ol>` +
     `<p class="foot">${t(c.footer, content)}</p></article><p class="hint">${t(c.hint, content)}</p>` +
-    `<p><a class="btn wide" href="index.html#/lesson/8">${esc(content.scene.backToLesson)}</a></p>`;
+    `<p><a class="btn wide" href="index.html#/lesson/${content.lesson.cards.length}">${esc(content.scene.backToLesson)}</a></p>`;
 }

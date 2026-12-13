@@ -16,21 +16,18 @@
   --font-text: 'Jost', system-ui, sans-serif;
   --font-thai: 'Noto Sans Thai', 'Jost', system-ui, sans-serif;
   --radius-btn: 2px; --radius-img: 4px;
-  --strip: 28px; --gutter: 16px; --col: 560px;
+  --gutter: 16px; --col: 560px;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--strip) + 8px); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 8px; }
 body { margin: 0; background: var(--bg); color: var(--ink-body); font: 400 17px/1.55 var(--font-text); -webkit-tap-highlight-color: transparent; }
 button, input { font: inherit; color: inherit; }
 a { color: var(--accent-strong); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 [tabindex="-1"]:focus { outline: none; }
 
-/* the draft strip: on every screen, in ink, not her red */
-.draft { position: sticky; top: 0; z-index: 20; min-height: var(--strip); padding: 5px var(--gutter); padding-top: max(5px, env(safe-area-inset-top, 0px)); background: var(--ink); color: #fff; font: 500 12px/1.5 var(--font-text); letter-spacing: .08em; text-transform: uppercase; text-align: center; }
-
-.page { width: 100%; max-width: var(--col); margin: 0 auto; padding: 20px var(--gutter) max(28px, env(safe-area-inset-bottom, 0px)); }
+.page { width: 100%; max-width: var(--col); margin: 0 auto; padding: max(20px, env(safe-area-inset-top, 0px)) var(--gutter) max(28px, env(safe-area-inset-bottom, 0px)); }
 .page > section { display: block; }
 h1, h2 { font-family: var(--font-display); font-weight: 500; color: var(--ink); letter-spacing: .1px; margin: 0; }
 h1 { font-size: 2.2rem; line-height: 1.15; }
@@ -55,10 +52,11 @@ strong { font-weight: 600; color: var(--ink); }
 .choice { display: flex; gap: 10px; align-items: flex-start; width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--ink); border-radius: var(--radius-btn); background: #fff; color: var(--ink); font: 400 1rem/1.4 var(--font-text); text-align: left; cursor: pointer; touch-action: manipulation; transition: background-color .2s, color .2s; }
 .choice .key { flex: 0 0 auto; font-weight: 600; min-width: 1.2em; }
 .choice[disabled] { cursor: default; color: var(--ink-2); border-color: var(--line-neutral); }
-.choice.picked { background: var(--ink); border-color: var(--ink); color: #fff; }
 .choice.right { background: var(--ink); border-color: var(--ink); color: #fff; }   /* the right answer gets the fill */
 .choice.wrong { border: 2px solid var(--ink); color: var(--ink); background: #fff; padding: 11px 13px; }   /* a wrong pick: an outline only */
-.choice .mark { margin-left: auto; flex: 0 0 auto; font-weight: 600; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+.choice .mark { margin-left: auto; flex: 0 0 auto; font-weight: 600; font-size: 1.05rem; line-height: 1.35; }
+.choice .txt { min-width: 0; }
+.choice .tag { display: block; margin-top: 4px; font: 600 .72rem/1.4 var(--font-text); letter-spacing: .14em; text-transform: uppercase; }   /* "Your choice", on the choice itself */
 @media (hover: hover) { .choice:hover:not([disabled]) { background: var(--ink); color: #fff; } }
 
 /* front page */
@@ -75,7 +73,6 @@ strong { font-weight: 600; color: var(--ink); }
 .bar { height: 2px; background: var(--line); margin-bottom: 22px; } .bar i { display: block; height: 100%; background: var(--ink); transition: width .25s; }
 .steps { display: flex; gap: 10px; justify-content: space-between; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
 .steps .btn { flex: 1 1 0; } .steps .btn.back { flex: 0 0 auto; }
-.said { font-size: .95rem; color: var(--ink-2); margin-bottom: 14px; }
 
 /* her words: always a quotation, always with its link */
 blockquote { margin: 0 0 14px; padding: 12px 16px; background: var(--card-warm); border: 1px solid var(--card-warm-line); border-left: 3px solid var(--accent); border-radius: var(--radius-img); font: italic 500 1.12rem/1.45 var(--font-display); color: var(--ink); }
@@ -86,15 +83,13 @@ blockquote { margin: 0 0 14px; padding: 12px 16px; background: var(--card-warm);
 .more ul { list-style: none; padding: 0; margin: 0; } .more li { margin: 0; border-bottom: 1px solid var(--line); }
 .more a { display: flex; align-items: center; min-height: 44px; padding: 11px 0; line-height: 1.35; }
 
-/* Thai lines: script, how to say it, and the plain label until someone has checked them */
+/* Thai lines: the script, then how to say it */
 .th { font-family: var(--font-thai); font-weight: 700; }
 .roman { font-style: italic; }
-.unchecked { font: 500 0.7rem/1.4 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--line-neutral); border-radius: var(--radius-btn); padding: 1px 5px; white-space: nowrap; vertical-align: 1px; }
-.choice.picked .unchecked, .choice:hover:not([disabled]) .unchecked { color: inherit; }
 
 /* ---------- the taxi scene: the one place the game's look appears, inside a 2 px ink frame ---------- */
 .ride { margin-top: -16px; }
-.stage { position: sticky; top: var(--strip); z-index: 10; background: var(--bg); padding: 8px 0 12px; }   /* a white band the width of the column, so words never show beside the pinned picture */
+.stage { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 8px 0 12px; }   /* a white band the width of the column, so words never show beside the pinned picture */
 @media (orientation: landscape) and (max-height: 520px) { .stage { position: relative; top: 0; } .stage .frame { width: min(100%, calc(70vh * 4 / 3)); } }   /* a phone on its side: too short to pin anything */
 .frame { position: relative; margin: 0 auto; width: min(100%, calc((40vh) * 4 / 3)); max-width: 100%; aspect-ratio: 4 / 3; border: 2px solid var(--ink); border-radius: var(--radius-img); overflow: hidden; background: #2a2450; }
 .ride.typing .stage, .ride.ended .stage { position: relative; top: 0; }
@@ -112,7 +107,7 @@ blockquote { margin: 0 0 14px; padding: 12px 16px; background: var(--card-warm);
 .cap { margin: 0 0 12px; animation: stepin .3s ease-out; }
 .bub { position: relative; max-width: 88%; margin: 0 0 12px; padding: 9px 14px 10px; border: 1px solid var(--ink); border-radius: var(--radius-btn); background: #fff; animation: stepin .3s ease-out; }
 .bub .who { display: block; font: 500 0.7rem/1.5 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
-.bub.you { margin-left: auto; background: var(--ink); color: #fff; } .bub.you .who { color: #d8d2cc; } .bub.you .unchecked { color: #fff; border-color: #8a8480; }
+.bub.you { margin-left: auto; background: var(--ink); color: #fff; } .bub.you .who { color: #d8d2cc; }
 .typed { margin: 4px 0 12px; }
 .typed label { display: block; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
 .typed .row { display: flex; gap: 8px; }
@@ -131,8 +126,12 @@ blockquote { margin: 0 0 14px; padding: 12px 16px; background: var(--card-warm);
 
 /* quiz */
 .q { font: 500 1.15rem/1.4 var(--font-text); color: var(--ink); margin-bottom: 16px; }
+/* the answer under the choices, after a tap (quiz and the question in the lesson): plain type in a warm panel, never a heading */
 .result { padding: 12px 16px; background: var(--card-warm); border: 1px solid var(--card-warm-line); border-radius: var(--radius-img); margin-bottom: 14px; }
-.result p { margin: 0; }
+.result:focus { outline: none; }
+.result > p:last-child, .quiz .result p { margin-bottom: 0; }
+.result blockquote { background: #fff; }
+.result .from:last-child { margin-bottom: -6px; }
 
 /* pocket card: one phone screen, saved as a screenshot */
 .cardpage { padding-top: 12px; }

@@ -32,5 +32,5 @@ export function slipHtml(node, content) {
 export function endHtml(node, content) {
   const sc = content.scene;
   return slipHtml(node, content) + blocksHtml(node.under, content) + moreHtml(content) +
-    `<div class="again"><a class="btn primary wide" href="#/quiz/1">${esc(sc.toQuiz)}</a><button type="button" class="btn wide" data-again>${esc(sc.again)}</button><a class="btn wide" href="#/lesson/8">${esc(sc.backToLesson)}</a></div>`;
+    `<div class="again"><a class="btn primary wide" href="#/quiz/1">${esc(sc.toQuiz)}</a><button type="button" class="btn wide" data-again>${esc(sc.again)}</button><a class="btn wide" href="#/lesson/${content.lesson.cards.length}">${esc(sc.backToLesson)}</a></div>`;
 }
