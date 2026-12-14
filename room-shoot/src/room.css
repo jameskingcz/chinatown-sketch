@@ -1,0 +1,102 @@
+/* Lunatica: the room shoot. Colour and type from the capture of Tereza's live site (the same tokens as the crash
+   course): a white page, ink text, coral for accents only, Playfair Display headings over Jost, 2 px buttons,
+   hairlines and no shadows. Sizes in rem so the page grows with the reader's text size. */
+@font-face { font-family: 'Jost'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../fonts/Jost-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 500 600; font-display: swap; src: url(../fonts/PlayfairDisplay-latin.woff2) format('woff2'); }
+
+:root {
+  --bg: #FFFFFF; --panel: #FAFAFA; --card-warm: #FAF7F4; --card-warm-line: #F0E6DF;
+  --ink: #1A1A1A; --ink-body: #121416; --ink-2: #4A4643;
+  --line: #E7DDD4; --line-neutral: #DCD8D1;
+  --accent: #E85C4D; --accent-strong: #D6402F;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-text: 'Jost', system-ui, sans-serif;
+  --radius-btn: 2px; --radius-img: 4px;
+  --gutter: 16px; --col: 560px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 12px; scroll-padding-bottom: 80px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--bg); color: var(--ink-body); font: 400 1.0625rem/1.55 var(--font-text); overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+
+.page { width: 100%; max-width: var(--col); margin: 0 auto; padding: max(28px, env(safe-area-inset-top, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px)) 28px max(var(--gutter), env(safe-area-inset-left, 0px)); }
+h1, h2 { font-family: var(--font-display); font-weight: 500; color: var(--ink); letter-spacing: .1px; margin: 0; }
+h1 { font-size: 2.2rem; line-height: 1.15; margin-bottom: 16px; }
+h2 { font-size: 1.6rem; line-height: 1.2; margin-bottom: 8px; }
+p { margin: 0 0 14px; }
+strong { font-weight: 600; color: var(--ink); }
+ol, ul { margin: 0 0 14px; }
+
+/* sections: a hairline between each, as on her site */
+section, .end { margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--line); }
+.intro { color: var(--ink-2); margin-bottom: 16px; }
+
+/* buttons: hers are square-cornered, spaced caps, no shadow */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 16px; border: 1px solid var(--ink); border-radius: var(--radius-btn); background: transparent; color: var(--ink); font: 500 .9rem/1.3 var(--font-text); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; text-align: center; cursor: pointer; touch-action: manipulation; transition: background-color .2s, color .2s, border-color .2s; }
+.btn.dark { background: var(--ink); color: #fff; }
+@media (hover: hover) { .btn:hover { background: var(--ink); color: #fff; } .btn.dark:hover { background: var(--accent-strong); border-color: var(--accent-strong); } }
+
+/* top */
+.top p { font-size: 1.06rem; }
+.jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.jump .btn { flex: 1 1 9rem; }
+
+/* set up once */
+.setup { list-style: none; padding: 0; margin-bottom: 0; }
+.setup li { padding: 11px 0; border-top: 1px solid var(--line); }
+
+/* the card: one framed list, a number and a cue each; the Avoid line quieter, never red */
+.cues { margin: 0; padding: 6px 16px 6px 2.6rem; border: 2px solid var(--ink); border-radius: var(--radius-img); background: #fff; }
+.cues li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.cues li:last-child { border-bottom: 0; }
+.cues li::marker { font: 600 1.05rem var(--font-text); color: var(--accent-strong); }
+.cues p { margin: 0; }
+.avoid { margin-top: 8px !important; padding: 1px 0 1px 10px; border-left: 2px solid var(--line-neutral); color: var(--ink-2); font-size: .95rem; line-height: 1.45; }
+.avoid .lbl { font-weight: 600; color: var(--ink-2); letter-spacing: .02em; }
+
+/* the mission: each task a whole-row tick target */
+.tally { margin: 0 0 6px; font: 500 .82rem/1.5 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.bar { height: 2px; background: var(--line); margin-bottom: 16px; }
+.bar i { display: block; width: 0; height: 100%; background: var(--ink); transition: width .25s; }
+.tasks { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; }
+.tasks li { margin: 0; }
+.task { position: relative; display: flex; gap: 14px; align-items: flex-start; min-height: 56px; padding: 14px; border: 1px solid var(--line-neutral); border-radius: var(--radius-img); background: #fff; cursor: pointer; touch-action: manipulation; transition: background-color .2s, border-color .2s; }
+.task input { position: absolute; top: 14px; left: 14px; width: 28px; height: 28px; margin: 0; opacity: 0; pointer-events: none; }
+.task .box { position: relative; flex: 0 0 auto; width: 28px; height: 28px; margin-top: 1px; border: 2px solid var(--ink); border-radius: var(--radius-btn); background: #fff; }
+.task .box::after { content: ''; position: absolute; left: 8px; top: 3px; width: 7px; height: 13px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); opacity: 0; }
+.task input:checked + .box { background: var(--ink); }
+.task input:checked + .box::after { opacity: 1; }
+.task .txt { min-width: 0; }
+.ticked .task { background: var(--panel); border-color: var(--ink); }
+.task:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.task input:focus-visible + .box { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+
+.finish { margin: 0 0 10px; padding: 12px 16px; border: 1px dashed var(--line-neutral); border-radius: var(--radius-img); color: var(--ink-2); transition: background-color .3s, border-color .3s; }
+.finish.done { background: var(--card-warm); border: 1px solid var(--card-warm-line); border-left: 4px solid var(--accent); color: var(--ink); font-size: 1.1rem; }
+.finish.done strong { color: var(--accent-strong); }
+
+.reset { min-height: 44px; }
+.quiet { min-height: 44px; padding: 10px 0; border: 0; background: none; color: var(--ink-2); font: 400 .95rem/1.3 var(--font-text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; touch-action: manipulation; }
+.confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 0 0; }
+.confirm p { flex: 1 0 100%; margin: 0; font-weight: 500; color: var(--ink); }
+.confirm .btn { flex: 1 1 6rem; }
+
+/* edit */
+.steps { padding-left: 1.4em; }
+.steps li { margin-bottom: 10px; padding-left: 2px; }
+.steps li::marker { font-weight: 600; color: var(--ink); }
+
+/* the last line */
+.end p { margin: 0 0 8px; font: 500 1.3rem/1.4 var(--font-display); color: var(--ink); text-align: center; }
+
+/* the bar: in the page after the last line, held to the bottom of the screen while scrolling, above the home bar */
+.dock { position: sticky; bottom: 0; z-index: 20; display: flex; justify-content: center; background: var(--bg); border-top: 1px solid var(--line); padding: 0 max(8px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(8px, env(safe-area-inset-left, 0px)); }
+.dock a { flex: 1 1 0; max-width: 11rem; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 4px; color: var(--ink); font: 500 .78rem/1.25 var(--font-text); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; text-align: center; touch-action: manipulation; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (max-width: 374px) { h1 { font-size: 2rem; } h2 { font-size: 1.45rem; } }
