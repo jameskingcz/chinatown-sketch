@@ -1,0 +1,57 @@
+/* Version 2 only: what the opening game, her tips inside the ride and the "which one when" card add to course.css.
+   course.css is shared with version 1 and is not changed; everything here builds on its tokens. */
+
+/* her words as one unit: the quotation, then the link to its article straight under it */
+.hers { margin: 0; }
+.from { display: block; }
+
+/* a tip inside the ride: a warm card headed with her name, holding only her words (our line, if any, is a caption above it) */
+.tip { margin: 0 0 12px; padding: 10px 12px 0; background: var(--card-warm); border: 1px solid var(--card-warm-line); border-radius: var(--radius-img); animation: tipin .35s ease-out; }
+.tip .who { margin: 0 0 4px; font: 500 0.7rem/1.5 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-strong); }
+.tip blockquote { background: #fff; padding: 10px 12px; font-size: 1.04rem; }
+.tip .from { margin-bottom: 0; }
+
+/* the small way out under the first choices of the ride */
+.tell { margin: 0; text-align: center; font-size: .95rem; }
+.tell a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--ink-2); font-weight: 500; }
+
+/* the opening game: a moment, then ways to travel. Every one stays tappable. No ticks, no colours for right or wrong. */
+.which h2 { margin-bottom: 10px; }
+.which .moment { margin-bottom: 16px; color: var(--ink); }
+.which .choices { gap: 8px; }
+.pick[aria-expanded="true"] { border: 2px solid var(--ink); padding: 11px 13px; font-weight: 500; }   /* the one whose why is open */
+.pick.seen[aria-expanded="false"] { border-color: var(--line-neutral); color: var(--ink-2); }   /* looked at already: quieter, still tappable */
+.why { margin: 8px 0 6px; padding: 12px 14px 2px; background: var(--card-warm); border: 1px solid var(--card-warm-line); border-radius: var(--radius-img); animation: tipin .3s ease-out; }
+.why:focus { outline: none; }
+.why > p { margin-bottom: 10px; }
+.why blockquote { background: #fff; padding: 10px 12px; font-size: 1.04rem; }
+.why .from { margin-bottom: 0; }
+.why > p:last-child { margin-bottom: 12px; }
+
+/* the "which one when" card: one phone screen, saved as a screenshot */
+.wcard { border: 2px solid var(--ink); border-radius: var(--radius-img); padding: 12px 14px 10px; background: #fff; }
+.wcard h1 { font: 600 .95rem/1.4 var(--font-text); letter-spacing: .2em; text-align: center; color: var(--ink); padding-bottom: 8px; margin-bottom: 10px; border-bottom: 2px solid var(--accent); }
+.wcard blockquote { padding: 8px 12px; font-size: 1rem; line-height: 1.4; }
+.wcard .from { margin-bottom: 0; }
+.wcard .rows { list-style: none; margin: 0; padding: 0; font-size: clamp(.86rem, 3.9vw, .98rem); line-height: 1.34; }
+.wcard .rows li { margin: 0; padding: 6px 0 7px; border-top: 1px solid var(--line); }
+.wcard .rows .name { display: block; font: 600 .7rem/1.5 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-strong); }
+.wcard .rows .playit { display: flex; align-items: center; min-height: 44px; margin-bottom: -7px; }
+.wcard .foot { margin: 0; padding-top: 7px; border-top: 1px solid var(--line); font-size: .74rem; line-height: 1.4; letter-spacing: .04em; color: var(--ink-2); text-align: center; }
+.whichcard .hint { margin: 14px 0 12px; }
+
+/* a short phone: tighten the card so the whole of it is one screen and one screenshot. And in the ride, the picture
+   does not pin: under a pinned picture there is too little room, and the driver's line slid under it before the
+   choices came. Unpinned, the picture scrolls away first and the driver's last line stays on screen with the choices. */
+@media (max-height: 700px) {
+  .stage { position: relative; top: 0; }
+  .page.cardpage { padding-top: 6px; }
+  .wcard { padding: 8px 14px 6px; }
+  .wcard h1 { padding-bottom: 5px; margin-bottom: 7px; }
+  .wcard blockquote { padding: 6px 10px; font-size: .94rem; line-height: 1.36; }
+  .wcard .rows li { padding: 3px 0 4px; }
+  .wcard .rows .playit { margin-bottom: -4px; }
+  .wcard .foot { padding-top: 4px; }
+}
+
+@keyframes tipin { from { opacity: 0; transform: translateY(6px); } }

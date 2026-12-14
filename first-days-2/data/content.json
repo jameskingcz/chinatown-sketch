@@ -1,0 +1,518 @@
+{
+  "id": "first-days-2",
+
+  "numbers": {
+    "flat": 500,
+    "offer": 300,
+    "counter": 400,
+    "meterStart": 35,
+    "meterEnd": 127,
+    "airportSurcharge": 50
+  },
+
+  "thai": {
+    "helloKa": { "thai": "สวัสดีค่ะ", "roman": "Sa-wat-dee ka" },
+    "thanksKa": { "thai": "ขอบคุณค่ะ", "roman": "Khop khun ka" },
+    "thanksKrap": { "thai": "ขอบคุณครับ", "roman": "Khop khun krap" }
+  },
+
+  "labels": {
+    "next": "Next",
+    "back": "Back",
+    "from": "From:",
+    "tereza": "Tereza",
+    "playIt": "Play it:",
+    "say": "Say it",
+    "driver": "Driver",
+    "you": "You"
+  },
+
+  "section": "Getting around",
+
+  "front": {
+    "title": "Thailand: your first days",
+    "lines": [
+      "Short lessons for your first days in Thailand, built on what Tereza has learnt living in Bangkok.",
+      "First, seven moments in Bangkok. You choose how to travel, and Tereza's own words tell you why.",
+      "Then you play a late-night taxi ride and choose what to say. It ends with a card to save on your phone."
+    ],
+    "button": "Start",
+    "credit": "Built from Tereza's guides on thailandwithtereza.com by the team who work with her. The words in quotation marks are hers."
+  },
+
+  "quotes": {
+    "Q1": { "text": "As a simple rule: use BTS/MRT for speed, taxis with the meter for comfort, and tuk-tuks only for a short experience.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q2": { "text": "Use the BTS or MRT during peak hours.", "title": "How to Use Grab in Thailand", "url": "https://thailandwithtereza.com/how-to-use-grab-in-thailand/" },
+    "Q3": { "text": "A ride that costs 120 baht at noon might cost 250 baht at 6 pm due to surge pricing, and take three times as long.", "title": "How to Use Grab in Thailand", "url": "https://thailandwithtereza.com/how-to-use-grab-in-thailand/" },
+    "Q4": { "text": "Avoid relying only on taxis, as you may spend too much time stuck in traffic.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q5": { "text": "Tuk-tuks are great for the experience, but I wouldn’t rely on them as your main form of transportation, as they also get stuck in traffic just like cars.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q6": { "text": "That said, taxis work much better late at night, especially after midnight when the BTS is already closed.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q7": { "text": "If not, or when I need to get home at night and the Skytrain is already closed, or I am just too far from it, I order a Grab Taxi.", "title": "How to Use Grab in Thailand", "url": "https://thailandwithtereza.com/how-to-use-grab-in-thailand/" },
+    "Q8": { "text": "The train can get very crowded, so if you are traveling with a lot of luggage, a taxi may be a more comfortable option.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q9": { "text": "One of the best uses for Grab in Bangkok is the airport transfer.", "title": "How to Use Grab in Thailand", "url": "https://thailandwithtereza.com/how-to-use-grab-in-thailand/" },
+    "Q10": { "text": "Taking a taxi from the airport is often unavoidable, especially if you have large luggage.", "title": "Do’s and Don’ts in Bangkok", "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/" },
+    "Q11": { "text": "For a completely hassle-free option, you can prebook a private transfer.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q12": { "text": "The Blue Line is the one you’ll use for Chinatown, the Old Town and Benjakitti Park.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q13": { "text": "If you’re traveling near the Old Town, temples, or riverfront areas, boats can save you both time and money.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q14": { "text": "Many first-time visitors assume taxis are the easiest way to get around, but Bangkok traffic can turn short distances into very long rides.", "title": "Do’s and Don’ts in Bangkok", "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/" },
+    "Q15": { "text": "Tuk-tuks are fun for the experience, but I wouldn’t use them as your main way of getting around.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q16": { "text": "Definitely avoid taking a motorcycle taxi when it’s raining or when the roads are wet.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q17": { "text": "During busy times, and when it’s raining cats and dogs, prices go up, so check the fare and decide if it’s worth it or if you would rather wait.", "title": "How to Use Grab in Thailand", "url": "https://thailandwithtereza.com/how-to-use-grab-in-thailand/" },
+    "Q18": { "text": "Rain usually comes in short bursts rather than all-day downpours.", "title": "Best Time to Visit Bangkok", "url": "https://thailandwithtereza.com/the-best-time-to-visit-bangkok/" },
+    "Q19": { "text": "As I discovered a few months ago, river boats are one of the cheapest, fastest, and most scenic ways to get around Bangkok, especially when road traffic is at a complete standstill.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q20": { "text": "For getting around the city, the BTS Skytrain and MRT are faster and cheaper because Bangkok traffic can turn a 5 km Grab ride into a 45-minute ordeal.", "title": "How to Use Grab in Thailand", "url": "https://thailandwithtereza.com/how-to-use-grab-in-thailand/" },
+    "Q21": { "text": "Grab is convenient, but Bangkok traffic can make it slow, expensive, and frustrating.", "title": "How to Use Grab in Thailand", "url": "https://thailandwithtereza.com/how-to-use-grab-in-thailand/" },
+    "Q22": { "text": "Even for a short distance, you can easily end up paying a few hundred baht.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q23": { "text": "My personal rule: if there’s a BTS or MRT station near where I’m going, I use that first.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q24": { "text": "There is quite a selection, from standard and premium cars to bike taxis, metered taxis, pet-friendly or wheelchair-friendly taxis, and vans.", "title": "How to Use Grab in Thailand", "url": "https://thailandwithtereza.com/how-to-use-grab-in-thailand/" },
+    "Q25": { "text": "I believe it’s between five and six people.", "title": "How to Use MuvMi in Bangkok", "url": "https://thailandwithtereza.com/muvmi-bangkok-electric-tuk-tuk/" },
+    "Q26": { "text": "By law, taxis are required to use the meter.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q27": { "text": "Always insist on using the meter, and if they refuse, simply get another taxi.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q28": { "text": "Raising your voice or acting aggressively won’t help and can make the situation worse.", "title": "Do’s and Don’ts in Bangkok", "url": "https://thailandwithtereza.com/dos-and-donts-in-bangkok/" },
+    "Q29": { "text": "I prefer Grab because I can see the price in advance and pay by card.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q30": { "text": "You tap, a car comes, and you pay through the app. Could it be easier?", "title": "How to Use Grab in Thailand", "url": "https://thailandwithtereza.com/how-to-use-grab-in-thailand/" },
+    "Q31": { "text": "However, many drivers will still try to offer a fixed price once you get in.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q32": { "text": "These toll roads come with an extra charge, but it’s usually only between 30 and 60 THB.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q33": { "text": "Avoid agreeing to “special” stops at shops or tour places. Some drivers do this to earn commissions, and it is one of the most common scams.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q34": { "text": "Tipping in Thailand is not required, but it is appreciated.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+    "Q35": { "text": "If you take a regular taxi, you can round up the bill or add an extra 5 – 10% to the final amount if you wish.", "title": "How to Get Around Bangkok", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" }
+  },
+
+  "which": {
+    "screens": [
+      {
+        "id": "rush",
+        "title": "Rush hour",
+        "moment": "Six in the evening in Silom. Dinner is across town, near a BTS station. The road outside isn't moving.",
+        "options": [
+          { "text": "BTS Skytrain", "verdict": "Yes.", "why": [ { "q": "Q2" }, { "p": "The carriage will be full, and it's still the quickest way." } ] },
+          { "text": "Grab or Bolt", "verdict": "Not now.", "why": [ { "q": "Q3" } ] },
+          { "text": "A street taxi", "verdict": "Not now.", "why": [ { "q": "Q4" } ] },
+          { "text": "A tuk-tuk", "verdict": "Not now.", "why": [ { "q": "Q5" } ] }
+        ]
+      },
+      {
+        "id": "night",
+        "title": "Late at night",
+        "moment": "Half past midnight. The trains have stopped for the night. Your hotel is across town.",
+        "options": [
+          { "text": "Wait for a train", "verdict": "Not tonight.", "why": [ { "p": "They've stopped." } ] },
+          { "text": "Grab or Bolt", "verdict": "Yes.", "why": [ { "p": "It's what Tereza does when the trains have stopped:" }, { "q": "Q7" } ] },
+          { "text": "A taxi on the meter", "verdict": "Yes.", "why": [ { "q": "Q6" } ] }
+        ]
+      },
+      {
+        "id": "airport",
+        "title": "The airport with luggage",
+        "moment": "You've just landed at Suvarnabhumi after a long flight. Two big suitcases. Your hotel is in central Bangkok.",
+        "options": [
+          { "text": "Airport Rail Link", "verdict": "Not with these bags.", "why": [ { "p": "It's the cheapest way in. But:" }, { "q": "Q8" } ] },
+          { "text": "Grab", "verdict": "Yes.", "why": [ { "q": "Q9" } ] },
+          { "text": "A taxi from the official stand", "verdict": "Yes.", "why": [ { "q": "Q10" }, { "p": "You pay the meter plus a {airportSurcharge} baht airport surcharge." } ] },
+          { "text": "A booked private transfer", "verdict": "Yes.", "why": [ { "q": "Q11" } ] }
+        ]
+      },
+      {
+        "id": "oldtown",
+        "title": "The old town",
+        "moment": "Mid-morning on Sukhumvit. You want the Grand Palace and Wat Pho, in the old town. The Skytrain doesn't go there.",
+        "options": [
+          { "text": "MRT", "verdict": "Yes.", "why": [ { "q": "Q12" }, { "p": "Get off at Sanam Chai." } ] },
+          { "text": "River boat", "verdict": "Yes.", "why": [ { "q": "Q13" }, { "p": "You buy the ticket at the pier." } ] },
+          { "text": "Taxi or Grab", "verdict": "Not the best.", "why": [ { "q": "Q14" } ] },
+          { "text": "Tuk-tuk", "verdict": "For a short hop only.", "why": [ { "q": "Q15" } ] }
+        ]
+      },
+      {
+        "id": "rain",
+        "title": "Rain",
+        "moment": "Early evening. You step out of a restaurant and the rain is hammering down. Your hotel is a few kilometres away.",
+        "options": [
+          { "text": "Motorbike taxi", "verdict": "Avoid.", "why": [ { "q": "Q16" } ] },
+          { "text": "Grab or Bolt", "verdict": "Look at the price first.", "why": [ { "q": "Q17" } ] },
+          { "text": "Wait under cover", "verdict": "Fine.", "why": [ { "q": "Q18" } ] }
+        ]
+      },
+      {
+        "id": "budget",
+        "title": "On a budget",
+        "moment": "Day three, and the rides are adding up. Today you want to see the city for as little as you can.",
+        "options": [
+          { "text": "River boat", "verdict": "Yes.", "why": [ { "q": "Q19" } ] },
+          { "text": "BTS and MRT", "verdict": "Yes.", "why": [ { "q": "Q20" } ] },
+          { "text": "Grab for every trip", "verdict": "Not today.", "why": [ { "q": "Q21" } ] },
+          { "text": "Tuk-tuk", "verdict": "Not today.", "why": [ { "q": "Q22" } ] }
+        ]
+      },
+      {
+        "id": "four",
+        "title": "A group of four",
+        "moment": "Four of you, mid-afternoon, heading to a market across town. There's a BTS station ten minutes' walk away.",
+        "options": [
+          { "text": "BTS or MRT", "verdict": "Works.", "why": [ { "p": "A ticket each, and no traffic." }, { "q": "Q23" } ] },
+          { "text": "One car on Grab", "verdict": "Works.", "why": [ { "p": "One fare for the car, split four ways, in the same traffic as everyone else. The app has bigger cars too." }, { "q": "Q24" } ] },
+          { "text": "MuvMi electric tuk-tuk", "verdict": "For a short hop.", "why": [ { "p": "It only runs inside set zones. Asked how many people fit in one, Tereza writes:" }, { "q": "Q25" } ] }
+        ]
+      }
+    ],
+    "card": {
+      "title": "WHICH ONE WHEN",
+      "quote": "Q1",
+      "rows": [
+        { "name": "Rush hour", "advice": "BTS or MRT. Crowded, and still quickest.", "scene": "BTS and MRT", "built": false },
+        { "name": "Late at night", "advice": "Grab, Bolt or a taxi on the meter.", "scene": "Your first taxi", "built": true, "href": "#/ride" },
+        { "name": "The airport with luggage", "advice": "Grab, a taxi from the official stand, or a booked transfer.", "scene": "The apps: Grab and Bolt", "built": false },
+        { "name": "The old town", "advice": "MRT or a river boat.", "scene": "Boats", "built": false },
+        { "name": "Rain", "advice": "No motorbike taxis. Check the app's price, or wait.", "scene": "The apps: Grab and Bolt", "built": false },
+        { "name": "On a budget", "advice": "River boats, BTS and MRT.", "scene": "BTS and MRT", "built": false },
+        { "name": "Four of you", "advice": "The train if a station is near. If not, one car on the app.", "scene": "The apps: Grab and Bolt", "built": false }
+      ],
+      "footer": "From Tereza's guides at thailandwithtereza.com.",
+      "hint": "Take a screenshot to keep this on your phone.",
+      "button": "Play the late-night taxi"
+    }
+  },
+
+  "readMore": {
+    "title": "Read more from Tereza",
+    "links": [
+      { "text": "How to Get Around Bangkok: Transport Guide & Costs", "url": "https://thailandwithtereza.com/bangkok-transport-guide/" },
+      { "text": "How to Use Grab in Thailand", "url": "https://thailandwithtereza.com/how-to-use-grab-in-thailand/" },
+      { "text": "Where to Stay in Bangkok for First-Timers", "url": "https://thailandwithtereza.com/where-to-stay-in-bangkok/" }
+    ]
+  },
+
+  "scene": {
+    "start": "start",
+    "carryOn": "Carry on",
+    "again": "Play again",
+    "toCard": "Get the pocket card",
+    "nodes": {
+      "start": {
+        "beats": [
+          { "picture": "kerb" },
+          { "caption": "Half past midnight. The trains have stopped. Your hotel's address is on your phone, in Thai." },
+          { "picture": "taxiIn" },
+          { "face": "plain" },
+          { "meter": "dark" },
+          { "caption": "A taxi stops. You open the back door. The meter, the small display on the dashboard, is dark." },
+          { "caption": "Hello is *sa-wat-dee ka* if you're a woman, *sa-wat-dee krap* if you're a man." }
+        ],
+        "tell": "Just tell me",
+        "choices": [
+          { "say": "{helloKa} You hold up the phone. \"Meter, please?\"", "goto": "firstYes" },
+          { "say": "You hold up the phone. \"How much to this hotel?\"", "goto": "price" },
+          { "say": "You get in, show the phone and say nothing else.", "goto": "moving" }
+        ]
+      },
+      "firstYes": {
+        "beats": [
+          { "face": "smile" },
+          { "bubble": "driver", "text": "\"OK. Meter.\"" },
+          { "picture": "backSeat" },
+          { "meter": "{meterStart}" },
+          { "caption": "He presses a button. The meter wakes up at {meterStart}. You get in." },
+          { "tip": "Q26", "lead": "That wasn't a favour." }
+        ],
+        "next": "toll"
+      },
+      "price": {
+        "typed": true,
+        "typedLabel": "Say it your way, or pick one:",
+        "fallback": "We did not catch that. Pick one:",
+        "beats": [
+          { "face": "plain" },
+          { "meter": "dark" },
+          { "bubble": "driver", "text": "\"{flat} baht.\"" },
+          { "caption": "You asked for a price and you got one. You're still on the pavement." }
+        ],
+        "choices": [
+          { "say": "You smile. \"Meter, please.\"", "goto": "refuses",
+            "match": ["meter", "metre", "meeter", "metter", "taximeter", "turn it on", "switch it on", "put it on", "meters", "metered"] },
+          { "say": "\"{offer}?\"", "goto": "haggle",
+            "match": ["cheaper", "less", "lower", "too much", "expensive", "discount", "how about", "best price"], "numberBelow": "counter" },
+          { "say": "\"That is illegal. I will call the police.\"", "goto": "row",
+            "match": ["police", "illegal", "law", "report", "scam", "scammer", "cheat", "cheating", "rip off", "ripoff", "thief"],
+            "not": ["not call", "not report", "no police", "is that the law", "is it the law", "never call", "not want to call", "do not want to call"] },
+          { "typedOnly": true, "goto": "walk",
+            "match": ["no thanks", "no thank you", "bye", "goodbye", "never mind", "forget it", "leave it", "next taxi", "another taxi", "other taxi", "walk"] }
+        ]
+      },
+      "refuses": {
+        "beats": [
+          { "face": "lookAway" },
+          { "bubble": "driver", "text": "\"No meter. {flat} baht.\"" },
+          { "caption": "He won't use the meter. The door is still open." },
+          { "tip": "Q26", "lead": "You're in the right." }
+        ],
+        "choices": [
+          { "say": "\"No, thank you. {thanksKa}\" You close the door.", "goto": "walk" },
+          { "say": "You close the door and open Grab.", "goto": "app" },
+          { "say": "\"OK. {flat}.\" You get in.", "goto": "accept" }
+        ]
+      },
+      "haggle": {
+        "beats": [
+          { "face": "plain" },
+          { "bubble": "driver", "text": "\"{counter}.\"" },
+          { "bubble": "you", "text": "\"OK.\"" },
+          { "picture": "backSeat" },
+          { "meter": "dark" },
+          { "caption": "You get in. The meter stays dark." },
+          { "picture": "hotel" },
+          { "caption": "You've knocked a bit off a number he made up. You still don't know what the meter would have said." }
+        ],
+        "next": "endHaggle"
+      },
+      "row": {
+        "beats": [
+          { "face": "lookAway" },
+          { "caption": "He says nothing. The door closes." },
+          { "tip": "Q28" },
+          { "picture": "taxiOut" },
+          { "caption": "It got you nothing, and late at night a row with a stranger is a risk you don't need." }
+        ],
+        "next": "nextTaxi"
+      },
+      "walk": {
+        "beats": [
+          { "face": "plain" },
+          { "picture": "taxiOut" },
+          { "caption": "He drives off. Nobody has lost their temper." },
+          { "tip": "Q27", "lead": "This is Tereza's rule." }
+        ],
+        "next": "nextTaxi"
+      },
+      "app": {
+        "beats": [
+          { "picture": "taxiOut" },
+          { "picture": "rideApp" },
+          { "caption": "The app shows a price. You accept it, a car comes, and you pay by card in the app." },
+          { "tip": "Q29" },
+          { "picture": "hotel" }
+        ],
+        "next": "endApp"
+      },
+      "accept": {
+        "beats": [
+          { "picture": "backSeat" },
+          { "meter": "dark" },
+          { "caption": "You get in. The meter stays dark." },
+          { "picture": "hotel" },
+          { "caption": "You're home. It cost what he said it would." }
+        ],
+        "next": "endFlat"
+      },
+      "moving": {
+        "beats": [
+          { "bubble": "driver", "text": "\"OK.\"" },
+          { "picture": "backSeat" },
+          { "meter": "dark" },
+          { "caption": "The street is moving past. The meter stays dark." },
+          { "bubble": "driver", "text": "\"{flat} baht, OK?\"" },
+          { "tip": "Q31" }
+        ],
+        "choices": [
+          { "say": "\"OK.\"", "goto": "movingStay" }
+        ]
+      },
+      "movingStay": {
+        "beats": [
+          { "caption": "The car is moving, it's late and you don't know the street. This is not the moment to get out. Agree the price, and pay at your hotel or somewhere lit and busy." },
+          { "picture": "hotel" },
+          { "caption": "You pay at the lit entrance." }
+        ],
+        "next": "endMoving"
+      },
+      "nextTaxi": {
+        "beats": [
+          { "picture": "kerb" },
+          { "caption": "A few minutes later another taxi stops. You open the door." },
+          { "picture": "taxiIn" },
+          { "face": "plain" },
+          { "meter": "dark" },
+          { "bubble": "you", "text": "{helloKa} \"Meter, please?\"" },
+          { "face": "smile" },
+          { "bubble": "driver", "text": "\"OK.\"" },
+          { "picture": "backSeat" },
+          { "meter": "{meterStart}" },
+          { "caption": "The meter wakes up at {meterStart}. You get in. The last driver wanted {flat}." }
+        ],
+        "next": "toll"
+      },
+      "toll": {
+        "beats": [
+          { "picture": "backSeat" },
+          { "meter": "{meterStart}" },
+          { "bubble": "driver", "text": "\"Expressway? Faster. Toll.\"" }
+        ],
+        "choices": [
+          { "say": "\"OK.\"", "goto": "tollYes" },
+          { "say": "\"No toll, please.\"", "goto": "tollNo" }
+        ]
+      },
+      "tollYes": {
+        "beats": [
+          { "caption": "He takes the expressway. The toll goes on top of the meter." },
+          { "tip": "Q32", "lead": "The toll is a real charge." }
+        ],
+        "next": "shop"
+      },
+      "tollNo": {
+        "beats": [
+          { "bubble": "driver", "text": "\"OK.\"" },
+          { "caption": "He stays on the ordinary roads. At this hour they're moving." },
+          { "tip": "Q32", "lead": "Either answer is fine." }
+        ],
+        "next": "shop"
+      },
+      "shop": {
+        "beats": [
+          { "face": "smile" },
+          { "bubble": "driver", "text": "\"Tomorrow, sightseeing? I take you. One stop, my friend's shop. Just look.\"" }
+        ],
+        "choices": [
+          { "say": "You smile. \"No, thank you.\"", "goto": "shopNo" },
+          { "say": "\"OK. Tomorrow.\"", "goto": "shopYes" }
+        ]
+      },
+      "shopNo": {
+        "beats": [
+          { "face": "smile" },
+          { "bubble": "driver", "text": "\"OK.\"" },
+          { "caption": "He nods and drives on." },
+          { "tip": "Q33" }
+        ],
+        "next": "pay"
+      },
+      "shopYes": {
+        "beats": [
+          { "caption": "He writes his number on a card. Tomorrow's tour now has a shop in it." },
+          { "tip": "Q33", "lead": "You can still say no tomorrow." }
+        ],
+        "next": "pay"
+      },
+      "pay": {
+        "beats": [
+          { "picture": "hotel" },
+          { "caption": "At the hotel the meter reads {meterEnd}. You pay in cash, in small notes." }
+        ],
+        "choices": [
+          { "say": "You hand over a little more. \"Keep the change.\"", "goto": "paidRound" },
+          { "say": "You count out {meterEnd} exactly.", "goto": "paidExact" }
+        ]
+      },
+      "paidRound": {
+        "beats": [
+          { "bubble": "you", "text": "{thanksKa}" },
+          { "face": "smile" },
+          { "bubble": "driver", "text": "{thanksKrap}" },
+          { "caption": "*Khop khun* is thank you." }
+        ],
+        "next": "endMeter"
+      },
+      "paidExact": {
+        "beats": [
+          { "bubble": "you", "text": "{thanksKa}" },
+          { "face": "smile" },
+          { "bubble": "driver", "text": "{thanksKrap}" },
+          { "caption": "*Khop khun* is thank you." }
+        ],
+        "next": "endMeterExact"
+      },
+      "endMeter": {
+        "end": true,
+        "slip": {
+          "title": "YOUR RIDE",
+          "lines": [
+            "Meter: {meterEnd} baht",
+            "You rounded up.",
+            "You asked for the meter before you got in."
+          ]
+        },
+        "under": [ { "q": "Q35" } ]
+      },
+      "endMeterExact": {
+        "end": true,
+        "slip": {
+          "title": "YOUR RIDE",
+          "lines": [
+            "Meter: {meterEnd} baht",
+            "You paid it exactly. That's fine.",
+            "You asked for the meter before you got in."
+          ]
+        },
+        "under": [ { "q": "Q34" } ]
+      },
+      "endFlat": {
+        "end": true,
+        "slip": {
+          "title": "YOUR RIDE",
+          "lines": [
+            "You paid: {flat} baht",
+            "Meter: never switched on",
+            "The same ride on the meter: {meterEnd} baht"
+          ],
+          "small": "On a real night you would not get to see this line."
+        },
+        "under": [ { "p": "Next time:" }, { "q": "Q27" } ]
+      },
+      "endHaggle": {
+        "end": true,
+        "slip": {
+          "title": "YOUR RIDE",
+          "lines": [
+            "You paid: {counter} baht",
+            "Meter: never switched on",
+            "Haggling is for tuk-tuks. In a taxi the meter sets the fare.",
+            "The same ride on the meter: {meterEnd} baht"
+          ],
+          "small": "On a real night you would not get to see this line."
+        },
+        "under": [ { "q": "Q26" } ]
+      },
+      "endMoving": {
+        "end": true,
+        "slip": {
+          "title": "YOUR RIDE",
+          "lines": [
+            "You paid: {flat} baht",
+            "Meter: never switched on",
+            "You stayed calm and paid somewhere lit. Next time, ask at the kerb, before you get in.",
+            "The same ride on the meter: {meterEnd} baht"
+          ],
+          "small": "On a real night you would not get to see this line."
+        },
+        "under": [ { "q": "Q26" } ]
+      },
+      "endApp": {
+        "end": true,
+        "slip": {
+          "title": "YOUR RIDE",
+          "lines": [
+            "You paid: the price the app showed, by card",
+            "You knew it before the car came."
+          ]
+        },
+        "under": [ { "q": "Q30" } ]
+      }
+    }
+  },
+
+  "card": {
+    "title": "TAXIS AND RIDES",
+    "lines": [
+      "At the kerb, before you get in: \"Meter, please.\" No meter? Take the next taxi.",
+      "The meter starts at {meterStart} baht. Real extras: the expressway toll, and {airportSurcharge} baht from the airport taxi stand.",
+      "Already moving at night with no meter? Stay in. Pay somewhere lit and busy.",
+      "A shop \"on the way\": no, thank you.",
+      "Tuk-tuk: agree the price before you get in.",
+      "Grab or Bolt: the app shows the price before you book.",
+      "Hotel address on your phone, in Thai. Cash in small notes.",
+      "Hello: sa-wat-dee ka (women), krap (men). สวัสดีค่ะ / สวัสดีครับ. Thank you: khop khun ka, krap. ขอบคุณค่ะ / ขอบคุณครับ"
+    ],
+    "footer": "From Tereza's guides at thailandwithtereza.com.",
+    "hint": "Take a screenshot to keep this on your phone.",
+    "play": "Play the taxi ride"
+  }
+}
