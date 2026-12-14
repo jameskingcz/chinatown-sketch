@@ -1,4 +1,4 @@
-/* Lunatica: the room shoot. Colour and type from the capture of Tereza's live site (the same tokens as the crash
+/* The room shoot. Colour and type from the capture of Tereza's live site (the same tokens as the crash
    course): a white page, ink text, coral for accents only, Playfair Display headings over Jost, 2 px buttons,
    hairlines and no shadows. Sizes in rem so the page grows with the reader's text size. */
 @font-face { font-family: 'Jost'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../fonts/Jost-latin.woff2) format('woff2'); }
@@ -91,8 +91,33 @@ section, .end { margin-top: 34px; padding-top: 30px; border-top: 1px solid var(-
 .steps li { margin-bottom: 10px; padding-left: 2px; }
 .steps li::marker { font-weight: 600; color: var(--ink); }
 
+/* example pairs: two uprights side by side, the wrong one first, a one-word marker in the top corner, one line under.
+   On the card they sit behind "See it" (closed), so the card stays quick to scan; in the edit they are always shown. */
+.see { margin-top: 6px; }
+.see summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; color: var(--ink); font: 500 .8rem/1.3 var(--font-text); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; list-style: none; touch-action: manipulation; }
+.see summary::-webkit-details-marker { display: none; }
+.see summary::after { content: ''; width: 7px; height: 7px; margin-left: 10px; border: solid var(--ink); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.see[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.pair { margin: 4px 0 6px; }
+.steps .pair { margin: 10px 0 8px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.half { position: relative; min-width: 0; }
+.duo img { display: block; width: 100%; height: auto; border-radius: var(--radius-img); background: var(--panel); }
+.tag { position: absolute; left: 6px; top: 6px; padding: 2px 7px; border-radius: var(--radius-btn); font: 600 .7rem/1.4 var(--font-text); letter-spacing: .1em; text-transform: uppercase; }
+.no .tag { background: #fff; color: var(--ink-2); border: 1px solid var(--line-neutral); }
+.yes .tag { background: var(--ink); color: #fff; border: 1px solid var(--ink); }
+.pair figcaption { margin-top: 6px; color: var(--ink-2); font-size: .95rem; line-height: 1.45; }
+
 /* the last line */
 .end p { margin: 0 0 8px; font: 500 1.3rem/1.4 var(--font-display); color: var(--ink); text-align: center; }
+
+/* photo credits: small, after her last line */
+.credits { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--line); }
+.end .credits .credits-h { margin: 0 0 6px; font: 500 .75rem/1.4 var(--font-text); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); text-align: left; }
+.credits ul { list-style: none; margin: 0; padding: 0; color: var(--ink-2); font-size: .8rem; line-height: 1.5; }
+.credits li { margin: 0 0 6px; }
+.credits a { color: var(--ink-2); text-underline-offset: 2px; }
+.end .credits .credits-note { margin: 0; font: 400 .8rem/1.5 var(--font-text); color: var(--ink-2); text-align: left; }
 
 /* the bar: in the page after the last line, held to the bottom of the screen while scrolling, above the home bar */
 .dock { position: sticky; bottom: 0; z-index: 20; display: flex; justify-content: center; background: var(--bg); border-top: 1px solid var(--line); padding: 0 max(8px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(8px, env(safe-area-inset-left, 0px)); }
